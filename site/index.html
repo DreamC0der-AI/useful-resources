@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Useful Resources</title>
+<meta name="description" content="A curated, searchable index of useful resources. Agents: see llms.txt and index.json.">
+<link rel="alternate" type="application/json" href="index.json">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+<style>
+  :root { --bg:#fafafa; --fg:#1d1d1f; --muted:#6b6b70; --card:#fff; --line:#e4e4e7; --accent:#2563eb; --chip:#eef2ff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#111113; --fg:#ececf0; --muted:#9a9aa3; --card:#1a1a1d; --line:#2a2a30; --accent:#7aa2ff; --chip:#22263a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--fg); }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { margin: 0 0 4px; font-size: 28px; }
+  .sub { color: var(--muted); margin: 0 0 20px; font-size: 14px; }
+  .sub a { color: var(--accent); }
+  input { width:100%; padding:12px 14px; font-size:16px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--fg); }
+  input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  #tags { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 4px; }
+  .tag { border:1px solid var(--line); background:var(--card); color:var(--fg); border-radius:999px; padding:3px 10px; font-size:13px; cursor:pointer; }
+  .tag.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+  #count { color:var(--muted); font-size:13px; margin:12px 0; }
+  .item { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:10px; }
+  .item h2 { font-size:17px; margin:0 0 4px; }
+  .item h2 a { color:var(--fg); text-decoration:none; }
+  .item h2 a:hover { color:var(--accent); text-decoration:underline; }
+  .host { color:var(--muted); font-size:13px; }
+  .item p { margin:6px 0; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:12px; color:var(--muted); }
+  .meta .chip { background:var(--chip); color:var(--fg); border-radius:6px; padding:1px 7px; }
+  details { font-size:14px; color:var(--muted); }
+  .empty { color:var(--muted); text-align:center; padding:40px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Useful Resources</h1>
+  <p class="sub">A curated index of useful links. For agents: <a href="llms.txt">llms.txt</a> · <a href="llms-full.txt">llms-full.txt</a> · <a href="index.json">index.json</a></p>
+  <input id="q" type="search" placeholder="Search title, summary, tags, notes…" autofocus aria-label="Search resources">
+  <div id="tags"></div>
+  <div id="count"></div>
+  <div id="list"></div>
+</main>
+<script>
+(async () => {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+  let data;
+  try { data = await (await fetch("index.json", {cache: "no-cache"})).json(); }
+  catch { $("list").innerHTML = '<p class="empty">Could not load index.json</p>'; return; }
+  const items = data.resources.map(r => ({...r,
+    hay: [r.title, r.summary, r.url, r.notes, r.type, r.author, ...(r.tags||[])].join(" ").toLowerCase()}));
+  const params = new URLSearchParams(location.search);
+  const active = new Set((params.get("tags") || "").split(",").filter(Boolean));
+  $("q").value = params.get("q") || "";
+
+  function renderTags() {
+    $("tags").innerHTML = data.tags.map(t =>
+      `<button class="tag${active.has(t) ? " on" : ""}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
+  }
+  function render() {
+    const terms = $("q").value.toLowerCase().split(/\s+/).filter(Boolean);
+    const hits = items.filter(r =>
+      terms.every(t => r.hay.includes(t)) && [...active].every(t => r.tags.includes(t)));
+    $("count").textContent = `${hits.length} of ${items.length} resources`;
+    $("list").innerHTML = hits.length ? hits.map(r => {
+      let host = ""; try { host = new URL(r.url).hostname.replace(/^www\./, ""); } catch {}
+      return `<article class="item">
+        <h2><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a> <span class="host">${esc(host)}</span></h2>
+        <p>${esc(r.summary)}</p>
+        <div class="meta">${r.tags.map(t => `<span class="chip">${esc(t)}</span>`).join("")}
+          ${r.type ? `<span>· ${esc(r.type)}</span>` : ""}<span>· added ${esc(r.date_added)}</span></div>
+        ${r.notes ? `<details><summary>Notes</summary><p>${esc(r.notes).replace(/\n/g, "<br>")}</p></details>` : ""}
+      </article>`; }).join("")
+      : '<p class="empty">No matches.</p>';
+    const p = new URLSearchParams();
+    if ($("q").value) p.set("q", $("q").value);
+    if (active.size) p.set("tags", [...active].join(","));
+    history.replaceState(null, "", p.toString() ? "?" + p : location.pathname);
+  }
+  $("tags").addEventListener("click", e => {
+    const t = e.target.dataset?.t; if (!t) return;
+    active.has(t) ? active.delete(t) : active.add(t);
+    renderTags(); render();
+  });
+  $("q").addEventListener("input", render);
+  renderTags(); render();
+})();
+</script>
+</body>
+</html>
