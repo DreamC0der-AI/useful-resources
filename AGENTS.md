@@ -2,7 +2,8 @@
 
 This repository is a curated, tagged index of useful links. It is the canonical
 source: the website (https://dreamc0der-ai.github.io/useful-resources/) is built
-from it. AI agents should read and learn from this repository directly.
+from it. Quick start for LLMs is the [LLM section of README.md](README.md#llm); this file
+has the details.
 
 - Repository: https://github.com/DreamC0der-AI/useful-resources
 - Raw files: `https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/<path>`

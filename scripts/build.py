@@ -115,7 +115,7 @@ def render_llms(entries, full):
         "> A curated, tagged index of useful links. Machine-readable data: index.json.",
         "> Each entry: title, url, tags, summary, date_added (+ optional type, author, notes).",
         "",
-        f"Source repository (canonical; read AGENTS.md first): {REPO_URL}",
+        f"Source repository (canonical; read the LLM section of README.md first): {REPO_URL}#llm",
         f"Raw entry files: {RAW_URL}/resources/<id>.md",
         "",
         f"Total resources: {len(entries)}",
@@ -155,7 +155,7 @@ def main():
     payload = {
         "name": "Useful Resources",
         "repository": REPO_URL,
-        "agents_guide": f"{REPO_URL}/blob/main/AGENTS.md",
+        "llm_guide": f"{REPO_URL}#llm",
         "count": len(entries),
         "tags": sorted({t for e in entries for t in e["tags"]}),
         "resources": entries,
