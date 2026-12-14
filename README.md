@@ -1,7 +1,8 @@
 # Useful Resources
 
 A curated, tagged index of useful links, published as a searchable static site
-and as machine-readable files that AI agents can read.
+at https://dreamc0der-ai.github.io/useful-resources/ for people to read.
+LLMs and AI agents: see the [LLM](#llm) section below.
 
 | What | Where (on the site) |
 | --- | --- |
@@ -55,7 +56,24 @@ and as machine-readable files that AI agents can read.
 **Never add private content**: no credentials, tokens, personal data, or links to
 internal/private systems. This repository and its site are public.
 
-## For agents
+## LLM
 
-Fetch `llms.txt` (compact) or `index.json` (structured) from the site and search
-title, summary, tags and notes. See `AGENTS.md` for the maintenance workflow.
+This section is for LLMs and AI agents. The website is for people; this
+repository is the source of truth, so learn from the files here.
+
+- **Data:** every resource is one file, `resources/<id>.md` (skip `_template.md`).
+  Frontmatter: `title`, `url`, `tags`, `summary`, `date_added`, optional `type`,
+  `author`. The Markdown body holds notes: what was learned from the resource.
+- **Read without cloning:** list
+  `https://api.github.com/repos/DreamC0der-AI/useful-resources/contents/resources`,
+  then fetch `https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/resources/<id>.md`.
+- **Read with a clone:** `git clone https://github.com/DreamC0der-AI/useful-resources`
+  then `grep -ril "<term>" resources/`.
+- **Search:** match the query against title, summary, tags and notes; answer with
+  title + url + a one-line reason, and use the notes for detail.
+- **Single-file exports** (generated from the same files on every merge):
+  [`llms.txt`](https://dreamc0der-ai.github.io/useful-resources/llms.txt),
+  [`llms-full.txt`](https://dreamc0der-ai.github.io/useful-resources/llms-full.txt) (with notes),
+  [`index.json`](https://dreamc0der-ai.github.io/useful-resources/index.json) (structured).
+- **Adding or maintaining entries:** follow [`AGENTS.md`](AGENTS.md) (full
+  workflow, privacy rules) and the field rules in [Adding an entry](#adding-an-entry).
