@@ -22,6 +22,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RES_DIR = ROOT / "resources"
 SITE_SRC = ROOT / "site"
+REPO_URL = "https://github.com/DreamC0der-AI/useful-resources"
+RAW_URL = "https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main"
 
 REQUIRED = ["title", "url", "tags", "summary", "date_added"]
 OPTIONAL = ["type", "author"]
@@ -113,6 +115,9 @@ def render_llms(entries, full):
         "> A curated, tagged index of useful links. Machine-readable data: index.json.",
         "> Each entry: title, url, tags, summary, date_added (+ optional type, author, notes).",
         "",
+        f"Source repository (canonical; read AGENTS.md first): {REPO_URL}",
+        f"Raw entry files: {RAW_URL}/resources/<id>.md",
+        "",
         f"Total resources: {len(entries)}",
         "",
     ]
@@ -149,6 +154,8 @@ def main():
     shutil.copytree(RES_DIR, out / "resources")
     payload = {
         "name": "Useful Resources",
+        "repository": REPO_URL,
+        "agents_guide": f"{REPO_URL}/blob/main/AGENTS.md",
         "count": len(entries),
         "tags": sorted({t for e in entries for t in e["tags"]}),
         "resources": entries,

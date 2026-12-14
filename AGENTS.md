@@ -1,17 +1,66 @@
 # Agent guide
 
-## Searching
-Read `index.json` (fields: id, title, url, tags, summary, date_added, type, author,
-notes) or `llms.txt`. Match the query against title, summary, tags and notes; return
-title + url + one-line reason.
+This repository is a curated, tagged index of useful links. It is the canonical
+source: the website (https://dreamc0der-ai.github.io/useful-resources/) is built
+from it. AI agents should read and learn from this repository directly.
+
+- Repository: https://github.com/DreamC0der-AI/useful-resources
+- Raw files: `https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/<path>`
+- Clone: `git clone https://github.com/DreamC0der-AI/useful-resources`
+
+## Layout
+
+| Path | What it is |
+| --- | --- |
+| `resources/<id>.md` | One resource per file: YAML-style frontmatter + Markdown notes. This is the data. |
+| `resources/_template.md` | Template for new entries (not a resource). |
+| `scripts/build.py` | Validates entries and builds the site (Python standard library only). |
+| `site/` | Search page source (HTML/CSS). |
+| `.github/workflows/pages.yml` | Validates PRs, deploys the site on push to `main`. |
+
+Each entry looks like this:
+
+```markdown
+---
+title: Human-readable name
+url: https://example.com/thing
+tags: [lowercase, kebab-case]
+summary: 1–2 factual sentences: what it is and why it is useful.
+date_added: YYYY-MM-DD
+type: tool            # optional: article, docs, tool, repo, video, paper, course, skill, ...
+author: Someone       # optional
+---
+
+Notes: key takeaways, how to use it, caveats.
+```
+
+The notes body is usually the most useful part: it holds what was learned from
+the resource, not just the link.
+
+## Learning from / searching the index
+
+Pick whichever fits your tools:
+
+1. **Repository files (preferred).** List `resources/` and read the `.md` files
+   (skip `_template.md`). With a clone: `grep -ril "<term>" resources/` then read
+   the matches. Without a clone, use the GitHub contents API
+   (`https://api.github.com/repos/DreamC0der-AI/useful-resources/contents/resources`)
+   or the raw URLs above.
+2. **Generated exports on the site**, built from the same files on every merge:
+   `llms.txt` (compact), `llms-full.txt` (with notes), `index.json` (structured:
+   id, title, url, tags, summary, date_added, type, author, notes, source).
+
+Match the query against title, summary, tags and notes. Answer with title + url +
+a one-line reason, and use the notes for detail.
 
 ## Adding a resource someone shared
+
 1. Open the link and read it. Decide whether it is public. If it looks private
    (credentials, tokens, personal data, internal or access-restricted URLs, signed
    or expiring links), do NOT commit it; warn the requester instead.
 2. Check `resources/` for the same URL; update the existing entry instead of duplicating.
 3. Write `resources/<kebab-id>.md` following `resources/_template.md` and the
-   README field rules. Reuse existing tags (see the `tags` list in `index.json`).
+   README field rules. Reuse existing tags (`grep -h '^tags:' resources/*.md`).
    Summary: factual, 1–2 sentences. Notes: key takeaways.
 4. Run `python3 scripts/build.py --check`.
 5. Commit on a branch, open a PR, merge once CI is green. Pages redeploys on merge.

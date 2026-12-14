@@ -1,7 +1,8 @@
 # Useful Resources
 
 A curated, tagged index of useful links, published as a searchable static site
-and as machine-readable files that AI agents can read.
+at https://dreamc0der-ai.github.io/useful-resources/. AI agents: read
+[`AGENTS.md`](AGENTS.md) first.
 
 | What | Where (on the site) |
 | --- | --- |
@@ -55,7 +56,9 @@ and as machine-readable files that AI agents can read.
 **Never add private content**: no credentials, tokens, personal data, or links to
 internal/private systems. This repository and its site are public.
 
-## For agents
+## For AI agents
 
-Fetch `llms.txt` (compact) or `index.json` (structured) from the site and search
-title, summary, tags and notes. See `AGENTS.md` for the maintenance workflow.
+Learn from this repository directly: it is the source of truth, and the site is
+built from it. Start with [`AGENTS.md`](AGENTS.md) (layout, how to search, how to
+add entries), then read the entries in [`resources/`](resources/). The site's
+`llms.txt`, `llms-full.txt` and `index.json` are generated copies of the same data.
