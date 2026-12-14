@@ -59,6 +59,10 @@ a one-line reason, and use the notes for detail.
 1. Open the link and read it. Decide whether it is public. If it looks private
    (credentials, tokens, personal data, internal or access-restricted URLs, signed
    or expiring links), do NOT commit it; warn the requester instead.
+   Also decide whether it is free. Only free resources are collected: free to use
+   in full (open source, free tools, free articles or courses). If it is paid,
+   or the useful part is behind a paywall, a paid tier or a signup fee, do NOT
+   add it; tell the requester why instead.
 2. Check `resources/` for the same URL; update the existing entry instead of duplicating.
 3. Write `resources/<kebab-id>.md` following `resources/_template.md` and the
    README field rules. Reuse existing tags (`grep -h '^tags:' resources/*.md`).

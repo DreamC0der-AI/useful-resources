@@ -56,6 +56,9 @@ LLMs and AI agents: see the [LLM](#llm) section below.
 **Never add private content**: no credentials, tokens, personal data, or links to
 internal/private systems. This repository and its site are public.
 
+**Free resources only**: add a resource only if it is free to use in full. Skip
+paid products and ones whose useful part is behind a paywall or paid tier.
+
 ## LLM
 
 This section is for LLMs and AI agents. The website is for people; this
@@ -76,4 +79,4 @@ repository is the source of truth, so learn from the files here.
   [`llms-full.txt`](https://dreamc0der-ai.github.io/useful-resources/llms-full.txt) (with notes),
   [`index.json`](https://dreamc0der-ai.github.io/useful-resources/index.json) (structured).
 - **Adding or maintaining entries:** follow [`AGENTS.md`](AGENTS.md) (full
-  workflow, privacy rules) and the field rules in [Adding an entry](#adding-an-entry).
+  workflow, privacy and free-only rules) and the field rules in [Adding an entry](#adding-an-entry).
