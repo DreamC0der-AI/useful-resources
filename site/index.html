@@ -46,6 +46,10 @@
 <script>
 (async () => {
   const $ = (id) => document.getElementById(id);
+  // Fixed hue per known resource type; anything else gets a stable hash-based hue.
+  const TYPE_HUES = {tool: 150, model: 300, video: 20, article: 190, docs: 115, repo: 340, paper: 50, course: 270};
+  const typeHue = (t) => { t = String(t).toLowerCase(); if (t in TYPE_HUES) return TYPE_HUES[t];
+    let h = 0; for (const c of t) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % 360; };
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
   let data;
   try { data = await (await fetch("index.json", {cache: "no-cache"})).json(); }
@@ -70,8 +74,8 @@
     $("list").removeAttribute("aria-busy");
     $("list").innerHTML = hits.length ? hits.map(r => {
       let host = ""; try { host = new URL(r.url).hostname.replace(/^www\./, ""); } catch {}
-      return `<article class="item">
-        <div class="stamp"><time datetime="${esc(r.date_added)}">${esc(r.date_added)}</time>${r.type ? `<span>${esc(r.type)}</span>` : ""}</div>
+      return `<article class="item${r.type ? " typed" : ""}"${r.type ? ` style="--type-h: ${typeHue(r.type)}"` : ""}>
+        <div class="stamp"><time datetime="${esc(r.date_added)}">${esc(r.date_added)}</time>${r.type ? `<span class="type">${esc(r.type)}</span>` : ""}</div>
         <div>
           <h2><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a></h2>
           <span class="host">${esc(host)}</span>
