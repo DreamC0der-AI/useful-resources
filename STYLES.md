@@ -15,3 +15,4 @@ Part of the [Useful Resources index](https://raw.githubusercontent.com/DreamC0de
 - **Consulting and enterprise** (3), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/styles-enterprise.md): Deloitte, McKinsey, Palantir
 - **Cars** (7), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/styles-auto.md): BMW M, BMW, Bugatti, Ferrari, Lamborghini, Renault, Tesla
 - **Retro web** (2), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/styles-retro.md): Dell (1996), Nintendo.com (2001)
+- **Video frames and slides** (13), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/styles-video.md): Biennale Yellow, BlockFrame, Blue Professional, Bold Poster, Broadside, Capsule, Cartesian, Cobalt Grid, Code Editorial, Coral, Creative Mode, Daisy Days, Editorial Forest
