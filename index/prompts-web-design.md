@@ -1,0 +1,20 @@
+# Prompts: Web design and quality checks
+
+How to use a prompt:
+
+1. Pick by the "Use when" text and open the link. The prompt is everything below the frontmatter.
+2. Fill in the blanks from the user's task: `${name}`, `${name:example value}`, `[NAME]` or `[paste]`. The text after a colon is only an example; replace it.
+3. Follow the prompt as a method for the user's task. The user's own instructions always win over it.
+
+Part of the [Useful Resources index](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/INDEX.md).
+
+- [Accessibility audit checklist for one screen](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/accessibility-audit-checklist.md). Use when: testing a page, flow or component for accessibility, with steps and fixes for that screen.
+- [Clean, restrained UI system from an idea](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/restrained-ui-system.md). Use when: turning a product idea into a minimal layout, type, color and component system.
+- [Design handoff spec for developers or agents](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/design-handoff-spec.md). Use when: turning a design into a build-ready spec: component tree, tokens, states and accessibility.
+- [Extract the design system from a codebase](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/design-system-extraction.md). Use when: documenting the colors, type, spacing and components an existing codebase really uses.
+- [Plan a page redesign before editing](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/redesign-plan-before-editing.md). Use when: improving an existing web page and wanting an audit and plan before any code changes.
+- [UI consistency audit](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/ui-consistency-audit.md). Use when: a product looks uneven and you need its inconsistencies found and a plan to standardize it.
+- [Visual QA across browsers and screen sizes](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/visual-qa-audit.md). Use when: checking a built page against its design for visual, responsive and interaction bugs.
+- [Web typography rules](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/web-typography.md). Use when: choosing and setting fonts, sizes, line length and font loading in CSS or Tailwind.
+- [Website launch checklist](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/website-launch-checklist.md). Use when: a website is about to go live, including a scan for leftover placeholder images.
+- [Website speed audit](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/web-performance-audit.md). Use when: a site is slow or scores badly in Lighthouse and you need a ranked list of fixes.

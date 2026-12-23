@@ -1,0 +1,11 @@
+# Voice and audio
+
+For generating speech, narration or a voiceover in many languages, or cloning a voice.
+
+Open the `notes` link of each good match before using it: setup, usage tips and caveats are there.
+
+Part of the [Useful Resources index](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/INDEX.md).
+
+- [Qwen3-TTS — Alibaba Qwen's text-to-speech with preset voices, voice design and voice cloning](https://github.com/QwenLM/Qwen3-TTS): Apache-2.0 family of text-to-speech models (0.6B and 1.7B) from Alibaba's Qwen team, covering 10 languages (Chinese, English, Japanese, Korean, German, French, Russian, Portuguese, Spanish and Italian; no Cantonese). It offers nine preset voices, designs a voice from a text description, clones a voice from about 3 seconds of audio, and runs locally. Tags: audio, hugging-face, multilingual, open-source, python, pytorch, speech, text-to-speech, tts, voice-cloning, webui. [notes](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/resources/qwen3-tts.md)
+- [VoxCPM — OpenBMB's tokenizer-free text-to-speech with voice design and voice cloning](https://github.com/OpenBMB/VoxCPM): Apache-2.0 tokenizer-free text-to-speech system from OpenBMB that generates continuous speech representations end to end with a diffusion-autoregressive architecture, skipping discrete audio tokens. The current release, VoxCPM2, speaks 30 languages plus Chinese dialects such as Cantonese (粤语) and Sichuanese, designs a new voice from a text description, clones a voice from a short clip, and runs locally. Tags: audio, hugging-face, multilingual, open-source, python, pytorch, speech, text-to-speech, tts, voice-cloning. [notes](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/resources/voxcpm.md)
+- [GPT-SoVITS — few-shot voice cloning and text-to-speech WebUI](https://github.com/bilibili/GPT-SoVITS): MIT-licensed text-to-speech and voice-cloning toolkit with a WebUI. Zero-shot TTS from a 5-second voice sample, or fine-tune on about 1 minute of audio for a closer match; speaks Chinese, English, Japanese, Korean and Cantonese, including across languages. Tags: audio, open-source, python, pytorch, speech, text-to-speech, tts, voice-cloning, webui. [notes](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/resources/gpt-sovits.md)
