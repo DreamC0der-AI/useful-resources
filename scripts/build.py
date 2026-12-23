@@ -2,10 +2,11 @@
 """Build the resource index.
 
 Reads resources/*.md (YAML-style frontmatter + optional markdown notes) and
-prompts/*.md (frontmatter + the text of a ready-to-use prompt), and writes into
+prompts/*.md (frontmatter + the text of a ready-to-use prompt) and styles/*.json
+(described links to design style guides in other repositories), and writes into
 the output directory (default: _site/):
 
-  index.json     machine-readable list of every resource and prompt
+  index.json     machine-readable list of every resource, prompt and style guide
   llms.txt       compact index for LLM agents, grouped by topic
   llms-full.txt  every resource including its notes
   resources/     each source .md copied as-is
@@ -14,8 +15,9 @@ the output directory (default: _site/):
 
 Standard library only. Use `--check` to validate entries without writing, or
 `--index INDEX.md` to write only the compact index (same content as llms.txt) and
-`--prompts-index PROMPTS.md` to write only the list of prompts. On `main`, GitHub
-Actions does both and commits the files; never edit them by hand.
+`--prompts-index PROMPTS.md` or `--styles-index STYLES.md` to write only the list of
+prompts or style guides. On `main`, GitHub Actions does all three and commits the
+files; never edit them by hand.
 """
 import argparse
 import json
@@ -27,6 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RES_DIR = ROOT / "resources"
 PROMPT_DIR = ROOT / "prompts"
+STYLE_DIR = ROOT / "styles"
 SITE_SRC = ROOT / "site"
 REPO_URL = "https://github.com/DreamC0der-AI/useful-resources"
 RAW_URL = "https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main"
@@ -60,6 +63,22 @@ PROMPT_GROUPS = {
 RULES_GROUP = "coding-rules"
 PROMPT_REQUIRED = ["title", "group", "use_when", "source"]
 PROMPT_OPTIONAL = ["original_title", "author", "edited"]
+# style group slug -> heading. Order = order in STYLES.md.
+STYLE_GROUPS = {
+    "ai": "AI products",
+    "devtools": "Developer tools",
+    "data-infra": "Data, backend and infrastructure",
+    "saas": "Productivity and business apps",
+    "design": "Design and creative tools",
+    "fintech": "Finance and crypto",
+    "retail": "Shops and marketplaces",
+    "media-tech": "Media, entertainment and consumer tech",
+    "enterprise": "Consulting and enterprise",
+    "auto": "Cars",
+    "retro": "Retro web",
+}
+STYLE_MODES = ("light", "dark", "mixed")
+STYLE_REQUIRED = ["id", "name", "group", "mode", "primary", "style", "path"]
 REQUIRED = ["title", "url", "topic", "tags", "summary", "date_added"]
 OPTIONAL = ["type", "author"]
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -178,6 +197,84 @@ def load_prompts(resource_ids):
     return prompts, errors
 
 
+def load_styles(resource_ids):
+    styles, errors, seen = [], [], set()
+    for path in sorted(STYLE_DIR.glob("*.json")):
+        rel = path.relative_to(ROOT).as_posix()
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            source, base, items = data["source"], data["base"], data["styles"]
+        except (ValueError, KeyError) as e:
+            errors.append(f"{rel}: invalid file ({e!r}); it needs source, base and styles")
+            continue
+        if source not in resource_ids:
+            errors.append(f"{rel}: source '{source}' is not an entry in resources/")
+        for s in items:
+            where = f"{rel}: {s.get('id', '?')}"
+            missing = [k for k in STYLE_REQUIRED if not s.get(k)]
+            if missing:
+                errors.append(f"{where}: missing {missing}")
+                continue
+            if not SLUG_RE.match(s["id"]) or s["id"] in seen:
+                errors.append(f"{where}: id must be unique and lowercase-kebab-case")
+            seen.add(s["id"])
+            if s["group"] not in STYLE_GROUPS:
+                errors.append(f"{where}: unknown group '{s['group']}' (use one of: {', '.join(STYLE_GROUPS)})")
+            if s["mode"] not in STYLE_MODES:
+                errors.append(f"{where}: mode must be one of: {', '.join(STYLE_MODES)}")
+            if not re.fullmatch(r"#[0-9a-f]{6}", s["primary"]):
+                errors.append(f"{where}: primary must be a color like #1a2b3c")
+            styles.append({**{k: v for k, v in s.items() if k != "path"}, "url": base + s["path"], "source": source})
+    return styles, errors
+
+
+def group_styles(styles):
+    groups = [(slug, name, [s for s in styles if s["group"] == slug]) for slug, name in STYLE_GROUPS.items()]
+    return [g for g in groups if g[2]]
+
+
+def render_styles_index(styles):
+    lines = [
+        "# Design styles: index for LLMs",
+        "",
+        f"{len(styles)} DESIGN.md files, each describing the look of one well-known site: colors, type, "
+        "spacing, components, do's and don'ts.",
+        "",
+        "How to use one:",
+        "",
+        "1. If the user named a site or a look, pick the closest match. Otherwise pick two or three that suit "
+        "the product and its audience, and let the user choose.",
+        "2. Open the link, save the file as `DESIGN.md` in the project root and follow it when building the UI.",
+        "3. Use it as inspiration for the user's own brand. Do not copy the site's logo, name, images or text, "
+        "and replace fonts the user has no license for.",
+        "",
+        "These are unofficial analyses. `light`, `dark` or `mixed` is the page background, and the color code is "
+        "the file's primary color. Files marked * carry their own license line from getdesign.md: keep the "
+        "header lines when you copy them.",
+    ]
+    for _, name, items in group_styles(styles):
+        lines += ["", f"## {name}", ""]
+        for s in items:
+            star = " *" if s.get("license") else ""
+            lines.append(f"- [{s['name']}]({s['url']}){star} ({s['mode']}, {s['primary']}): {s['style']}.")
+    return "\n".join(lines) + "\n"
+
+
+def styles_section(styles):
+    """Short overview of the style guides for the main index."""
+    lines = [
+        "",
+        "## Design styles",
+        "",
+        f"{len(styles)} style guides that make a UI look like a well-known site. When building or restyling a UI, "
+        f"open [STYLES.md]({RAW_URL}/STYLES.md) for a description and link for each.",
+        "",
+    ]
+    for _, name, items in group_styles(styles):
+        lines.append(f"- **{name}** ({len(items)}): {', '.join(s['name'] for s in items)}")
+    return lines
+
+
 def group_prompts(prompts):
     groups = [(slug, name, [p for p in prompts if p["group"] == slug]) for slug, name in PROMPT_GROUPS.items()]
     return [g for g in groups if g[2]]
@@ -224,7 +321,7 @@ def prompts_section(prompts):
     return lines
 
 
-def render_llms(entries, prompts, full):
+def render_llms(entries, prompts, styles, full):
     lines = [
         "# Useful Resources: index for LLMs",
         "",
@@ -234,7 +331,7 @@ def render_llms(entries, prompts, full):
         "",
         "1. Check the topics below for anything that would help with the task. A task can match several topics.",
         "2. For each good match, open its `notes` link before using it: setup, usage tips and caveats are there.",
-        "3. Check the ready-to-use prompts and coding rules too: they are short methods you can follow directly.",
+        "3. Check the ready-to-use prompts, coding rules and design styles too: you can follow them directly.",
         "4. Tell the user which resources you picked and why. If nothing fits, say so and carry on without them.",
         "",
         "## Topics",
@@ -246,6 +343,8 @@ def render_llms(entries, prompts, full):
     lines += [f"- **{name}** ({len(items)}): {when}" for name, when, items in groups]
     if prompts:
         lines += prompts_section(prompts)
+    if styles:
+        lines += styles_section(styles)
     for name, _, items in groups:
         lines += ["", f"## {name}", ""]
         for e in items:
@@ -262,24 +361,29 @@ def main():
     ap.add_argument("--check", action="store_true", help="validate only")
     ap.add_argument("--index", metavar="FILE", help="write only the compact LLM index to FILE")
     ap.add_argument("--prompts-index", metavar="FILE", help="write only the list of prompts to FILE")
+    ap.add_argument("--styles-index", metavar="FILE", help="write only the list of style guides to FILE")
     args = ap.parse_args()
 
     entries, errors = load_entries()
     prompts, prompt_errors = load_prompts({e["id"] for e in entries})
-    errors += prompt_errors
+    styles, style_errors = load_styles({e["id"] for e in entries})
+    errors += prompt_errors + style_errors
     if errors:
         print("Validation failed:", *errors, sep="\n  ", file=sys.stderr)
         sys.exit(1)
-    print(f"{len(entries)} resource(s) and {len(prompts)} prompt(s) valid")
+    print(f"{len(entries)} resource(s), {len(prompts)} prompt(s) and {len(styles)} style guide(s) valid")
     if args.check:
         return
-    if args.index or args.prompts_index:
+    if args.index or args.prompts_index or args.styles_index:
         if args.index:
-            Path(args.index).write_text(render_llms(entries, prompts, full=False), encoding="utf-8")
+            Path(args.index).write_text(render_llms(entries, prompts, styles, full=False), encoding="utf-8")
             print(f"Wrote {args.index}")
         if args.prompts_index:
             Path(args.prompts_index).write_text(render_prompts_index(prompts), encoding="utf-8")
             print(f"Wrote {args.prompts_index}")
+        if args.styles_index:
+            Path(args.styles_index).write_text(render_styles_index(styles), encoding="utf-8")
+            print(f"Wrote {args.styles_index}")
         return
 
     out = Path(args.out)
@@ -297,10 +401,12 @@ def main():
         "resources": entries,
         "prompt_groups": {slug: name for slug, name, _ in group_prompts(prompts)},
         "prompts": prompts,
+        "style_groups": {slug: name for slug, name, _ in group_styles(styles)},
+        "styles": styles,
     }
     (out / "index.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    (out / "llms.txt").write_text(render_llms(entries, prompts, full=False), encoding="utf-8")
-    (out / "llms-full.txt").write_text(render_llms(entries, prompts, full=True), encoding="utf-8")
+    (out / "llms.txt").write_text(render_llms(entries, prompts, styles, full=False), encoding="utf-8")
+    (out / "llms-full.txt").write_text(render_llms(entries, prompts, styles, full=True), encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
     print(f"Wrote site to {out}")
 

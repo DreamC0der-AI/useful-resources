@@ -17,10 +17,12 @@ has the details.
 | `INDEX.md` | Compact index of every resource, grouped by topic. Generated on `main` by GitHub Actions: never edit it or add it to a PR. |
 | `prompts/<id>.md` | One ready-to-use prompt per file, taken from a collection in `resources/`: frontmatter + the prompt text. Files named `rules-*` are coding rules for one technology. |
 | `PROMPTS.md` | List of every prompt with when to use it. Generated on `main` like `INDEX.md`: never edit it or add it to a PR. |
+| `styles/<source>.json` | Design style guides in one other repository: a description of each and a link to a fixed version. |
+| `STYLES.md` | List of every style guide. Generated on `main` like `INDEX.md`: never edit it or add it to a PR. |
 | `resources/_template.md` | Template for new entries (not a resource). |
 | `scripts/build.py` | Validates entries and builds the site (Python standard library only). |
 | `site/` | Search page source (HTML/CSS). |
-| `.github/workflows/pages.yml` | Validates PRs, deploys the site and updates `INDEX.md` and `PROMPTS.md` on push to `main`. |
+| `.github/workflows/pages.yml` | Validates PRs, deploys the site and updates `INDEX.md`, `PROMPTS.md` and `STYLES.md` on push to `main`. |
 
 Each entry looks like this:
 
@@ -59,10 +61,13 @@ a one-line reason, and use the notes for detail.
 
 For a prompt to follow, or coding rules for a technology, open
 https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/PROMPTS.md.
+For the look of a UI, open
+https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/STYLES.md.
 
 ## Adding a resource someone shared
 
-1. Open the link and read it. Decide whether it is public. If it looks private
+1. Open the link and analyze what is really in it, not just its front page: for a
+   repository, look through its files. Decide whether it is public. If it looks private
    (credentials, tokens, personal data, internal or access-restricted URLs, signed
    or expiring links), do NOT commit it; warn the requester instead.
    Also decide whether it is free. Only free resources are collected: free to use
@@ -74,14 +79,37 @@ https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/PROMPTS.md
    README field rules. Pick the `topic` by the task someone would be doing when
    they need it; add a new one to `TOPICS` in `scripts/build.py` only if none fits. Reuse existing tags (`grep -h '^tags:' resources/*.md`).
    Summary: factual, 1–2 sentences. Notes: key takeaways.
-4. Run `python3 scripts/build.py --check`.
-5. If the resource is a collection (a prompt library, for example), unwrap it: see below.
+4. Unwrap it: see below. This applies to every resource, not only prompt libraries.
+5. Run `python3 scripts/build.py --check`.
 6. Commit on a branch, open a PR, merge once CI is green. Pages redeploys on merge.
 
-## Unwrapping a collection of prompts
+## Unwrapping a resource
 
-A link to a large collection does not help an LLM find the one item it needs, so
-copy the best items into `prompts/`.
+A link does not help an LLM find the one thing it needs inside. So for every new
+resource, bring what is useful inside it into this index:
+
+- **A collection** (prompts, style guides, skills, templates, examples, links): make
+  its items findable one by one, as below.
+- **A single tool, model, article or course:** there is nothing to split. Put what
+  someone needs to use it in the entry's notes: install and first commands, main
+  features, key takeaways, limits.
+
+For the items of a collection:
+
+- **Prompts and rules** go into `prompts/`: see the next section.
+- **Design style guides** go into `styles/<source>.json`: write your own one-line
+  description from the file itself, not from the collection's README, which can be
+  out of date.
+- **Links to other tools or articles:** add the good ones as entries of their own,
+  under the same free-only and privacy rules.
+- **Anything else:** add a folder and a generated list in the same way if there are
+  many items, or a list with direct links in the entry's notes if there are few.
+
+Copy text only when the license of that item allows it; check the item itself, not
+just the repository. Otherwise describe it in your own words and link to it, at a
+fixed commit if it is on GitHub, so that it cannot change after you checked it.
+
+## Unwrapping prompts
 
 1. Check the license. Copy text only if the license allows it, and skip items that
    state a stricter license of their own. Otherwise just index the link.

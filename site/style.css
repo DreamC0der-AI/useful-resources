@@ -64,8 +64,8 @@ body { position: relative; isolation: isolate; color: var(--color-ink-2); backgr
 .copy.done { --rim: var(--color-accent-deep); color: var(--color-accent-ink); background: linear-gradient(180deg, oklch(53% 0.13 160), oklch(46% 0.125 161)); }
 .copy.done::before { content: "\2713\00a0"; }
 
-/* two keys on one rail: resources or prompts */
-.views { display: inline-flex; gap: var(--space-xs); margin-bottom: var(--space-md); }
+/* keys on one rail: resources, prompts or design styles */
+.views { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-md); }
 .view { min-height: 44px; padding-inline: var(--space-lg); border: 0; border-radius: 10px; cursor: pointer; font-weight: 500; font-size: var(--text-md); color: var(--color-ink); background: linear-gradient(180deg, oklch(99.8% 0.004 95 / 0.9), oklch(from var(--color-paper) l c h / 0.8)); box-shadow: inset 0 1px 0 var(--glint), 0 0 0 1px var(--rim), 0 3px 0 var(--rim); transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out); }
 .view span { margin-left: var(--space-2xs); font-family: var(--font-outlier); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
 .view:hover { background: linear-gradient(180deg, oklch(99.8% 0.004 95), oklch(94.6% 0.03 155)); }
@@ -136,6 +136,7 @@ summary:active { color: var(--color-muted); }
 
 .notes--prompt { max-height: 28rem; overflow: auto; white-space: pre-wrap; font-family: var(--font-outlier); font-size: var(--text-xs); }
 .by { margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
+.swatch { display: inline-block; width: 14px; height: 14px; margin-right: var(--space-2xs); border-radius: 4px; vertical-align: -2px; box-shadow: inset 0 0 0 1px oklch(30% 0.03 165 / 0.3); }
 .item .copy { margin-top: var(--space-md); }
 
 .state { padding: var(--space-2xl) var(--space-lg); text-align: center; color: var(--color-muted); border-radius: var(--radius-card); background: oklch(from var(--glint) l c h / 0.45); box-shadow: inset 0 0 0 1px var(--color-rule); }
