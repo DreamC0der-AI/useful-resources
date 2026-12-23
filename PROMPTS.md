@@ -1,6 +1,6 @@
 # Ready-to-use prompts: index for LLMs
 
-192 prompts picked from the collections in [INDEX.md](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/INDEX.md), one file each.
+194 prompts picked from the collections in [INDEX.md](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/INDEX.md), one file each.
 
 How to use a prompt:
 
@@ -13,6 +13,7 @@ Coding rules are short lists of defaults for one technology. Read the matching o
 ## Coding and code review
 
 - [Audit a finished change (read-only)](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/post-implementation-audit.md). Use when: checking that a finished code change meets its requirements before you trust or merge it.
+- [Audit the quality of a test suite](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/test-quality-audit.md). Use when: checking whether existing tests would really catch bugs, by finding weak assertions, missing edge cases and unchecked mocks.
 - [Build or optimize a SQL query](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/sql-query-builder-optimizer.md). Use when: writing a SQL query from a requirement, or finding out why one is slow and which indexes it needs.
 - [Clean up monorepo dependency violations](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/monorepo-boundaries-cleanup.md). Use when: a monorepo has deep imports, cycles or wrong-direction dependencies to pay down in small pull requests.
 - [Code review with severity ranking](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/code-review-severity-ranked.md). Use when: reviewing a diff or a piece of code and wanting findings ranked from blocker to nit.
@@ -69,6 +70,7 @@ Coding rules are short lists of defaults for one technology. Read the matching o
 - [Copy a writing style](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/copy-a-writing-style.md). Use when: turning a text sample into a reusable prompt that writes in the same style.
 - [Make the AI talk plainly](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/plain-talk-style.md). Use when: you want casual, short, plain replies with no AI-sounding phrases.
 - [Meeting notes to action items](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/meeting-notes-to-actions.md). Use when: pulling decisions, owners, due dates and open questions out of notes or a transcript as JSON.
+- [Write docs in natural, plain English](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/natural-writing-rules.md). Use when: writing or editing a README, PR description, report or design doc that should not sound AI-generated.
 
 ## Working with AI
 

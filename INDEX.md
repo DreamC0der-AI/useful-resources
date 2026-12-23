@@ -1,6 +1,6 @@
 # Useful Resources: index for LLMs
 
-40 free resources (tools, agent skills, libraries, models, guides), grouped by topic.
+41 free resources (tools, agent skills, libraries, models, guides), grouped by topic.
 
 How to use this index for a task:
 
@@ -12,7 +12,7 @@ How to use this index for a task:
 ## Topics
 
 - **Web and UI design** (6): designing, building, restyling or reviewing a website, app screen or dashboard
-- **Coding agents and agent tools** (4): testing or debugging in a browser, running agents in parallel, building or improving an agent
+- **Coding agents and agent tools** (5): testing or debugging in a browser, running agents in parallel, building or improving an agent
 - **Prompting and using LLMs** (3): writing, debugging or evaluating prompts, or learning to use LLM apps
 - **AI models and model tuning** (2): choosing, running, fine-tuning or modifying an open model
 - **CAD, 3D modeling and 3D printing** (8): designing a part or 3D model, scripting CAD, driving Blender, preparing a 3D print
@@ -24,14 +24,14 @@ How to use this index for a task:
 
 ## Ready-to-use prompts
 
-57 task prompts and 135 sets of coding rules, stored here in full. If one fits the task, open [PROMPTS.md](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/PROMPTS.md) for its link and when to use it.
+59 task prompts and 135 sets of coding rules, stored here in full. If one fits the task, open [PROMPTS.md](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/PROMPTS.md) for its link and when to use it.
 
-- **Coding and code review** (13): Audit a finished change (read-only); Build or optimize a SQL query; Clean up monorepo dependency violations; Code review with severity ranking; Explain a codebase in plain language; Find dead code and tech debt; Onboarding guide to an unfamiliar codebase; Pair programming, one step at a time; Security and architecture audit of a repository; Translate code to another language; Unit tests for Python code; Write a CLAUDE.md for coding agents; Write README, architecture, product and contributing docs
+- **Coding and code review** (14): Audit a finished change (read-only); Audit the quality of a test suite; Build or optimize a SQL query; Clean up monorepo dependency violations; Code review with severity ranking; Explain a codebase in plain language; Find dead code and tech debt; Onboarding guide to an unfamiliar codebase; Pair programming, one step at a time; Security and architecture audit of a repository; Translate code to another language; Unit tests for Python code; Write a CLAUDE.md for coding agents; Write README, architecture, product and contributing docs
 - **Releases and operations** (5): API deprecation and sunset plan; Load test plan; On-call runbook; SLOs, error budgets and alerts; Staged feature rollout plan
 - **Web design and quality checks** (10): Accessibility audit checklist for one screen; Clean, restrained UI system from an idea; Design handoff spec for developers or agents; Extract the design system from a codebase; Plan a page redesign before editing; UI consistency audit; Visual QA across browsers and screen sizes; Web typography rules; Website launch checklist; Website speed audit
 - **Product and ideas** (5): Critique a product requirements document; Insights from a customer interview; Reality check for an idea; Technical co-founder for a non-technical founder; Write a product requirements document
 - **Research, reasoning and data** (6): Examine a claim and its evidence; Find claims in a draft that need a source; Find research gaps in the literature; Full exploratory data analysis; Root cause questions (5 Whys); Strong counter-argument to a text
-- **Writing and meetings** (3): Copy a writing style; Make the AI talk plainly; Meeting notes to action items
+- **Writing and meetings** (4): Copy a writing style; Make the AI talk plainly; Meeting notes to action items; Write docs in natural, plain English
 - **Working with AI** (3): Audit and improve a prompt; Clarify a goal in five questions; Export what an AI remembers about you
 - **Learning, jobs and everyday life** (6): 30-lesson personal tutor; Compare job offers; Decode a job post; Get a refund for a faulty purchase; Prepare a salary negotiation; Review a rental lease
 - **Video and images** (6): 10-second app ad (9:16, HTML); 12-second product video (16:9, HTML); App screenshot gallery page; Landmark poster built from a giant letter (image); Manga page template (image); Turn an image into iridescent glass (image)
@@ -64,6 +64,7 @@ How to use this index for a task:
 
 ## Coding agents and agent tools
 
+- [A2UI — let an AI agent answer with real app UI instead of text](https://github.com/a2ui-project/a2ui): Open-source (Apache 2.0) protocol and SDKs for generative UI. An agent sends the interface as JSON data, and your app draws it with its own native components in React, Angular, Lit, Flutter, SwiftUI or Jetpack Compose, without running code from the agent. Tags: agent-skills, ai-agents, flutter, frontend, generative-ui, mcp, open-source, python, typescript. [notes](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/resources/a2ui.md)
 - [Chrome DevTools for agents (chrome-devtools-mcp) — let AI coding agents control, debug and profile Chrome](https://github.com/ChromeDevTools/chrome-devtools-mcp): Google's free BSD-3-Clause MCP server and CLI that gives a coding agent a live Chrome browser with DevTools. The agent can click through pages, read console errors and network requests, take screenshots, record performance traces, run Lighthouse audits and hunt memory leaks. Tags: agent-skills, ai-agents, browser-automation, claude-code, cli, codex, debugging, mcp, open-source, web-development, web-performance. [notes](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/resources/chrome-devtools-mcp.md)
 - [Harness² (harness2) — Google Research's framework for automatically improving an agent's harness](https://github.com/google-research/harness2): Apache-2.0 plug-and-play framework from Google Research that automatically improves an agent's harness (system prompt, guardrails, memory, tool guidance, subagents, skills, scripts and plugins) while the model weights stay fixed. It refines the harness by comparing runs of the same task, so it needs no ground-truth feedback. Tags: agent-harness, ai-agents, benchmarks, codex, llm, open-source, prompt-optimization, python. [notes](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/resources/harness2.md)
 - [Orca — open-source agent development environment for running coding agents in parallel](https://github.com/stablyai/orca): MIT-licensed desktop "agent IDE" (macOS, Windows, Linux) that runs Claude Code, Codex, Cursor CLI, Copilot and almost any other terminal agent side by side, each in its own git worktree, with chat or raw terminal, diff review, an embedded browser, remote machines, a phone companion app and Orca Bots you can call from Slack, Linear or GitHub. Tags: ai-agents, automation, claude-code, codex, coding-agents, desktop-app, git-worktrees, ide, mobile-app, multi-agent, open-source. [notes](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/resources/orca.md)
