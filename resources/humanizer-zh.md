@@ -18,4 +18,6 @@ Key features:
 - File mode preserves code, commands, paths, links, YAML, headings and anchors. Can take an author sample to match voice, or run review-only ("给出建议，不修改文件").
 - Ships with 18 short test cases, a Markdown file sample and a structure-check script.
 
+Use without installing: read the guide itself at https://raw.githubusercontent.com/op7418/Humanizer-zh/f4518a8eab97b8bfebc66a89d34320a89bef6930/SKILL.md and follow it.
+
 Install: `npx skills add https://github.com/op7418/Humanizer-zh.git`, or clone into `~/.claude/skills/humanizer-zh`. Invoke with `/humanizer-zh`.

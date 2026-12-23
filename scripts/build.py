@@ -282,14 +282,16 @@ OPEN_LISTS = ("Names below are only a preview. Open the list link of every row t
 PROMPT_HELP = [
     "How to use a prompt:",
     "",
-    "1. Pick by the \"Use when\" text and open the link. The prompt is everything below the frontmatter.",
+    "1. Pick by the \"Use when\" text and open the link: the prompt itself is in that file, below the frontmatter.",
     "2. Fill in the blanks from the user's task: `${name}`, `${name:example value}`, `[NAME]` or `[paste]`. "
     "The text after a colon is only an example; replace it.",
     "3. Follow the prompt as a method for the user's task. The user's own instructions always win over it.",
 ]
 RULES_HELP = [
-    "Short lists of defaults for one technology each. Open every one that matches the task before writing or "
-    "reviewing code. `Confidence` is how strongly to hold a rule. The project's existing conventions win.",
+    "This page only links to the rules. The rules themselves are in the linked files: open the ones for your "
+    "task now, before writing or reviewing code.",
+    "",
+    "Each file is a short list of defaults for one technology. `Confidence` is how strongly to hold a rule. The project's existing conventions win.",
 ]
 STYLES_HELP = [
     "Each link is a DESIGN.md file describing the look of one well-known site: colors, type, spacing, "
@@ -368,13 +370,15 @@ def render_map(entries, prompts, styles):
         "",
         "How to use it for a task:",
         "",
-        "1. Find every row below that could help. A task often matches rows in more than one section.",
-        "2. Open the list link of each of those rows. Do not judge or skip an item by its name alone.",
-        "3. In the list, open the `notes` of a tool, or the prompt or rules file itself, before you use it.",
-        "4. Tell the user what you picked and why. If nothing fits, say so and carry on without it.",
+        "1. Pick the rows below that clearly match the task, often from more than one section. "
+        "If none does, tell the user and carry on without this index.",
+        "2. Open the list link of each of those rows.",
+        "3. From the lists, open the files that fit: a tool's `notes`, a prompt or a set of rules. "
+        "**The useful content is in those files, not here or in the lists.** You are not done until you have read them.",
+        "4. Tell the user what you picked and why.",
         "",
-        "If your tool returns a summary instead of this page, ask it for the exact \"open list\" links of the rows "
-        "that match your task, then open those.",
+        "If your tool returns a summary instead of this page, ask it again for the exact \"open list\" links of the "
+        "rows that match your task, then open those.",
         "",
         "## Tools and guides",
         "",
@@ -400,7 +404,8 @@ def render_indexes(entries, prompts, styles):
     }
     for slug, name, when, items in group_entries(entries):
         intro = [f"For {when}.", "",
-                 "Open the `notes` link of each good match before using it: setup, usage tips and caveats are there."]
+                 "This page only describes the tools. Open the `notes` link of each good match before you recommend or use it: "
+                 "setup, usage tips and caveats are there."]
         pages[list_path("tools", slug)] = list_page(name, intro, [entry_line(e) for e in items])
     for slug, name, items in group_prompts(prompts):
         if slug != RULES_GROUP:
