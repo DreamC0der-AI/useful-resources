@@ -9,7 +9,9 @@ type: repo
 author: Fatih Kadir Akın (f)
 ---
 
-Where to get the prompts:
+**Start with the picks:** the best of this collection are already unpacked in this index, one file each: 57 task prompts (code review, audits, launch checklist, data analysis, lease review...) and 135 sets of coding rules by technology. See https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/PROMPTS.md. Search the full collection only if nothing there fits.
+
+Where to get all the prompts:
 - Browse and copy: https://prompts.chat/prompts (text, structured, image and video prompts, plus agent skills)
 - All in one file: https://raw.githubusercontent.com/f/prompts.chat/main/prompts.csv (3,259 rows, about 12 MB, when checked on 2026-12-23; columns `act`, `prompt`, `for_devs`, `type`, `contributor`)
 - Hugging Face dataset: https://huggingface.co/datasets/fka/prompts.chat

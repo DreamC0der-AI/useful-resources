@@ -12,17 +12,20 @@ resources for a task; the [LLM](#llm) section below has the details.
 | Agent-friendly index | `llms.txt` |
 | Agent index with notes | `llms-full.txt` |
 | Raw entries | `resources/<id>.md` |
+| Ready-to-use prompts | `prompts/<id>.md` |
 
 `INDEX.md` in this repository has the same content as `llms.txt`.
 
 ## How it works
 
 - Each resource is one Markdown file in `resources/` with frontmatter.
+- Each file in `prompts/` is one ready-to-use prompt or set of coding rules, picked
+  from a collection in `resources/`. [`PROMPTS.md`](PROMPTS.md) lists them all.
 - `scripts/build.py` (Python standard library only) validates every entry and
   builds `_site/` with the search page, `index.json`, `llms.txt` and `llms-full.txt`.
 - GitHub Actions (`.github/workflows/pages.yml`) validates on every pull request.
   On every push to `main` it deploys to GitHub Pages and updates `INDEX.md`
-  (generated; do not edit it or include it in a pull request).
+  and `PROMPTS.md` (generated; do not edit them or include them in a pull request).
 
 ## Adding an entry
 
@@ -73,6 +76,9 @@ repository is the source of truth, so learn from the files here.
 - **Start here:** read [`https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/INDEX.md`](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/INDEX.md).
   It is one file listing every resource by topic, with a summary, tags and a link
   to its notes. Pick what fits the task, then open the notes of those entries.
+- **Prompts and coding rules:** [`https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/PROMPTS.md`](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/PROMPTS.md)
+  lists ready-to-use prompts by task (code review, launch checklist, data analysis...)
+  and rules by technology (React Native, PostgreSQL, Docker...), each stored in full in `prompts/`.
 - **Give it to an LLM with a task:** paste this after the task:
 
   ```text
@@ -83,7 +89,7 @@ repository is the source of truth, so learn from the files here.
   Frontmatter: `title`, `url`, `topic`, `tags`, `summary`, `date_added`, optional
   `type`, `author`. The Markdown body holds notes: what was learned from the resource.
 - **Search the notes too (with a clone):** `git clone https://github.com/DreamC0der-AI/useful-resources`
-  then `grep -ril "<term>" resources/`.
+  then `grep -ril "<term>" resources/ prompts/`.
 - **Exports on the website** (generated from the same files on every merge):
   [`llms.txt`](https://dreamc0der-ai.github.io/useful-resources/llms.txt) (same as `INDEX.md`),
   [`llms-full.txt`](https://dreamc0der-ai.github.io/useful-resources/llms-full.txt) (with notes),

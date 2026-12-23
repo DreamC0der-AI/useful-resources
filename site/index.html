@@ -26,8 +26,8 @@
 <main class="container">
   <div class="head">
     <div>
-      <h1>Useful resources, newest first</h1>
-      <p>A curated index of useful links.</p>
+      <h1 id="heading">Useful resources, newest first</h1>
+      <p id="intro">A curated index of useful links.</p>
     </div>
     <p class="tally" aria-hidden="true"><span class="reading" id="shown">&nbsp;</span><span class="of" id="total"></span></p>
   </div>
@@ -39,6 +39,10 @@
     <button type="button" class="copy" id="copy" aria-describedby="prompt">Copy prompt</button>
     <p id="copy-status" class="visually-hidden" role="status" aria-live="polite"></p>
   </section>
+  <div class="views" role="group" aria-label="What to show">
+    <button type="button" class="view on" data-view="resources" aria-pressed="true">Resources <span id="n-resources"></span></button>
+    <button type="button" class="view" data-view="prompts" aria-pressed="false">Prompts <span id="n-prompts"></span></button>
+  </div>
   <div class="search">
     <input id="q" type="search" name="q" autocomplete="off" placeholder="Search title, summary, tags, notes" autofocus aria-label="Search resources">
   </div>
@@ -78,25 +82,25 @@
   catch { $("list").removeAttribute("aria-busy"); $("list").innerHTML = '<p class="state">Could not load the index. Try <a href="index.json">index.json</a> directly, or reload the page.</p>'; return; }
   const items = data.resources.map(r => ({...r,
     hay: [r.title, r.summary, r.url, r.notes, r.type, r.author, ...(r.tags||[])].join(" ").toLowerCase()}));
+  const groups = data.prompt_groups || {};
+  const groupIds = Object.keys(groups);
+  const prompts = (data.prompts || []).map(p => ({...p,
+    hay: [p.title, p.use_when, groups[p.group], p.original_title, p.author].join(" ").toLowerCase()}));
+  const VIEWS = {
+    resources: {heading: "Useful resources, newest first", intro: "A curated index of useful links.", noun: ["resource", "resources"],
+      find: "Search title, summary, tags, notes", label: "Search resources", filter: "Filter by tag", items, keys: data.tags.map(t => [t, t]), has: (r, t) => r.tags.includes(t), card: resourceCard},
+    prompts: {heading: "Prompts ready to use", intro: "The best ones picked out of big collections. Copy one, fill in the blanks, paste it into any AI.", noun: ["prompt", "prompts"],
+      find: "Search prompts by task or technology", label: "Search prompts", filter: "Filter by group", items: prompts, keys: groupIds.map(g => [g, groups[g]]), has: (p, g) => p.group === g, card: promptCard},
+  };
+  $("n-resources").textContent = items.length; $("n-prompts").textContent = prompts.length;
   const params = new URLSearchParams(location.search);
-  const active = new Set((params.get("tags") || "").split(",").filter(Boolean));
+  let view = params.get("view") === "prompts" ? "prompts" : "resources";
+  const active = new Set((params.get("tags") || "").split(",").filter(t => VIEWS[view].keys.some(([id]) => id === t)));
   $("q").value = params.get("q") || "";
 
-  function renderTags() {
-    $("tags").innerHTML = data.tags.map(t =>
-      `<button type="button" class="tag${active.has(t) ? " on" : ""}" aria-pressed="${active.has(t)}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
-  }
-  function render() {
-    const terms = $("q").value.toLowerCase().split(/\s+/).filter(Boolean);
-    const hits = items.filter(r =>
-      terms.every(t => r.hay.includes(t)) && [...active].every(t => r.tags.includes(t)));
-    $("count").textContent = `${hits.length} of ${items.length} resources`;
-    $("shown").textContent = String(hits.length).padStart(2, "0");
-    $("total").textContent = `of ${items.length} ${items.length === 1 ? "resource" : "resources"} shown`;
-    $("list").removeAttribute("aria-busy");
-    $("list").innerHTML = hits.length ? hits.map(r => {
-      let host = ""; try { host = new URL(r.url).hostname.replace(/^www\./, ""); } catch {}
-      return `<article class="item${r.type ? " typed" : ""}"${r.type ? ` style="--type-h: ${typeHue(r.type)}"` : ""}>
+  function resourceCard(r) {
+    let host = ""; try { host = new URL(r.url).hostname.replace(/^www\./, ""); } catch {}
+    return `<article class="item${r.type ? " typed" : ""}"${r.type ? ` style="--type-h: ${typeHue(r.type)}"` : ""}>
         <div class="stamp"><time datetime="${esc(r.date_added)}">${esc(r.date_added)}</time>${r.type ? `<span class="type">${esc(r.type)}</span>` : ""}</div>
         <div>
           <h2><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a></h2>
@@ -105,9 +109,73 @@
           <ul class="chips" aria-label="Tags">${r.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
           ${r.notes ? `<details><summary>Notes</summary><div class="notes">${esc(r.notes).replace(/\n/g, "<br>")}</div></details>` : ""}
         </div>
-      </article>`; }).join("")
-      : '<p class="state">Nothing matches that search and those tags.</p>';
+      </article>`;
+  }
+  // Short name of the collection a prompt came from: its title up to the dash.
+  const sourceOf = (p) => { const r = items.find(i => i.id === p.source); return {url: r?.url || "", name: (r?.title || p.source).split(" — ")[0]}; };
+  function promptCard(p) {
+    const hue = Math.round(groupIds.indexOf(p.group) * 360 / groupIds.length + 20) % 360;
+    return `<article class="item typed" style="--type-h: ${hue}">
+        <div class="stamp"><span class="type">${esc(groups[p.group])}</span></div>
+        <div>
+          <h2>${esc(p.title)}</h2>
+          <p class="summary">Use when: ${esc(p.use_when)}.</p>
+          <p class="by">By ${esc(p.author || "unknown")}, from <a href="${esc(sourceOf(p).url)}" target="_blank" rel="noopener">${esc(sourceOf(p).name)}</a></p>
+          <button type="button" class="copy" data-copy="${esc(p.path)}" aria-label="Copy prompt: ${esc(p.title)}">Copy prompt</button>
+          <details data-path="${esc(p.path)}"><summary>Read the prompt</summary><div class="notes notes--prompt">Loading…</div></details>
+        </div>
+      </article>`;
+  }
+  // The file is frontmatter followed by the prompt; only the prompt is shown and copied.
+  const texts = new Map();
+  const promptText = (path) => {
+    if (!texts.has(path)) texts.set(path, fetch(path).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(t => t.replace(/^---\n[\s\S]*?\n---\n+/, "").trim()).catch(e => { texts.delete(path); throw e; }));
+    return texts.get(path);
+  };
+  async function copyPrompt(button) {
+    const path = button.dataset.copy;
+    let label = "Copied";
+    try {
+      // Safari only allows a late clipboard write when it gets the promise up front.
+      if (window.ClipboardItem) await navigator.clipboard.write([new ClipboardItem({"text/plain": promptText(path).then(t => new Blob([t], {type: "text/plain"}))})]);
+      else await navigator.clipboard.writeText(await promptText(path));
+    } catch { // Clipboard blocked: open the text so it can be copied by hand.
+      label = "Copy it below"; button.parentElement.querySelector("details").open = true;
+    }
+    button.textContent = label; button.classList.toggle("done", label === "Copied");
+    $("copy-status").textContent = label === "Copied" ? "Prompt copied." : "Could not copy. The prompt is open below the button.";
+    setTimeout(() => { button.textContent = "Copy prompt"; button.classList.remove("done"); $("copy-status").textContent = ""; }, 2500);
+  }
+  function renderTags() {
+    $("tags").setAttribute("aria-label", VIEWS[view].filter);
+    $("tags").innerHTML = VIEWS[view].keys.map(([id, name]) =>
+      `<button type="button" class="tag${active.has(id) ? " on" : ""}" aria-pressed="${active.has(id)}" data-t="${esc(id)}">${esc(name)}</button>`).join("");
+  }
+  function renderView() {
+    const v = VIEWS[view];
+    $("heading").textContent = v.heading; $("intro").textContent = v.intro;
+    $("q").placeholder = v.find; $("q").setAttribute("aria-label", v.label);
+    for (const b of document.querySelectorAll(".view")) {
+      const on = b.dataset.view === view;
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+    }
+  }
+  function render() {
+    const terms = $("q").value.toLowerCase().split(/\s+/).filter(Boolean);
+    const v = VIEWS[view];
+    // A prompt has one group, so picking two groups means either; tags on a resource narrow it down.
+    const picked = [...active];
+    const hits = v.items.filter(r => terms.every(t => r.hay.includes(t)) &&
+      (view === "prompts" ? !picked.length || picked.some(t => v.has(r, t)) : picked.every(t => v.has(r, t))));
+    $("count").textContent = `${hits.length} of ${v.items.length} ${v.noun[1]}`;
+    $("shown").textContent = String(hits.length).padStart(2, "0");
+    $("total").textContent = `of ${v.items.length} ${v.noun[v.items.length === 1 ? 0 : 1]} shown`;
+    $("list").removeAttribute("aria-busy");
+    $("list").innerHTML = hits.length ? hits.map(v.card).join("")
+      : '<p class="state">Nothing matches that search and those filters.</p>';
     const p = new URLSearchParams();
+    if (view !== "resources") p.set("view", view);
     if ($("q").value) p.set("q", $("q").value);
     if (active.size) p.set("tags", [...active].join(","));
     history.replaceState(null, "", p.toString() ? "?" + p : location.pathname);
@@ -118,7 +186,18 @@
     renderTags(); render();
   });
   $("q").addEventListener("input", render);
-  renderTags(); render();
+  document.querySelector(".views").addEventListener("click", e => {
+    const next = e.target.closest(".view")?.dataset.view; if (!next || next === view) return;
+    view = next; active.clear(); renderView(); renderTags(); render();
+  });
+  $("list").addEventListener("click", e => { const b = e.target.closest("[data-copy]"); if (b) copyPrompt(b); });
+  // "toggle" does not bubble, so listen while it travels down.
+  $("list").addEventListener("toggle", e => {
+    const d = e.target; if (!d.open || !d.dataset.path) return;
+    const box = d.querySelector(".notes");
+    promptText(d.dataset.path).then(t => { box.textContent = t; }, () => { box.textContent = "Could not load this prompt. Close and open it to try again."; });
+  }, true);
+  renderView(); renderTags(); render();
 })();
 </script>
 </body>
