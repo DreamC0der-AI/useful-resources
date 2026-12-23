@@ -2,7 +2,7 @@
 
 For designing a part or 3D model, writing CAD as code, driving Blender, preparing a 3D print.
 
-Open the `notes` link of each good match before using it: setup, usage tips and caveats are there.
+This page only describes the tools. Open the `notes` link of each good match before you recommend or use it: setup, usage tips and caveats are there.
 
 Part of the [Useful Resources index](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/INDEX.md).
 

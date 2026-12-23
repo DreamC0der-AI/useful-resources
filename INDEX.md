@@ -4,12 +4,12 @@ A map of 41 free tools and guides, 194 ready-to-use prompts and coding rules, an
 
 How to use it for a task:
 
-1. Find every row below that could help. A task often matches rows in more than one section.
-2. Open the list link of each of those rows. Do not judge or skip an item by its name alone.
-3. In the list, open the `notes` of a tool, or the prompt or rules file itself, before you use it.
-4. Tell the user what you picked and why. If nothing fits, say so and carry on without it.
+1. Pick the rows below that clearly match the task, often from more than one section. If none does, tell the user and carry on without this index.
+2. Open the list link of each of those rows.
+3. From the lists, open the files that fit: a tool's `notes`, a prompt or a set of rules. **The useful content is in those files, not here or in the lists.** You are not done until you have read them.
+4. Tell the user what you picked and why.
 
-If your tool returns a summary instead of this page, ask it for the exact "open list" links of the rows that match your task, then open those.
+If your tool returns a summary instead of this page, ask it again for the exact "open list" links of the rows that match your task, then open those.
 
 ## Tools and guides
 

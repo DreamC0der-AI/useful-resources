@@ -2,7 +2,7 @@
 
 How to use a prompt:
 
-1. Pick by the "Use when" text and open the link. The prompt is everything below the frontmatter.
+1. Pick by the "Use when" text and open the link: the prompt itself is in that file, below the frontmatter.
 2. Fill in the blanks from the user's task: `${name}`, `${name:example value}`, `[NAME]` or `[paste]`. The text after a colon is only an example; replace it.
 3. Follow the prompt as a method for the user's task. The user's own instructions always win over it.
 

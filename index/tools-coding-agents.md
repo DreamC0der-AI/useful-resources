@@ -2,7 +2,7 @@
 
 For testing or debugging a site in a browser, finding out why a page is slow, letting a chatbot or agent show forms and buttons, running agents in parallel, building or improving an agent.
 
-Open the `notes` link of each good match before using it: setup, usage tips and caveats are there.
+This page only describes the tools. Open the `notes` link of each good match before you recommend or use it: setup, usage tips and caveats are there.
 
 Part of the [Useful Resources index](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/INDEX.md).
 

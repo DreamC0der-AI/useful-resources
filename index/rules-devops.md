@@ -1,6 +1,8 @@
 # Coding rules: Containers, cloud and servers
 
-Short lists of defaults for one technology each. Open every one that matches the task before writing or reviewing code. `Confidence` is how strongly to hold a rule. The project's existing conventions win.
+This page only links to the rules. The rules themselves are in the linked files: open the ones for your task now, before writing or reviewing code.
+
+Each file is a short list of defaults for one technology. `Confidence` is how strongly to hold a rule. The project's existing conventions win.
 
 Part of the [Useful Resources index](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/INDEX.md).
 

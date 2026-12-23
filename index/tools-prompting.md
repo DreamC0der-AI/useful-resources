@@ -2,7 +2,7 @@
 
 For writing, debugging or evaluating prompts, or learning to use LLM apps.
 
-Open the `notes` link of each good match before using it: setup, usage tips and caveats are there.
+This page only describes the tools. Open the `notes` link of each good match before you recommend or use it: setup, usage tips and caveats are there.
 
 Part of the [Useful Resources index](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/INDEX.md).
 
