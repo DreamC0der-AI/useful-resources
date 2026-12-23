@@ -48,14 +48,18 @@ MAX_INDEX_BYTES = 20_000
 # topic slug -> (heading, when an agent should look here). Order = order in the index.
 TOPICS = {
     "web-design": ("Web and UI design", "designing, building, restyling or reviewing a website, app screen or dashboard"),
-    "coding-agents": ("Coding agents and agent tools", "testing or debugging a site in a browser, finding out why a page is slow, letting a chatbot or agent show forms and buttons, running agents in parallel, building or improving an agent"),
+    "coding-agents": ("Coding agents and agent tools", "testing or debugging a site in a browser, finding out why a page is slow, letting a chatbot or agent show forms and buttons, running agents in parallel, building or improving an agent, or finding example agent and document-chat apps"),
     "prompting": ("Prompting and using LLMs", "writing, debugging or evaluating prompts, or learning to use LLM apps"),
-    "ai-models": ("AI models and model tuning", "running, fine-tuning or changing the behavior of an open language model, or forecasting market prices"),
+    "ai-models": ("AI models and model tuning", "running a language model on your own computer, fine-tuning or changing the behavior of an open model, or forecasting market prices"),
     "cad-3d-modeling": ("CAD, 3D modeling and 3D printing", "designing a part or 3D model, writing CAD as code, driving Blender, preparing a 3D print"),
-    "game-3d-assets": ("Games, 3D assets and 3D capture", "making a game, making its characters, trees, materials or textures, or turning photos into 3D"),
-    "simulation-robotics": ("Physics simulation and robotics", "simulating physics or training and testing robots"),
+    "game-3d-assets": ("Games, 3D assets and 3D capture", "making a game, finding free ready-made 3D models, making characters, trees, materials or textures, or turning photos into 3D"),
+    "simulation-robotics": ("Physics simulation and robotics", "simulating physics, building a robot arm, or training and testing robots"),
     "video-animation": ("Video, animation and motion graphics", "making or editing a video, animation, motion graphics, captions or visual effects, or turning HTML into MP4"),
-    "voice-audio": ("Voice and audio", "generating speech, narration or a voiceover in many languages, or cloning a voice"),
+    "voice-audio": ("Voice and audio", "generating speech, narration or a voiceover in many languages, cloning a voice, or turning speech into text or subtitles"),
+    "images-diagrams": ("Images and diagrams", "generating or editing images with open models, or drawing a diagram, flowchart or wireframe"),
+    "documents-data": ("Documents, PDFs and OCR", "reading a PDF, scan or photo of text (OCR), converting office files to Markdown, or asking questions about a pile of documents"),
+    "web-data": ("Web data, scraping and free APIs", "collecting data from websites, finding a free API or test data, or downloading video, audio or subtitles"),
+    "learning": ("Learning to build and finding more", "learning programming or how a technology works by building it, or looking for a list of resources on a topic not covered here"),
     "writing-news": ("Writing and news", "making Chinese text sound natural, or collecting and summarizing news"),
 }
 # prompt group slug -> heading. Order = order in PROMPTS.md.
