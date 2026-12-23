@@ -13,7 +13,7 @@ resources for a task; the [LLM](#llm) section below has the details.
 | Agent index with notes | `llms-full.txt` |
 | Raw entries | `resources/<id>.md` |
 | Ready-to-use prompts | `prompts/<id>.md` |
-| Design style guides | listed in `index.json` |
+| Design style guides, video blocks | listed in `index.json` |
 
 `INDEX.md` in this repository has the same content as `llms.txt`: a short map that links to
 one small list per topic in `index/`.
@@ -31,6 +31,7 @@ one small list per topic in `index/`.
 
 - `styles/*.json` describes design style guides kept in other repositories, with a
   link to each. [`STYLES.md`](STYLES.md) maps them.
+- `blocks/*.json` does the same for ready-made animated video blocks. `INDEX.md` maps them.
 
 ## Adding an entry
 
@@ -83,8 +84,9 @@ repository is the source of truth, so learn from the files here.
   and design style, and links to one small list per topic.
 - **Then open the lists that fit the task**, in `index/`. They have a description and a
   direct link for each item: `tools-*` (tools and guides, with a link to their notes),
-  `prompts-*` (task prompts), `rules-*` (coding rules by technology) and `styles-*`
-  (DESIGN.md files that give a UI the look of a well-known site).
+  `prompts-*` (task prompts), `rules-*` (coding rules by technology), `styles-*`
+  (DESIGN.md files that give a UI the look of a well-known site, and looks for video frames)
+  and `blocks-*` (animated video blocks in HTML).
 - **Then open the item itself** (notes, prompt, rules or style guide) before using it.
 - **Give it to an LLM with a task:** paste this after the task:
 

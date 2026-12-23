@@ -15,11 +15,12 @@ has the details.
 | --- | --- |
 | `resources/<id>.md` | One resource per file: YAML-style frontmatter + Markdown notes. This is the data. |
 | `INDEX.md` | The map an LLM reads first: names everything and links to one list per topic. Generated on `main` by GitHub Actions: never edit it or add it to a PR. |
-| `index/` | The lists: `tools-<topic>.md`, `prompts-<group>.md`, `rules-<area>.md`, `styles-<group>.md`, with a direct link for each item. Generated like `INDEX.md`. |
+| `index/` | The lists: `tools-<topic>.md`, `prompts-<group>.md`, `rules-<area>.md`, `styles-<group>.md`, `blocks-<group>.md`, with a direct link for each item. Generated like `INDEX.md`. |
 | `prompts/<id>.md` | One ready-to-use prompt per file, taken from a collection in `resources/`: frontmatter + the prompt text. Files named `rules-*` are coding rules for one technology. |
 | `PROMPTS.md` | The prompts and coding rules part of the map. Generated on `main` like `INDEX.md`: never edit it or add it to a PR. |
 | `styles/<source>.json` | Design style guides in one other repository: a description of each and a link to a fixed version. |
 | `STYLES.md` | The design styles part of the map. Generated on `main` like `INDEX.md`: never edit it or add it to a PR. |
+| `blocks/<source>.json` | Ready-made animated video blocks in one other repository: a description of each and a link to a fixed version. |
 | `resources/_template.md` | Template for new entries (not a resource). |
 | `scripts/build.py` | Validates entries and builds the site (Python standard library only). |
 | `site/` | Search page source (HTML/CSS). |
@@ -106,6 +107,8 @@ For the items of a collection:
 - **Design style guides** go into `styles/<source>.json`: write your own one-line
   description from the file itself, not from the collection's README, which can be
   out of date.
+- **Animated video blocks** go into `blocks/<source>.json`, with a `group` from
+  `BLOCK_GROUPS` in `scripts/build.py`. They are listed for LLMs only, not on the website.
 - **Links to other tools or articles:** add the good ones as entries of their own,
   under the same free-only and privacy rules.
 - **Anything else:** add a folder and a generated list in the same way if there are
