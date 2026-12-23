@@ -1,6 +1,7 @@
 ---
 title: Horizon — self-hosted AI news radar that writes daily briefings in English and Chinese
 url: https://github.com/Thysrael/Horizon
+topic: writing-news
 tags: [news, rss, news-aggregator, automation, llm, ai-tools, agent-skills, mcp, self-hosted, chinese, python, open-source]
 summary: MIT-licensed Python tool that collects items from RSS, Hacker News, Reddit, Telegram, X, GitHub and other sources, uses an LLM to score, filter and deduplicate them, and writes a daily briefing in English and Chinese. You run it yourself with your own AI provider key or a local Ollama model.
 date_added: 2026-12-23

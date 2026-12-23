@@ -1,6 +1,7 @@
 ---
 title: GPT-SoVITS — few-shot voice cloning and text-to-speech WebUI
 url: https://github.com/bilibili/GPT-SoVITS
+topic: voice-audio
 tags: [tts, text-to-speech, voice-cloning, speech, audio, webui, pytorch, python, open-source]
 summary: MIT-licensed text-to-speech and voice-cloning toolkit with a WebUI. Zero-shot TTS from a 5-second voice sample, or fine-tune on about 1 minute of audio for a closer match; speaks Chinese, English, Japanese, Korean and Cantonese, including across languages.
 date_added: 2026-12-21

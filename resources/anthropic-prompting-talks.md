@@ -1,6 +1,7 @@
 ---
 title: Anthropic's prompting talks — The prompting playbook, Prompting 101, Prompting for Agents, Designing with Claude (videos)
 url: https://www.youtube.com/watch?v=G2B0YWuJUgI
+topic: prompting
 tags: [llm, claude, prompting, prompt-engineering, ai-agents, evals, tutorial, video]
 summary: Four free talks by Anthropic staff from the Code with Claude events (about 2 hours in total) on writing, debugging and evaluating prompts for Claude, prompting agents, and going from prototype to product. The link opens The prompting playbook (2026); the other three are linked in the notes.
 date_added: 2026-12-22

@@ -1,6 +1,7 @@
 ---
 title: TreeGen Studio (ProcThreeTree) — browser procedural tree, LOD and wind generator for game engines
 url: https://github.com/SamG-Coder/ProcThreeTree
+topic: game-3d-assets
 tags: [procedural-generation, 3d, trees, vegetation, game-dev, webgl, threejs, unity, unreal-engine, godot, blender, open-source]
 summary: Open-source (MIT) WebGL2 studio that generates tree meshes, textures, LODs, collision and wind data from 1,362 plant presets, with import plugins for Unity, Unreal (incl. Nanite), Godot, Blender and Three.js.
 date_added: 2026-12-14

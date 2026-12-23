@@ -1,6 +1,7 @@
 ---
 title: Impeccable — design commands and "AI slop" detector for coding agents
 url: https://github.com/pbakaus/impeccable
+topic: web-design
 tags: [ai-agents, claude-code, codex, agent-skills, web-design, frontend, design-system, open-source]
 summary: Open-source (Apache 2.0) skill and CLI that improves existing interfaces through commands such as critique, audit, polish and bolder, and flags AI-looking design with 63 fixed rules that need no LLM or API key.
 date_added: 2026-12-23

@@ -1,6 +1,7 @@
 ---
 title: Harness² (harness2) — Google Research's framework for automatically improving an agent's harness
 url: https://github.com/google-research/harness2
+topic: coding-agents
 tags: [ai-agents, llm, agent-harness, prompt-optimization, benchmarks, codex, python, open-source]
 summary: Apache-2.0 plug-and-play framework from Google Research that automatically improves an agent's harness (system prompt, guardrails, memory, tool guidance, subagents, skills, scripts and plugins) while the model weights stay fixed. It refines the harness by comparing runs of the same task, so it needs no ground-truth feedback.
 date_added: 2026-12-21

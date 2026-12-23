@@ -1,6 +1,7 @@
 ---
 title: Brush — 3D Gaussian splatting that runs on almost any device
 url: https://github.com/ArthurBrussee/brush
+topic: game-3d-assets
 tags: [gaussian-splatting, 3d-reconstruction, 3d, computer-vision, webgpu, rust, open-source]
 summary: Apache-2.0 3D reconstruction engine in Rust that trains and views Gaussian splats from photos on macOS, Windows, Linux, Android and in the browser. It works on AMD, NVIDIA and Intel graphics with no CUDA setup.
 date_added: 2026-12-23

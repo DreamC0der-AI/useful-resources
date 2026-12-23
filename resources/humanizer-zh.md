@@ -1,6 +1,7 @@
 ---
 title: Humanizer-zh — Chinese text-polishing skill that removes AI-style writing patterns
 url: https://github.com/op7418/Humanizer-zh
+topic: writing-news
 tags: [ai-agents, claude-code, agent-skills, writing, editing, chinese, ai-writing, open-source]
 summary: Open-source (MIT) agent skill for Claude Code and similar agents that edits Chinese articles, comments and docs to strip filler, repetition and templated "AI-flavoured" phrasing while keeping facts, certainty level and the author's voice.
 date_added: 2026-12-14

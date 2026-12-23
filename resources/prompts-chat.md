@@ -1,6 +1,7 @@
 ---
 title: prompts.chat — open-source prompt library (formerly Awesome ChatGPT Prompts)
 url: https://github.com/f/prompts.chat
+topic: prompting
 tags: [llm, chatgpt, claude, prompting, prompt-engineering, agent-skills, ai-agents, claude-code, mcp, dataset, self-hosted, open-source]
 summary: Free community library of prompts for ChatGPT, Claude, Gemini and other AI models, with over 3,200 public-domain prompts downloadable as one CSV. It also has a website, a CLI, a Claude Code plugin, an MCP server and a free book on prompting.
 date_added: 2026-12-23

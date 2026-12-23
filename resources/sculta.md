@@ -1,6 +1,7 @@
 ---
 title: Sculta — small headless 3D modeling engine built for AI agents
 url: https://github.com/wrong-nebula/sculta
+topic: cad-3d-modeling
 tags: [3d, 3d-modeling, cad, mcp, ai-agents, agent-skills, procedural-generation, rust, webassembly, open-source]
 summary: GPL-3.0 headless 3D modeling engine in pure Rust that AI agents drive through a CLI, WASM package or MCP server instead of scripting Blender. Models are written in a short pipe language, checked for watertight geometry, previewed without a GPU and exported to GLB, STL, 3MF, STEP, USDZ and more.
 date_added: 2026-12-23

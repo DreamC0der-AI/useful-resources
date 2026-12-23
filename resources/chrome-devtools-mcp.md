@@ -1,6 +1,7 @@
 ---
 title: Chrome DevTools for agents (chrome-devtools-mcp) — let AI coding agents control, debug and profile Chrome
 url: https://github.com/ChromeDevTools/chrome-devtools-mcp
+topic: coding-agents
 tags: [mcp, browser-automation, debugging, web-performance, web-development, ai-agents, agent-skills, claude-code, codex, cli, open-source]
 summary: Google's free BSD-3-Clause MCP server and CLI that gives a coding agent a live Chrome browser with DevTools. The agent can click through pages, read console errors and network requests, take screenshots, record performance traces, run Lighthouse audits and hunt memory leaks.
 date_added: 2026-12-23

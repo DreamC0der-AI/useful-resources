@@ -1,6 +1,7 @@
 ---
 title: Material Maker — node-based procedural textures and 3D painting
 url: https://github.com/RodZill4/material-maker
+topic: game-3d-assets
 tags: [textures, materials, shaders, 3d, procedural-generation, game-dev, godot, unity, unreal-engine, desktop-app, open-source]
 summary: MIT-licensed desktop tool built on Godot for making PBR materials by connecting nodes and for painting 3D models. It exports to Godot, Unity and Unreal, and is a free alternative to paid material editors.
 date_added: 2026-12-23

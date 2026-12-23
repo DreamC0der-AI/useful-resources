@@ -1,6 +1,7 @@
 ---
 title: How I use LLMs — Andrej Karpathy's practical guide to LLM apps (video)
 url: https://www.youtube.com/watch?v=EWvNQjAaOHw
+topic: prompting
 tags: [llm, chatgpt, ai-tools, prompting, tutorial, video, karpathy, beginner-friendly]
 summary: Free ~2h11m YouTube walkthrough (Feb 2025) where Andrej Karpathy shows, by example, how he uses ChatGPT and other LLM apps day to day: tokens and context windows, picking models, thinking models, search, deep research, file uploads, code tools, voice, images and video.
 date_added: 2026-12-17

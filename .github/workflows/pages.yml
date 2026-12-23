@@ -27,6 +27,33 @@ jobs:
         with:
           path: _site
 
+  # Keeps INDEX.md on main in step with resources/, so pull requests never touch it.
+  index:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Update INDEX.md
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python3 scripts/build.py --index INDEX.md
+            git add INDEX.md
+            if git diff --cached --quiet; then echo "INDEX.md is up to date"; exit 0; fi
+            git commit -m "Update INDEX.md"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+
   deploy:
     if: github.ref == 'refs/heads/main'
     needs: build

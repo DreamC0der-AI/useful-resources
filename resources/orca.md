@@ -1,6 +1,7 @@
 ---
 title: Orca — open-source agent development environment for running coding agents in parallel
 url: https://github.com/stablyai/orca
+topic: coding-agents
 tags: [ai-agents, multi-agent, coding-agents, claude-code, codex, git-worktrees, ide, desktop-app, mobile-app, automation, open-source]
 summary: MIT-licensed desktop "agent IDE" (macOS, Windows, Linux) that runs Claude Code, Codex, Cursor CLI, Copilot and almost any other terminal agent side by side, each in its own git worktree, with chat or raw terminal, diff review, an embedded browser, remote machines, a phone companion app and Orca Bots you can call from Slack, Linear or GitHub.
 date_added: 2026-12-19

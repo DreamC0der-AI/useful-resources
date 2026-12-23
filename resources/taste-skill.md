@@ -1,6 +1,7 @@
 ---
 title: Taste Skill — design skill that picks a visual direction and checks it in a browser
 url: https://github.com/Leonxlnx/taste-skill
+topic: web-design
 tags: [ai-agents, claude-code, codex, agent-skills, web-design, frontend, open-source]
 summary: Open-source (MIT) skill that helps coding agents design and build websites, portfolios and dashboards from a brief and your assets, choosing the layout, writing the copy and reviewing the result in a real browser.
 date_added: 2026-12-23

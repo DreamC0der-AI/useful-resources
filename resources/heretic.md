@@ -1,6 +1,7 @@
 ---
 title: Heretic — training-free LLM behavior modification (abliteration)
 url: https://github.com/p-e-w/heretic
+topic: ai-models
 tags: [llm, abliteration, model-editing, refusal-removal, alignment, interpretability, hugging-face, pytorch, python, open-source]
 summary: AGPL-3.0 command-line tool that modifies an open-weight language model's behavior without training, using directional ablation ("abliteration") tuned automatically by an optimizer. By default it removes refusals/censorship; configs also cut slop, sycophancy, humor or response length.
 date_added: 2026-12-18

@@ -1,6 +1,7 @@
 ---
 title: OpenMontage — open-source agentic video production system
 url: https://github.com/OpenMontageInc/OpenMontage
+topic: video-animation
 tags: [ai-agents, claude-code, agent-skills, video, video-editing, animation, remotion, tts, open-source]
 summary: Open-source (AGPLv3) system that turns an AI coding assistant (Claude Code, Codex, Cursor, Copilot, Windsurf) into a full video studio — research, script, assets, edit and render through structured pipelines, with a zero-API-key free path.
 date_added: 2026-12-15

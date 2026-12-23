@@ -1,6 +1,7 @@
 ---
 title: UI UX Pro Max — skill that generates a design system for your product
 url: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+topic: web-design
 tags: [ai-agents, claude-code, codex, agent-skills, web-design, frontend, design-system, open-source]
 summary: Open-source (MIT) skill for Claude Code, Cursor, Codex and other coding agents that matches a product to a searchable design database and outputs a full design system (page pattern, style, colours, fonts, effects, things to avoid).
 date_added: 2026-12-23

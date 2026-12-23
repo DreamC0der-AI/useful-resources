@@ -1,6 +1,7 @@
 ---
 title: sand3d — 3D modeling in Python, built for LLMs
 url: https://github.com/Sandflow-ai/sand3d
+topic: cad-3d-modeling
 tags: [3d, 3d-modeling, cad, blender, procedural-generation, robotics, llm, dataset, python, open-source]
 summary: Apache-2.0 Python library from Sandflow for writing 3D objects as short programs on top of Blender's bpy module, designed so that an LLM can write them in few tokens. It covers mechanical parts, jointed assemblies and natural forms, and exports to GLB, URDF, USD, IFC, OBJ and STL.
 date_added: 2026-12-23

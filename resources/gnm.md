@@ -1,6 +1,7 @@
 ---
 title: GNM (Generative aNthropometric Model) — Google's open 3D parametric human head model and fitting tools
 url: https://github.com/google/GNM
+topic: game-3d-assets
 tags: [3d, computer-vision, 3dmm, face, digital-human, avatars, python, pytorch, hugging-face, open-source]
 summary: Apache-2.0 ecosystem of 3D parametric human models (3DMMs) and perception tools from Google. It ships GNM Head, a statistical 3D head and face model with separate identity, expression and pose controls, and GNM Prediction, which fits GNM Head meshes from a single RGB image or monocular video.
 date_added: 2026-12-21

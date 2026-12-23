@@ -1,6 +1,7 @@
 ---
 title: Awesome DESIGN.md — ready-made design guides for AI coding agents
 url: https://github.com/VoltAgent/awesome-design-md
+topic: web-design
 tags: [ai-agents, web-design, frontend, design-system, prompting, open-source]
 summary: Open-source (MIT) collection of 134 DESIGN.md files describing the visual style of well-known sites (Claude, Linear, Vercel, Apple, Supabase...); copy one into a project and an AI agent builds UI in that style.
 date_added: 2026-12-23

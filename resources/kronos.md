@@ -1,6 +1,7 @@
 ---
 title: Kronos — open-source foundation model for financial candlesticks (K-lines)
 url: https://github.com/shiyu-coder/Kronos
+topic: ai-models
 tags: [machine-learning, time-series, forecasting, finance, quant, foundation-model, transformer, pytorch, hugging-face, open-source]
 summary: MIT-licensed family of decoder-only foundation models pre-trained on K-line (OHLCV) data from 45+ global exchanges, with open weights on Hugging Face, a simple Python predictor API and fine-tuning scripts (AAAI 2026).
 date_added: 2026-12-17

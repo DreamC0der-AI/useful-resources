@@ -1,6 +1,7 @@
 ---
 title: GPT-code-video-skills — agent skill for code-made videos and reverse-engineering video prompts
 url: https://github.com/zhenbai123/GPT-code-video-skills
+topic: video-animation
 tags: [ai-agents, claude-code, agent-skills, video, animation, remotion, prompt-engineering, chinese, open-source]
 summary: Open-source (MIT) agent skill (`video-code-studio`) that helps a coding agent make videos purely in code, break down a reference video into shots and reverse-engineer its prompts, and pick from a catalog of 662 open-source video skills.
 date_added: 2026-12-14

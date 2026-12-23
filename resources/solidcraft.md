@@ -1,6 +1,7 @@
 ---
 title: SolidCraft — open-source parametric CAD with a built-in MCP server
 url: https://github.com/tangency-labs/solidcraft
+topic: cad-3d-modeling
 tags: [cad, 3d, 3d-modeling, mcp, ai-agents, 3d-printing, desktop-app, rust, open-source]
 summary: Free parametric 3D CAD (MIT or Apache-2.0) for Windows, macOS, Linux and the browser, written in Rust. It covers parts, sheet metal, assemblies and drawings, and AI agents can run the same commands as a person through its MCP server or chat panel.
 date_added: 2026-12-23

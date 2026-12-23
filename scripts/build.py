@@ -5,12 +5,14 @@ Reads resources/*.md (YAML-style frontmatter + optional markdown notes) and writ
 into the output directory (default: _site/):
 
   index.json     machine-readable list of every resource
-  llms.txt       compact plain-text index for LLM agents
+  llms.txt       compact index for LLM agents, grouped by topic
   llms-full.txt  every resource including its notes
   resources/     each source .md copied as-is
   index.html     the static search page (copied from site/)
 
-Standard library only. Use `--check` to validate entries without writing.
+Standard library only. Use `--check` to validate entries without writing, or
+`--index INDEX.md` to write only the compact index (same content as llms.txt).
+On `main`, GitHub Actions does that and commits INDEX.md; never edit it by hand.
 """
 import argparse
 import json
@@ -25,7 +27,20 @@ SITE_SRC = ROOT / "site"
 REPO_URL = "https://github.com/DreamC0der-AI/useful-resources"
 RAW_URL = "https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main"
 
-REQUIRED = ["title", "url", "tags", "summary", "date_added"]
+# topic slug -> (heading, when an agent should look here). Order = order in the index.
+TOPICS = {
+    "web-design": ("Web and UI design", "designing, building, restyling or reviewing a website, app screen or dashboard"),
+    "coding-agents": ("Coding agents and agent tools", "testing or debugging in a browser, running agents in parallel, building or improving an agent"),
+    "prompting": ("Prompting and using LLMs", "writing, debugging or evaluating prompts, or learning to use LLM apps"),
+    "ai-models": ("AI models and model tuning", "choosing, running, fine-tuning or modifying an open model"),
+    "cad-3d-modeling": ("CAD, 3D modeling and 3D printing", "designing a part or 3D model, scripting CAD, driving Blender, preparing a 3D print"),
+    "game-3d-assets": ("Games, 3D assets and 3D capture", "making a game, characters, trees, materials or textures, or turning photos into 3D"),
+    "simulation-robotics": ("Physics simulation and robotics", "simulating physics or training and testing robots"),
+    "video-animation": ("Video, animation and motion graphics", "making or editing a video, animation, motion graphics or visual effects"),
+    "voice-audio": ("Voice and audio", "generating speech, narration or a cloned voice"),
+    "writing-news": ("Writing and news", "polishing text or collecting and summarizing news"),
+}
+REQUIRED = ["title", "url", "topic", "tags", "summary", "date_added"]
 OPTIONAL = ["type", "author"]
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -88,6 +103,9 @@ def load_entries():
         unknown = set(data) - set(REQUIRED) - set(OPTIONAL)
         if unknown:
             errors.append(f"{rel}: unknown field(s) {sorted(unknown)}")
+        if data.get("topic") and data["topic"] not in TOPICS:
+            errors.append(f"{rel}: unknown topic '{data['topic']}' (use one of: {', '.join(TOPICS)}; "
+                          "or add one to TOPICS in scripts/build.py)")
         if isinstance(data.get("tags"), str):
             data["tags"] = [data["tags"]]
         data["tags"] = sorted({t.strip().lower() for t in data.get("tags", []) if t.strip()})
@@ -110,26 +128,30 @@ def load_entries():
 
 def render_llms(entries, full):
     lines = [
-        "# Useful Resources",
+        "# Useful Resources: index for LLMs",
         "",
-        "> A curated, tagged index of useful links. Machine-readable data: index.json.",
-        "> Each entry: title, url, tags, summary, date_added (+ optional type, author, notes).",
+        f"{len(entries)} free resources (tools, agent skills, libraries, models, guides), grouped by topic.",
         "",
-        f"Source repository (canonical; read the LLM section of README.md first): {REPO_URL}#llm",
-        f"Raw entry files: {RAW_URL}/resources/<id>.md",
+        "How to use this index for a task:",
         "",
-        f"Total resources: {len(entries)}",
+        "1. Check the topics below for anything that would help with the task. A task can match several topics.",
+        "2. For each good match, open its `notes` link before using it: setup, usage tips and caveats are there.",
+        "3. Tell the user which resources you picked and why. If nothing fits, say so and carry on without them.",
+        "",
+        "## Topics",
         "",
     ]
-    tags = sorted({t for e in entries for t in e["tags"]})
-    if tags:
-        lines += ["Tags: " + ", ".join(tags), ""]
-    lines += ["## Resources", ""]
-    for e in entries:
-        lines.append(f"- [{e['title']}]({e['url']}): {e['summary']} "
-                     f"(tags: {', '.join(e['tags'])}; added {e['date_added']})")
-        if full and e["notes"]:
-            lines += ["", "  " + e["notes"].replace("\n", "\n  "), ""]
+    groups = [(name, when, [e for e in entries if e["topic"] == slug])
+              for slug, (name, when) in TOPICS.items()]
+    groups = [g for g in groups if g[2]]
+    lines += [f"- **{name}** ({len(items)}): {when}" for name, when, items in groups]
+    for name, _, items in groups:
+        lines += ["", f"## {name}", ""]
+        for e in items:
+            lines.append(f"- [{e['title']}]({e['url']}): {e['summary']} "
+                         f"Tags: {', '.join(e['tags'])}. [notes]({RAW_URL}/{e['source']})")
+            if full and e["notes"]:
+                lines += ["", "  " + e["notes"].replace("\n", "\n  "), ""]
     return "\n".join(lines) + "\n"
 
 
@@ -137,6 +159,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(ROOT / "_site"))
     ap.add_argument("--check", action="store_true", help="validate only")
+    ap.add_argument("--index", metavar="FILE", help="write only the compact LLM index to FILE")
     args = ap.parse_args()
 
     entries, errors = load_entries()
@@ -145,6 +168,10 @@ def main():
         sys.exit(1)
     print(f"{len(entries)} resource(s) valid")
     if args.check:
+        return
+    if args.index:
+        Path(args.index).write_text(render_llms(entries, full=False), encoding="utf-8")
+        print(f"Wrote {args.index}")
         return
 
     out = Path(args.out)

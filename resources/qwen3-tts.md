@@ -1,6 +1,7 @@
 ---
 title: Qwen3-TTS — Alibaba Qwen's text-to-speech with preset voices, voice design and voice cloning
 url: https://github.com/QwenLM/Qwen3-TTS
+topic: voice-audio
 tags: [tts, text-to-speech, voice-cloning, speech, audio, multilingual, webui, pytorch, python, hugging-face, open-source]
 summary: Apache-2.0 family of text-to-speech models (0.6B and 1.7B) from Alibaba's Qwen team, covering 10 languages. It offers nine preset voices, designs a voice from a text description, clones a voice from about 3 seconds of audio, and runs locally.
 date_added: 2026-12-23
