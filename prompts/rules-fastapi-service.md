@@ -1,6 +1,7 @@
 ---
 title: FastAPI Service rules
 group: coding-rules
+area: backend
 use_when: writing, setting up or reviewing: FastAPI Service
 source: prompts-chat
 original_title: FastAPI Service taste

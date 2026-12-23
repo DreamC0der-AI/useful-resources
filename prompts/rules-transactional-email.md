@@ -1,6 +1,7 @@
 ---
 title: Transactional Email rules
 group: coding-rules
+area: backend
 use_when: writing, setting up or reviewing: Transactional Email
 source: prompts-chat
 original_title: Transactional Email taste

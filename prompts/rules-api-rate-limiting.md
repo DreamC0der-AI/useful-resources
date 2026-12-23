@@ -1,6 +1,7 @@
 ---
 title: API Rate Limiting rules
 group: coding-rules
+area: backend
 use_when: writing, setting up or reviewing: API Rate Limiting
 source: prompts-chat
 original_title: API Rate Limiting taste

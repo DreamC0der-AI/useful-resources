@@ -1,6 +1,7 @@
 ---
 title: Mobile App Release rules
 group: coding-rules
+area: apps-games
 use_when: writing, setting up or reviewing: Mobile App Release
 source: prompts-chat
 original_title: Mobile App Release taste

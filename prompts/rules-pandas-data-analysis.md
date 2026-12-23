@@ -1,6 +1,7 @@
 ---
 title: Pandas Data Analysis rules
 group: coding-rules
+area: data-ai
 use_when: writing, setting up or reviewing: Pandas Data Analysis
 source: prompts-chat
 original_title: Pandas Data Analysis taste

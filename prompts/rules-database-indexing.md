@@ -1,6 +1,7 @@
 ---
 title: Database Indexing rules
 group: coding-rules
+area: databases
 use_when: writing, setting up or reviewing: Database Indexing
 source: prompts-chat
 original_title: Database Indexing taste

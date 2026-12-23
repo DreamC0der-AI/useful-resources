@@ -1,6 +1,7 @@
 ---
 title: Technical Documentation rules
 group: coding-rules
+area: practices
 use_when: writing, setting up or reviewing: Technical Documentation
 source: prompts-chat
 original_title: Technical Documentation taste

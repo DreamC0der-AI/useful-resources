@@ -1,6 +1,7 @@
 ---
 title: Web Performance rules
 group: coding-rules
+area: frontend
 use_when: writing, setting up or reviewing: Web Performance
 source: prompts-chat
 original_title: Web Performance taste

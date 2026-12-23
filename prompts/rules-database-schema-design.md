@@ -1,6 +1,7 @@
 ---
 title: Database Schema Design rules
 group: coding-rules
+area: databases
 use_when: writing, setting up or reviewing: Database Schema Design
 source: prompts-chat
 original_title: Database Schema Design taste

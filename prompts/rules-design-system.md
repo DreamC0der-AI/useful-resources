@@ -1,6 +1,7 @@
 ---
 title: Design System rules
 group: coding-rules
+area: frontend
 use_when: writing, setting up or reviewing: Design System
 source: prompts-chat
 original_title: Design System taste

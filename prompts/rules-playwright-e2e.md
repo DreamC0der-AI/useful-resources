@@ -1,6 +1,7 @@
 ---
 title: Playwright E2E rules
 group: coding-rules
+area: practices
 use_when: writing, setting up or reviewing: Playwright E2E
 source: prompts-chat
 original_title: Playwright E2E taste

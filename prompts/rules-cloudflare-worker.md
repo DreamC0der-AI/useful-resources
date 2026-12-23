@@ -1,6 +1,7 @@
 ---
 title: Cloudflare Worker rules
 group: coding-rules
+area: backend
 use_when: writing, setting up or reviewing: Cloudflare Worker
 source: prompts-chat
 original_title: Cloudflare Worker taste

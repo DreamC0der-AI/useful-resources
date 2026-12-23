@@ -1,6 +1,7 @@
 ---
 title: Monorepo rules
 group: coding-rules
+area: practices
 use_when: writing, setting up or reviewing: Monorepo
 source: prompts-chat
 original_title: Monorepo taste

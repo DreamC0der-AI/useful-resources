@@ -1,6 +1,7 @@
 ---
 title: Ansible Playbook rules
 group: coding-rules
+area: devops
 use_when: writing, setting up or reviewing: Ansible Playbook
 source: prompts-chat
 original_title: Ansible Playbook taste

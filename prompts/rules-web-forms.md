@@ -1,6 +1,7 @@
 ---
 title: Web Forms rules
 group: coding-rules
+area: frontend
 use_when: writing, setting up or reviewing: Web Forms
 source: prompts-chat
 original_title: Web Forms taste

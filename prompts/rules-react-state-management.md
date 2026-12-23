@@ -1,6 +1,7 @@
 ---
 title: React State Management rules
 group: coding-rules
+area: frontend
 use_when: writing, setting up or reviewing: React State Management
 source: prompts-chat
 original_title: React State Management taste

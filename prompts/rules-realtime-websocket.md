@@ -1,6 +1,7 @@
 ---
 title: Realtime WebSocket rules
 group: coding-rules
+area: backend
 use_when: writing, setting up or reviewing: Realtime WebSocket
 source: prompts-chat
 original_title: Realtime WebSocket taste

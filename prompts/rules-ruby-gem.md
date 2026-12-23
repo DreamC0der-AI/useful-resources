@@ -1,6 +1,7 @@
 ---
 title: Ruby Gem rules
 group: coding-rules
+area: languages
 use_when: writing, setting up or reviewing: Ruby Gem
 source: prompts-chat
 original_title: Ruby Gem taste

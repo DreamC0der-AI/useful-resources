@@ -1,6 +1,7 @@
 ---
 title: Internationalization rules
 group: coding-rules
+area: frontend
 use_when: writing, setting up or reviewing: Internationalization
 source: prompts-chat
 original_title: Internationalization taste

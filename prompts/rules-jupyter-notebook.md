@@ -1,6 +1,7 @@
 ---
 title: Jupyter Notebook rules
 group: coding-rules
+area: data-ai
 use_when: writing, setting up or reviewing: Jupyter Notebook
 source: prompts-chat
 original_title: Jupyter Notebook taste

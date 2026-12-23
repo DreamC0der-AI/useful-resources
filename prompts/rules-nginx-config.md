@@ -1,6 +1,7 @@
 ---
 title: Nginx Config rules
 group: coding-rules
+area: devops
 use_when: writing, setting up or reviewing: Nginx Config
 source: prompts-chat
 original_title: Nginx Config taste

@@ -1,6 +1,7 @@
 ---
 title: Regular Expressions rules
 group: coding-rules
+area: languages
 use_when: writing, setting up or reviewing: Regular Expressions
 source: prompts-chat
 original_title: Regular Expressions taste

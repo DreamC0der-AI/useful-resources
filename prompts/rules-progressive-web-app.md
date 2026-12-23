@@ -1,6 +1,7 @@
 ---
 title: Progressive Web App rules
 group: coding-rules
+area: frontend
 use_when: writing, setting up or reviewing: Progressive Web App
 source: prompts-chat
 original_title: Progressive Web App taste

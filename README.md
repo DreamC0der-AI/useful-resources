@@ -15,21 +15,22 @@ resources for a task; the [LLM](#llm) section below has the details.
 | Ready-to-use prompts | `prompts/<id>.md` |
 | Design style guides | listed in `index.json` |
 
-`INDEX.md` in this repository has the same content as `llms.txt`.
+`INDEX.md` in this repository has the same content as `llms.txt`: a short map that links to
+one small list per topic in `index/`.
 
 ## How it works
 
 - Each resource is one Markdown file in `resources/` with frontmatter.
 - Each file in `prompts/` is one ready-to-use prompt or set of coding rules, picked
-  from a collection in `resources/`. [`PROMPTS.md`](PROMPTS.md) lists them all.
+  from a collection in `resources/`. [`PROMPTS.md`](PROMPTS.md) maps them.
 - `scripts/build.py` (Python standard library only) validates every entry and
   builds `_site/` with the search page, `index.json`, `llms.txt` and `llms-full.txt`.
 - GitHub Actions (`.github/workflows/pages.yml`) validates on every pull request.
   On every push to `main` it deploys to GitHub Pages and updates `INDEX.md`,
-  `PROMPTS.md` and `STYLES.md` (generated; do not edit them or include them in a pull request).
+  `PROMPTS.md`, `STYLES.md` and `index/` (generated; do not edit them or include them in a pull request).
 
 - `styles/*.json` describes design style guides kept in other repositories, with a
-  link to each. [`STYLES.md`](STYLES.md) lists them all.
+  link to each. [`STYLES.md`](STYLES.md) maps them.
 
 ## Adding an entry
 
@@ -56,7 +57,7 @@ resources for a task; the [LLM](#llm) section below has the details.
    | --- | --- | --- |
    | `title` | yes | Human-readable name |
    | `url` | yes | `http(s)://`, must be unique across entries |
-   | `topic` | yes | One slug from `TOPICS` in `scripts/build.py`: the group it appears under in `INDEX.md` |
+   | `topic` | yes | One slug from `TOPICS` in `scripts/build.py`: the list it appears in, under `index/` |
    | `tags` | yes | `[a, b]` list; lowercase, kebab-case; reuse existing tags when possible |
    | `summary` | yes | 1–2 sentences: what it is and why it is useful |
    | `date_added` | yes | `YYYY-MM-DD` |
@@ -78,13 +79,13 @@ This section is for LLMs and AI agents. The website is for people; this
 repository is the source of truth, so learn from the files here.
 
 - **Start here:** read [`https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/INDEX.md`](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/INDEX.md).
-  It is one file listing every resource by topic, with a summary, tags and a link
-  to its notes. Pick what fits the task, then open the notes of those entries.
-- **Prompts and coding rules:** [`https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/PROMPTS.md`](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/PROMPTS.md)
-  lists ready-to-use prompts by task (code review, launch checklist, data analysis...)
-  and rules by technology (React Native, PostgreSQL, Docker...), each stored in full in `prompts/`.
-- **Design styles:** [`https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/STYLES.md`](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/STYLES.md)
-  lists DESIGN.md files that give a UI the look of a well-known site (Linear, Stripe, Notion...).
+  It is a short map of everything here. It names each tool, prompt, set of coding rules
+  and design style, and links to one small list per topic.
+- **Then open the lists that fit the task**, in `index/`. They have a description and a
+  direct link for each item: `tools-*` (tools and guides, with a link to their notes),
+  `prompts-*` (task prompts), `rules-*` (coding rules by technology) and `styles-*`
+  (DESIGN.md files that give a UI the look of a well-known site).
+- **Then open the item itself** (notes, prompt, rules or style guide) before using it.
 - **Give it to an LLM with a task:** paste this after the task:
 
   ```text

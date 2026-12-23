@@ -1,6 +1,7 @@
 ---
 title: Neovim Config rules
 group: coding-rules
+area: languages
 use_when: writing, setting up or reviewing: Neovim Config
 source: prompts-chat
 original_title: Neovim Config taste

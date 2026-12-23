@@ -1,6 +1,7 @@
 ---
 title: Testing rules
 group: coding-rules
+area: practices
 use_when: writing, setting up or reviewing: Testing
 source: prompts-chat
 original_title: Testing taste

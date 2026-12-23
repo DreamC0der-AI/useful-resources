@@ -1,6 +1,7 @@
 ---
 title: PostgreSQL rules
 group: coding-rules
+area: databases
 use_when: writing, setting up or reviewing: PostgreSQL
 source: prompts-chat
 original_title: PostgreSQL taste

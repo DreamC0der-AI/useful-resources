@@ -1,6 +1,7 @@
 ---
 title: Django Web App rules
 group: coding-rules
+area: backend
 use_when: writing, setting up or reviewing: Django Web App
 source: prompts-chat
 original_title: Django Web App taste

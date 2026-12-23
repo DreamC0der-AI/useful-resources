@@ -1,6 +1,7 @@
 ---
 title: OpenAPI Spec rules
 group: coding-rules
+area: backend
 use_when: writing, setting up or reviewing: OpenAPI Spec
 source: prompts-chat
 original_title: OpenAPI Spec taste

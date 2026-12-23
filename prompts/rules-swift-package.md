@@ -1,6 +1,7 @@
 ---
 title: Swift Package rules
 group: coding-rules
+area: apps-games
 use_when: writing, setting up or reviewing: Swift Package
 source: prompts-chat
 original_title: Swift Package taste

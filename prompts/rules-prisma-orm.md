@@ -1,6 +1,7 @@
 ---
 title: Prisma ORM rules
 group: coding-rules
+area: databases
 use_when: writing, setting up or reviewing: Prisma ORM
 source: prompts-chat
 original_title: Prisma ORM taste

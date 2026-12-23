@@ -1,6 +1,7 @@
 ---
 title: React Native App rules
 group: coding-rules
+area: apps-games
 use_when: writing, setting up or reviewing: React Native App
 source: prompts-chat
 original_title: React Native App taste

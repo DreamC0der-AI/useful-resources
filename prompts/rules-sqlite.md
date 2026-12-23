@@ -1,6 +1,7 @@
 ---
 title: SQLite rules
 group: coding-rules
+area: databases
 use_when: writing, setting up or reviewing: SQLite
 source: prompts-chat
 original_title: SQLite taste

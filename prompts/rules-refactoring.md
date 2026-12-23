@@ -1,6 +1,7 @@
 ---
 title: Refactoring rules
 group: coding-rules
+area: practices
 use_when: writing, setting up or reviewing: Refactoring
 source: prompts-chat
 original_title: Refactoring taste

@@ -1,6 +1,7 @@
 ---
 title: Solidity Smart Contract rules
 group: coding-rules
+area: languages
 use_when: writing, setting up or reviewing: Solidity Smart Contract
 source: prompts-chat
 original_title: Solidity Smart Contract taste

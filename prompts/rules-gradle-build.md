@@ -1,6 +1,7 @@
 ---
 title: Gradle Build rules
 group: coding-rules
+area: languages
 use_when: writing, setting up or reviewing: Gradle Build
 source: prompts-chat
 original_title: Gradle Build taste

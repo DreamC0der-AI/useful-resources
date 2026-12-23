@@ -1,6 +1,7 @@
 ---
 title: Cloud Cost Optimization rules
 group: coding-rules
+area: devops
 use_when: writing, setting up or reviewing: Cloud Cost Optimization
 source: prompts-chat
 original_title: Cloud Cost Optimization taste

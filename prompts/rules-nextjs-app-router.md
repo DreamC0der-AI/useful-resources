@@ -1,6 +1,7 @@
 ---
 title: Next.js App Router rules
 group: coding-rules
+area: frontend
 use_when: writing, setting up or reviewing: Next.js App Router
 source: prompts-chat
 original_title: Next.js App Router taste

@@ -1,6 +1,7 @@
 ---
 title: LLM Application rules
 group: coding-rules
+area: data-ai
 use_when: writing, setting up or reviewing: LLM Application
 source: prompts-chat
 original_title: LLM Application taste

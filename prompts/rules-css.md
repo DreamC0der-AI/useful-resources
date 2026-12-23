@@ -1,6 +1,7 @@
 ---
 title: CSS rules
 group: coding-rules
+area: frontend
 use_when: writing, setting up or reviewing: CSS
 source: prompts-chat
 original_title: CSS taste

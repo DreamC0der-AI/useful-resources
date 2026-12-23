@@ -1,6 +1,7 @@
 ---
 title: Tokio Async Rust rules
 group: coding-rules
+area: languages
 use_when: writing, setting up or reviewing: Tokio Async Rust
 source: prompts-chat
 original_title: Tokio Async Rust taste

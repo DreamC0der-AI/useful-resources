@@ -1,6 +1,7 @@
 ---
 title: Shell Scripting rules
 group: coding-rules
+area: languages
 use_when: writing, setting up or reviewing: Shell Scripting
 source: prompts-chat
 original_title: Shell Scripting taste

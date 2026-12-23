@@ -1,6 +1,7 @@
 ---
 title: Web Components rules
 group: coding-rules
+area: frontend
 use_when: writing, setting up or reviewing: Web Components
 source: prompts-chat
 original_title: Web Components taste

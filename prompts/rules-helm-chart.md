@@ -1,6 +1,7 @@
 ---
 title: Helm Chart rules
 group: coding-rules
+area: devops
 use_when: writing, setting up or reviewing: Helm Chart
 source: prompts-chat
 original_title: Helm Chart taste

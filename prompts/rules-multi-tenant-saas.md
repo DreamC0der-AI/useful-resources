@@ -1,6 +1,7 @@
 ---
 title: Multi-Tenant SaaS rules
 group: coding-rules
+area: backend
 use_when: writing, setting up or reviewing: Multi-Tenant SaaS
 source: prompts-chat
 original_title: Multi-Tenant SaaS taste

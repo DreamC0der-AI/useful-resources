@@ -1,6 +1,7 @@
 ---
 title: TypeScript Library Publishing rules
 group: coding-rules
+area: languages
 use_when: writing, setting up or reviewing: TypeScript Library Publishing
 source: prompts-chat
 original_title: TypeScript Library Publishing taste

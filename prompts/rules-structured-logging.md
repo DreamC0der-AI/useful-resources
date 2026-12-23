@@ -1,6 +1,7 @@
 ---
 title: Structured Logging rules
 group: coding-rules
+area: practices
 use_when: writing, setting up or reviewing: Structured Logging
 source: prompts-chat
 original_title: Structured Logging taste

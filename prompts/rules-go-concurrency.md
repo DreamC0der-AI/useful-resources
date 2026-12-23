@@ -1,6 +1,7 @@
 ---
 title: Go Concurrency rules
 group: coding-rules
+area: languages
 use_when: writing, setting up or reviewing: Go Concurrency
 source: prompts-chat
 original_title: Go Concurrency taste

@@ -1,6 +1,7 @@
 ---
 title: Unity Game Project rules
 group: coding-rules
+area: apps-games
 use_when: writing, setting up or reviewing: Unity Game Project
 source: prompts-chat
 original_title: Unity Game Project taste

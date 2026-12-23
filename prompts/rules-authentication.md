@@ -1,6 +1,7 @@
 ---
 title: Authentication rules
 group: coding-rules
+area: backend
 use_when: writing, setting up or reviewing: Authentication
 source: prompts-chat
 original_title: Authentication taste

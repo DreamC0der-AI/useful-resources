@@ -1,6 +1,7 @@
 ---
 title: API Design rules
 group: coding-rules
+area: backend
 use_when: writing, setting up or reviewing: API Design
 source: prompts-chat
 original_title: API Design taste

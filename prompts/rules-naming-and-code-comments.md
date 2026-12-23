@@ -1,6 +1,7 @@
 ---
 title: Naming and Code Comments rules
 group: coding-rules
+area: practices
 use_when: writing, setting up or reviewing: Naming and Code Comments
 source: prompts-chat
 original_title: Naming and Code Comments taste

@@ -1,6 +1,7 @@
 ---
 title: Feature Flag Rollout rules
 group: coding-rules
+area: practices
 use_when: writing, setting up or reviewing: Feature Flag Rollout
 source: prompts-chat
 original_title: Feature Flag Rollout taste

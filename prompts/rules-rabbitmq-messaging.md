@@ -1,6 +1,7 @@
 ---
 title: RabbitMQ Messaging rules
 group: coding-rules
+area: backend
 use_when: writing, setting up or reviewing: RabbitMQ Messaging
 source: prompts-chat
 original_title: RabbitMQ Messaging taste

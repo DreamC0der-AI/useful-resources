@@ -1,6 +1,7 @@
 ---
 title: Phoenix App rules
 group: coding-rules
+area: backend
 use_when: writing, setting up or reviewing: Phoenix App
 source: prompts-chat
 original_title: Phoenix App taste

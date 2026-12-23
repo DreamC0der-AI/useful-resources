@@ -1,6 +1,7 @@
 ---
 title: Web Accessibility rules
 group: coding-rules
+area: frontend
 use_when: writing, setting up or reviewing: Web Accessibility
 source: prompts-chat
 original_title: Web Accessibility taste

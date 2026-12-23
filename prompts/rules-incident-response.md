@@ -1,6 +1,7 @@
 ---
 title: Incident Response rules
 group: coding-rules
+area: devops
 use_when: writing, setting up or reviewing: Incident Response
 source: prompts-chat
 original_title: Incident Response taste

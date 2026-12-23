@@ -1,6 +1,7 @@
 ---
 title: Terminal UI App rules
 group: coding-rules
+area: apps-games
 use_when: writing, setting up or reviewing: Terminal UI App
 source: prompts-chat
 original_title: Terminal UI App taste

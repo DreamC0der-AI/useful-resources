@@ -1,6 +1,7 @@
 ---
 title: Web Security rules
 group: coding-rules
+area: practices
 use_when: writing, setting up or reviewing: Web Security
 source: prompts-chat
 original_title: Web Security taste

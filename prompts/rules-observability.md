@@ -1,6 +1,7 @@
 ---
 title: Observability rules
 group: coding-rules
+area: devops
 use_when: writing, setting up or reviewing: Observability
 source: prompts-chat
 original_title: Observability taste

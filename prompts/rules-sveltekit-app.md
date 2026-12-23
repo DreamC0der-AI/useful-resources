@@ -1,6 +1,7 @@
 ---
 title: SvelteKit App rules
 group: coding-rules
+area: frontend
 use_when: writing, setting up or reviewing: SvelteKit App
 source: prompts-chat
 original_title: SvelteKit App taste

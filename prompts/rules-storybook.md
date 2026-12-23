@@ -1,6 +1,7 @@
 ---
 title: Storybook rules
 group: coding-rules
+area: frontend
 use_when: writing, setting up or reviewing: Storybook
 source: prompts-chat
 original_title: Storybook taste
