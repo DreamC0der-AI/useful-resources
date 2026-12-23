@@ -31,6 +31,14 @@
     </div>
     <p class="tally" aria-hidden="true"><span class="reading" id="shown">&nbsp;</span><span class="of" id="total"></span></p>
   </div>
+  <section class="prompt" aria-labelledby="prompt-label">
+    <div>
+      <h2 id="prompt-label">Use this index with your AI</h2>
+      <p class="prompt__text" id="prompt">Before you start, read https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/INDEX.md and use any resources that fit this task.</p>
+    </div>
+    <button type="button" class="copy" id="copy" aria-describedby="prompt">Copy prompt</button>
+    <p id="copy-status" class="visually-hidden" role="status" aria-live="polite"></p>
+  </section>
   <div class="search">
     <input id="q" type="search" name="q" autocomplete="off" placeholder="Search title, summary, tags, notes" autofocus aria-label="Search resources">
   </div>
@@ -52,6 +60,19 @@
   const typeHue = (t) => { t = String(t).toLowerCase(); if (t in TYPE_HUES) return TYPE_HUES[t];
     let h = 0; for (const c of t) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % 360; };
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+  let copyTimer;
+  $("copy").addEventListener("click", async () => {
+    let label = "Copied", status = "Prompt copied. Paste it after your task.";
+    try { await navigator.clipboard.writeText($("prompt").textContent); }
+    catch { // Clipboard blocked: select the text so it can be copied by hand.
+      getSelection().selectAllChildren($("prompt"));
+      label = "Text selected"; status = "Could not copy. The prompt is selected, so copy it with your keyboard or menu.";
+    }
+    $("copy").textContent = label; $("copy-status").textContent = status;
+    $("copy").classList.toggle("done", label === "Copied");
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => { $("copy").textContent = "Copy prompt"; $("copy").classList.remove("done"); $("copy-status").textContent = ""; }, 2500);
+  });
   let data;
   try { data = await (await fetch("index.json", {cache: "no-cache"})).json(); }
   catch { $("list").removeAttribute("aria-busy"); $("list").innerHTML = '<p class="state">Could not load the index. Try <a href="index.json">index.json</a> directly, or reload the page.</p>'; return; }
