@@ -1,5 +1,5 @@
 /* Hallmark · shape: app screen · genre: modern-minimal · theme: Dose (by request, made more colourful at the user's ask) · redesign: full
- * nav: clear plastic tray with the wordmark and the GitHub repo link · signature: each resource is a band of tinted translucent plastic, its tint the resource type, lit by drifting window light and pools of coloured light on grained morning paper · states: loading, empty, error, full · dose: white
+ * nav: clear plastic tray with the wordmark and the GitHub link · signature: each resource is a band of tinted translucent plastic, its tint the resource type, lit by drifting window light and pools of coloured light on grained morning paper · states: loading, empty, error, full · dose: white
  * axes: light/grotesk-sans/chromatic-green · posture: committed · contrast: pass · v2.8.0 */
 /* Hallmark · colour: the user asked for "colorful, transparent, and joyful", so the plastic tints carry the resource type (their one meaning) and the tag keys; pharmacy green still does every interactive signal (focus, active filter, link hover) */
 /* Hallmark · waive 49b · resource titles wrap on phones · each title is the linked page's own title and cannot be shortened */
@@ -40,7 +40,7 @@ body { position: relative; isolation: isolate; color: var(--color-ink-2); backgr
 .wordmark__mark i { height: 18px; border-radius: 2px; background: linear-gradient(180deg, oklch(from var(--glint) l c h / 0.5), transparent 40%), var(--t); box-shadow: inset 0 -3px 3px -2px oklch(from var(--t) calc(l - 0.25) calc(c + 0.04) h / 0.6); }
 .wordmark:focus-visible { outline: 2px solid var(--color-focus); outline-offset: var(--space-2xs); border-radius: var(--space-3xs); }
 .files { display: flex; gap: var(--space-2xs); flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
-.files a { display: inline-flex; align-items: center; min-height: 40px; padding-inline: var(--space-md); border-radius: 10px; font-weight: 500; font-size: var(--text-sm); color: var(--color-ink); text-decoration: none; background: linear-gradient(180deg, oklch(99.8% 0.004 95 / 0.9), oklch(from var(--color-paper) l c h / 0.8)); box-shadow: inset 0 1px 0 var(--glint), 0 0 0 1px var(--rim), 0 3px 0 var(--rim); transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out); }
+.files a { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 40px; padding-inline: var(--space-md); border-radius: 10px; font-weight: 500; font-size: var(--text-sm); color: var(--color-ink); text-decoration: none; background: linear-gradient(180deg, oklch(99.8% 0.004 95 / 0.9), oklch(from var(--color-paper) l c h / 0.8)); box-shadow: inset 0 1px 0 var(--glint), 0 0 0 1px var(--rim), 0 3px 0 var(--rim); transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out); }
 .files a:hover { background: linear-gradient(180deg, oklch(99.8% 0.004 95), oklch(94.6% 0.03 155)); }
 .files a:active { transform: translateY(3px); box-shadow: inset 0 2px 3px oklch(30% 0.06 162 / 0.25), 0 0 0 1px var(--rim); }
 
