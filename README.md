@@ -13,6 +13,7 @@ resources for a task; the [LLM](#llm) section below has the details.
 | Agent index with notes | `llms-full.txt` |
 | Raw entries | `resources/<id>.md` |
 | Ready-to-use prompts | `prompts/<id>.md` |
+| Design style guides | listed in `index.json` |
 
 `INDEX.md` in this repository has the same content as `llms.txt`.
 
@@ -24,8 +25,11 @@ resources for a task; the [LLM](#llm) section below has the details.
 - `scripts/build.py` (Python standard library only) validates every entry and
   builds `_site/` with the search page, `index.json`, `llms.txt` and `llms-full.txt`.
 - GitHub Actions (`.github/workflows/pages.yml`) validates on every pull request.
-  On every push to `main` it deploys to GitHub Pages and updates `INDEX.md`
-  and `PROMPTS.md` (generated; do not edit them or include them in a pull request).
+  On every push to `main` it deploys to GitHub Pages and updates `INDEX.md`,
+  `PROMPTS.md` and `STYLES.md` (generated; do not edit them or include them in a pull request).
+
+- `styles/*.json` describes design style guides kept in other repositories, with a
+  link to each. [`STYLES.md`](STYLES.md) lists them all.
 
 ## Adding an entry
 
@@ -79,6 +83,8 @@ repository is the source of truth, so learn from the files here.
 - **Prompts and coding rules:** [`https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/PROMPTS.md`](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/PROMPTS.md)
   lists ready-to-use prompts by task (code review, launch checklist, data analysis...)
   and rules by technology (React Native, PostgreSQL, Docker...), each stored in full in `prompts/`.
+- **Design styles:** [`https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/STYLES.md`](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/STYLES.md)
+  lists DESIGN.md files that give a UI the look of a well-known site (Linear, Stripe, Notion...).
 - **Give it to an LLM with a task:** paste this after the task:
 
   ```text

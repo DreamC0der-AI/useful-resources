@@ -42,6 +42,7 @@
   <div class="views" role="group" aria-label="What to show">
     <button type="button" class="view on" data-view="resources" aria-pressed="true">Resources <span id="n-resources"></span></button>
     <button type="button" class="view" data-view="prompts" aria-pressed="false">Prompts <span id="n-prompts"></span></button>
+    <button type="button" class="view" data-view="styles" aria-pressed="false">Design styles <span id="n-styles"></span></button>
   </div>
   <div class="search">
     <input id="q" type="search" name="q" autocomplete="off" placeholder="Search title, summary, tags, notes" autofocus aria-label="Search resources">
@@ -86,15 +87,21 @@
   const groupIds = Object.keys(groups);
   const prompts = (data.prompts || []).map(p => ({...p,
     hay: [p.title, p.use_when, groups[p.group], p.original_title, p.author].join(" ").toLowerCase()}));
+  const styleGroups = data.style_groups || {};
+  const styleGroupIds = Object.keys(styleGroups);
+  const styles = (data.styles || []).map(s => ({...s,
+    hay: [s.name, s.style, styleGroups[s.group], s.mode, s.primary].join(" ").toLowerCase()}));
   const VIEWS = {
     resources: {heading: "Useful resources, newest first", intro: "A curated index of useful links.", noun: ["resource", "resources"],
       find: "Search title, summary, tags, notes", label: "Search resources", filter: "Filter by tag", items, keys: data.tags.map(t => [t, t]), has: (r, t) => r.tags.includes(t), card: resourceCard},
     prompts: {heading: "Prompts ready to use", intro: "The best ones picked out of big collections. Copy one, fill in the blanks, paste it into any AI.", noun: ["prompt", "prompts"],
       find: "Search prompts by task or technology", label: "Search prompts", filter: "Filter by group", items: prompts, keys: groupIds.map(g => [g, groups[g]]), has: (p, g) => p.group === g, card: promptCard},
+    styles: {heading: "Design styles to borrow", intro: "The look of well-known sites, written down for your AI. Copy one and ask for a page in that style.", noun: ["style", "styles"],
+      find: "Search by site, mood or color, like dark or serif", label: "Search design styles", filter: "Filter by kind of site", items: styles, keys: styleGroupIds.map(g => [g, styleGroups[g]]), has: (s, g) => s.group === g, card: styleCard},
   };
-  $("n-resources").textContent = items.length; $("n-prompts").textContent = prompts.length;
+  $("n-resources").textContent = items.length; $("n-prompts").textContent = prompts.length; $("n-styles").textContent = styles.length;
   const params = new URLSearchParams(location.search);
-  let view = params.get("view") === "prompts" ? "prompts" : "resources";
+  let view = Object.hasOwn(VIEWS, params.get("view") || "") ? params.get("view") : "resources";
   const active = new Set((params.get("tags") || "").split(",").filter(t => VIEWS[view].keys.some(([id]) => id === t)));
   $("q").value = params.get("q") || "";
 
@@ -126,11 +133,26 @@
         </div>
       </article>`;
   }
-  // The file is frontmatter followed by the prompt; only the prompt is shown and copied.
+  const MODES = {light: "Light", dark: "Dark", mixed: "Light and dark"};
+  function styleCard(s) {
+    const hue = Math.round(styleGroupIds.indexOf(s.group) * 360 / styleGroupIds.length + 20) % 360;
+    return `<article class="item typed" style="--type-h: ${hue}">
+        <div class="stamp"><span class="type">${esc(styleGroups[s.group])}</span></div>
+        <div>
+          <h2>${esc(s.name)}</h2>
+          <p class="summary">${esc(s.style)}.</p>
+          <p class="by"><i class="swatch" style="background: ${esc(s.primary)}" aria-hidden="true"></i>${esc(s.primary)} · ${esc(MODES[s.mode])} · from <a href="${esc(sourceOf(s).url)}" target="_blank" rel="noopener">${esc(sourceOf(s).name)}</a></p>
+          <button type="button" class="copy" data-copy="${esc(s.url)}" data-label="Copy style" aria-label="Copy style: ${esc(s.name)}">Copy style</button>
+          <details data-path="${esc(s.url)}"><summary>Read the style guide</summary><div class="notes notes--prompt">Loading…</div></details>
+        </div>
+      </article>`;
+  }
+  // Our own prompt files are frontmatter followed by the prompt; only the prompt is shown and copied.
+  // Style guides come from another site and are kept whole, header included.
   const texts = new Map();
   const promptText = (path) => {
     if (!texts.has(path)) texts.set(path, fetch(path).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
-      .then(t => t.replace(/^---\n[\s\S]*?\n---\n+/, "").trim()).catch(e => { texts.delete(path); throw e; }));
+      .then(t => (/^https:/.test(path) ? t : t.replace(/^---\n[\s\S]*?\n---\n+/, "")).trim()).catch(e => { texts.delete(path); throw e; }));
     return texts.get(path);
   };
   async function copyPrompt(button) {
@@ -144,8 +166,8 @@
       label = "Copy it below"; button.parentElement.querySelector("details").open = true;
     }
     button.textContent = label; button.classList.toggle("done", label === "Copied");
-    $("copy-status").textContent = label === "Copied" ? "Prompt copied." : "Could not copy. The prompt is open below the button.";
-    setTimeout(() => { button.textContent = "Copy prompt"; button.classList.remove("done"); $("copy-status").textContent = ""; }, 2500);
+    $("copy-status").textContent = label === "Copied" ? "Copied." : "Could not copy. The text is open below the button.";
+    setTimeout(() => { button.textContent = button.dataset.label || "Copy prompt"; button.classList.remove("done"); $("copy-status").textContent = ""; }, 2500);
   }
   function renderTags() {
     $("tags").setAttribute("aria-label", VIEWS[view].filter);
@@ -164,10 +186,10 @@
   function render() {
     const terms = $("q").value.toLowerCase().split(/\s+/).filter(Boolean);
     const v = VIEWS[view];
-    // A prompt has one group, so picking two groups means either; tags on a resource narrow it down.
+    // Prompts and styles have one group, so picking two groups means either; tags on a resource narrow it down.
     const picked = [...active];
     const hits = v.items.filter(r => terms.every(t => r.hay.includes(t)) &&
-      (view === "prompts" ? !picked.length || picked.some(t => v.has(r, t)) : picked.every(t => v.has(r, t))));
+      (view !== "resources" ? !picked.length || picked.some(t => v.has(r, t)) : picked.every(t => v.has(r, t))));
     $("count").textContent = `${hits.length} of ${v.items.length} ${v.noun[1]}`;
     $("shown").textContent = String(hits.length).padStart(2, "0");
     $("total").textContent = `of ${v.items.length} ${v.noun[v.items.length === 1 ? 0 : 1]} shown`;
@@ -195,7 +217,7 @@
   $("list").addEventListener("toggle", e => {
     const d = e.target; if (!d.open || !d.dataset.path) return;
     const box = d.querySelector(".notes");
-    promptText(d.dataset.path).then(t => { box.textContent = t; }, () => { box.textContent = "Could not load this prompt. Close and open it to try again."; });
+    promptText(d.dataset.path).then(t => { box.textContent = t; }, () => { box.textContent = "Could not load the text. Close and open it to try again."; });
   }, true);
   renderView(); renderTags(); render();
 })();
