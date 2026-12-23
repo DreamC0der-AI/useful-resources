@@ -1,6 +1,7 @@
 ---
 title: CadQuery — parametric CAD models as Python scripts
 url: https://github.com/CadQuery/cadquery
+topic: cad-3d-modeling
 tags: [cad, 3d, 3d-modeling, 3d-printing, engineering, python, open-source]
 summary: Apache-2.0 Python library for building precise parametric 3D CAD models with short scripts and no GUI. It exports STEP, DXF, STL and 3MF, which makes it a good fit for coding agents that write parts as code.
 date_added: 2026-12-23

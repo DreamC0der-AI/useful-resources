@@ -1,6 +1,7 @@
 ---
 title: AssetFurnace (Image to 3D Lab) — local text or image to rigged, game-ready 3D assets
 url: https://github.com/Bingeljell/image-to-3dlab
+topic: game-3d-assets
 tags: [3d, image-to-3d, 3d-modeling, rigging, animation, game-dev, mcp, ai-agents, local-first, apple-silicon, python, open-source]
 summary: Apache-2.0 studio that turns a sentence or picture into a textured 3D model on your own Mac or PC, then cleans it up, rigs it and animates it as a GLB. It wraps Pixal3D, TRELLIS.2 and Hunyuan3D, and coding agents can run it through MCP.
 date_added: 2026-12-23

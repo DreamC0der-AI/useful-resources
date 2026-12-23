@@ -1,6 +1,7 @@
 ---
 title: Claude Code Game Studios (Donchitos)
 url: https://github.com/Donchitos/Claude-Code-Game-Studios
+topic: game-3d-assets
 tags: [claude-code, ai-agents, agent-skills, multi-agent, game-dev, godot, unity, unreal-engine, open-source]
 summary: Free, MIT-licensed project template that turns Claude Code into a game-making workflow. Describe a game and it asks a few questions, writes a one-page brief and builds a playable browser game, with an optional 49-agent "studio mode" and support for Godot, Unity and Unreal.
 date_added: 2026-12-23

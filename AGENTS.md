@@ -14,10 +14,11 @@ has the details.
 | Path | What it is |
 | --- | --- |
 | `resources/<id>.md` | One resource per file: YAML-style frontmatter + Markdown notes. This is the data. |
+| `INDEX.md` | Compact index of every resource, grouped by topic. Generated on `main` by GitHub Actions: never edit it or add it to a PR. |
 | `resources/_template.md` | Template for new entries (not a resource). |
 | `scripts/build.py` | Validates entries and builds the site (Python standard library only). |
 | `site/` | Search page source (HTML/CSS). |
-| `.github/workflows/pages.yml` | Validates PRs, deploys the site on push to `main`. |
+| `.github/workflows/pages.yml` | Validates PRs, deploys the site and updates `INDEX.md` on push to `main`. |
 
 Each entry looks like this:
 
@@ -25,6 +26,7 @@ Each entry looks like this:
 ---
 title: Human-readable name
 url: https://example.com/thing
+topic: one-slug-from-TOPICS-in-scripts/build.py
 tags: [lowercase, kebab-case]
 summary: 1–2 factual sentences: what it is and why it is useful.
 date_added: YYYY-MM-DD
@@ -42,14 +44,13 @@ the resource, not just the link.
 
 Pick whichever fits your tools:
 
-1. **Repository files (preferred).** List `resources/` and read the `.md` files
-   (skip `_template.md`). With a clone: `grep -ril "<term>" resources/` then read
-   the matches. Without a clone, use the GitHub contents API
-   (`https://api.github.com/repos/DreamC0der-AI/useful-resources/contents/resources`)
-   or the raw URLs above.
-2. **Generated exports on the site**, built from the same files on every merge:
-   `llms.txt` (compact), `llms-full.txt` (with notes), `index.json` (structured:
-   id, title, url, tags, summary, date_added, type, author, notes, source).
+1. **`INDEX.md` (preferred).** Read https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/INDEX.md,
+   pick the entries that fit the task, then open their `notes` links.
+2. **Full-text search with a clone.** `grep -ril "<term>" resources/` (skip
+   `_template.md`), then read the matches.
+3. **Generated exports on the site**, built from the same files on every merge:
+   `llms.txt` (same as `INDEX.md`), `llms-full.txt` (with notes), `index.json` (structured:
+   id, title, url, topic, tags, summary, date_added, type, author, notes, source).
 
 Match the query against title, summary, tags and notes. Answer with title + url +
 a one-line reason, and use the notes for detail.
@@ -65,7 +66,8 @@ a one-line reason, and use the notes for detail.
    add it; tell the requester why instead.
 2. Check `resources/` for the same URL; update the existing entry instead of duplicating.
 3. Write `resources/<kebab-id>.md` following `resources/_template.md` and the
-   README field rules. Reuse existing tags (`grep -h '^tags:' resources/*.md`).
+   README field rules. Pick the `topic` by the task someone would be doing when
+   they need it; add a new one to `TOPICS` in `scripts/build.py` only if none fits. Reuse existing tags (`grep -h '^tags:' resources/*.md`).
    Summary: factual, 1–2 sentences. Notes: key takeaways.
 4. Run `python3 scripts/build.py --check`.
 5. Commit on a branch, open a PR, merge once CI is green. Pages redeploys on merge.

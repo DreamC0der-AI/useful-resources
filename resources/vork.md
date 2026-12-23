@@ -1,6 +1,7 @@
 ---
 title: vork — 3D, VFX and motion graphics engine for AI agents
 url: https://github.com/voyager-so/vork
+topic: video-animation
 tags: [3d, animation, video, motion-graphics, rendering, vfx, ai-agents, agent-skills, claude-code, rust, open-source]
 summary: Open-source (MIT or Apache-2.0) engine that lets a coding agent write a 3D or 2D shot as a scene file, render a preview on your own GPU, look at the frame and fix it. It covers path tracing, titles and charts, rigid bodies, fluids, fire and smoke.
 date_added: 2026-12-23

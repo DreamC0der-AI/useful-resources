@@ -1,6 +1,7 @@
 ---
 title: Genesis World — multi-physics simulation platform for robotics and physical AI
 url: https://github.com/Genesis-Embodied-AI/genesis-world
+topic: simulation-robotics
 tags: [physics-simulation, robotics, 3d, machine-learning, pytorch, python, open-source]
 summary: Apache-2.0 Python simulator (formerly named Genesis) that puts rigid bodies, soft bodies, cloth, liquids and granular materials in one scene, with sensors and photo-realistic rendering. It runs on anything from a laptop to datacenter GPUs and is aimed at robot learning.
 date_added: 2026-12-23

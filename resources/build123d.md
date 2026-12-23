@@ -1,6 +1,7 @@
 ---
 title: build123d — Pythonic CAD-as-code framework
 url: https://github.com/build123d/build123d
+topic: cad-3d-modeling
 tags: [cad, 3d, 3d-modeling, 3d-printing, engineering, python, open-source]
 summary: Apache-2.0 Python framework for precise 2D and 3D CAD on the Open Cascade kernel, aimed at 3D printing, CNC and laser cutting. Parts are built with ordinary Python operators and typed classes, which suits people and coding agents writing CAD as code.
 date_added: 2026-12-23

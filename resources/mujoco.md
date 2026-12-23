@@ -1,6 +1,7 @@
 ---
 title: MuJoCo — Google DeepMind's physics engine for joints and contact
 url: https://github.com/google-deepmind/mujoco
+topic: simulation-robotics
 tags: [physics-simulation, robotics, 3d, machine-learning, webassembly, python, open-source]
 summary: Free Apache-2.0 physics engine for fast, accurate simulation of jointed structures touching their environment, widely used in robotics, biomechanics and reinforcement learning. It has C, Python and JavaScript/WebAssembly interfaces and runs in the browser to try.
 date_added: 2026-12-23

@@ -1,6 +1,7 @@
 ---
 title: FreeCAD — open-source parametric 3D CAD
 url: https://github.com/FreeCAD/FreeCAD
+topic: cad-3d-modeling
 tags: [cad, 3d, 3d-modeling, engineering, 3d-printing, desktop-app, python, open-source]
 summary: Long-running free parametric CAD application (LGPL-2.1) for Windows, macOS and Linux, used for product design, mechanical engineering and architecture. Its broad Python API lets scripts and AI agents automate the modeling.
 date_added: 2026-12-23

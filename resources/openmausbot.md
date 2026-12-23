@@ -1,6 +1,7 @@
 ---
 title: OpenMausBot — open-source team of AI agent bots in a chat app
 url: https://github.com/milind-soni/OpenMausBot
+topic: coding-agents
 tags: [ai-agents, multi-agent, chat-app, claude-code, codex, local-first, desktop-app, electron, computer-use, typescript, open-source]
 summary: Apache-2.0 desktop app (macOS, Windows, Ubuntu) that turns AI agents into contacts in a Telegram-style chat. Each bot is a real Claude Code or Codex agent running locally with its own personality, model, computer and connected apps; you chat with them, watch them work and approve what matters.
 date_added: 2026-12-19

@@ -1,6 +1,7 @@
 ---
 title: Emil Kowalski's skills — animation and interface polish for coding agents
 url: https://github.com/emilkowalski/skills
+topic: web-design
 tags: [ai-agents, claude-code, agent-skills, animation, web-design, frontend, open-source]
 summary: Open-source (MIT) set of agent skills from design engineer Emil Kowalski for building, reviewing and fixing UI animations, gestures and small interface details on web and React Native.
 date_added: 2026-12-23

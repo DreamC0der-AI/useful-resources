@@ -1,6 +1,7 @@
 ---
 title: MCP for Blender — control Blender from Claude, Codex, Cursor and other AI apps
 url: https://github.com/ahujasid/mcp-for-blender
+topic: cad-3d-modeling
 tags: [mcp, blender, 3d, 3d-modeling, animation, claude, claude-code, codex, ai-tools, python, open-source]
 summary: Free GPL-3.0 MCP server and Blender add-on (formerly blender-mcp) that lets an AI app build and edit scenes in your running Blender by writing Blender Python, then check its own work through viewport and render views. It can also search and import free Poly Haven assets with no API key.
 date_added: 2026-12-23

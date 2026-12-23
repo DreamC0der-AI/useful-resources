@@ -1,6 +1,7 @@
 ---
 title: Hallmark — design skill for AI coding agents that avoids AI-looking pages
 url: https://github.com/Nutlope/hallmark
+topic: web-design
 tags: [ai-agents, claude-code, agent-skills, web-design, frontend, design-system, open-source]
 summary: Open-source (MIT) design skill from Together AI for Claude Code, Codex, Cursor and OpenCode that builds self-contained HTML/CSS pages from 50 themes and lints them in a real browser against "AI slop" design tells.
 date_added: 2026-12-14

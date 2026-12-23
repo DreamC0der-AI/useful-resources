@@ -1,6 +1,7 @@
 ---
 title: OrcaSlicer — open-source slicer for 3D printing
 url: https://github.com/OrcaSlicer/OrcaSlicer
+topic: cad-3d-modeling
 tags: [3d-printing, slicer, 3d, desktop-app, open-source]
 summary: Free AGPL-3.0 slicer for Windows, macOS and Linux that turns 3D models into print files for Bambu Lab, Prusa, Creality, Voron and many other printers. It is known for built-in calibration tools and fine control over walls, seams and supports.
 date_added: 2026-12-23

@@ -1,6 +1,7 @@
 ---
 title: Humanoit — open-source browser editor to shape, dress and animate 3D characters
 url: https://github.com/azakhary/humanoit
+topic: game-3d-assets
 tags: [3d, character-creation, avatars, hair-grooming, cloth-simulation, animation, rigging, threejs, webgl, game-dev, open-source]
 summary: Free, MIT-licensed Three.js editor that combines MetaHuman-style body/face sculpting, strand-based hair grooming and pattern-based clothing with cloth sim in one browser tab, exporting rigged GLB, OBJ and more.
 date_added: 2026-12-19
