@@ -1,0 +1,20 @@
+{
+  "source": "hyperframes",
+  "base": "https://raw.githubusercontent.com/heygen-com/hyperframes/0e5dcb29e142db79d952958269d4b51f323e625b/skills/hyperframes/assets/frame-presets/",
+  "checked": "2026-12-24",
+  "styles": [
+    {"id": "frame-biennale-yellow", "name": "Biennale Yellow", "group": "video", "mode": "light", "primary": "#1b2566", "style": "Museum catalogue: parchment ground, deep indigo serif type, soft solar-yellow blooms, hairline rules", "path": "biennale-yellow/FRAME.md"},
+    {"id": "frame-blockframe", "name": "BlockFrame", "group": "video", "mode": "light", "primary": "#fe90e8", "style": "Loud neobrutalism: thick black borders, hard offset shadows, candy pastels, heavy uppercase sans", "path": "blockframe/FRAME.md"},
+    {"id": "frame-blue-professional", "name": "Blue Professional", "group": "video", "mode": "light", "primary": "#1e2bfa", "style": "Calm consulting deck: warm cream canvas, one cobalt accent, geometric sans, lightly tinted cards", "path": "blue-professional/FRAME.md"},
+    {"id": "frame-bold-poster", "name": "Bold Poster", "group": "video", "mode": "light", "primary": "#d8000f", "style": "Vintage editorial poster: tilted fat script headlines, tomato red on white, double borders", "path": "bold-poster/FRAME.md"},
+    {"id": "frame-broadside", "name": "Broadside", "group": "video", "mode": "mixed", "primary": "#e85d26", "style": "Protest poster: ink-black and fire-orange planes, giant lowercase heavy sans, monospace labels", "path": "broadside/FRAME.md"},
+    {"id": "frame-capsule", "name": "Capsule", "group": "video", "mode": "light", "primary": "#e85d4e", "style": "Friendly and rounded: every container a pill with an ink outline, cream canvas, nine candy accents", "path": "capsule/FRAME.md"},
+    {"id": "frame-cartesian", "name": "Cartesian", "group": "video", "mode": "light", "primary": "#8a8178", "style": "Quiet catalogue: warm stone tones, light serif headlines, hairline grid, compass-drawn rings", "path": "cartesian/FRAME.md"},
+    {"id": "frame-cobalt-grid", "name": "Cobalt Grid", "group": "video", "mode": "light", "primary": "#1f2be0", "style": "Two-colour print look: cream paper, cobalt ink only, graph-paper grid, serif type, pixel glitch", "path": "cobalt-grid/FRAME.md"},
+    {"id": "frame-code-editorial", "name": "Code Editorial", "group": "video", "mode": "light", "primary": "#cc785c", "style": "Developer brand book: warm cream paper, scarce terracotta, old-style serif, dark navy code panels", "path": "code-editorial/FRAME.md"},
+    {"id": "frame-coral", "name": "Coral", "group": "video", "mode": "mixed", "primary": "#e85d5d", "style": "Bold magazine: hard-edged coral, black and cream planes, tall condensed capitals, giant numerals", "path": "coral/FRAME.md"},
+    {"id": "frame-creative-mode", "name": "Creative Mode", "group": "video", "mode": "light", "primary": "#1f8a4c", "style": "Sparse neobrutalism: cream canvas, thick ink borders, heavy uppercase, rationed green, pink and orange", "path": "creative-mode/FRAME.md"},
+    {"id": "frame-daisy-days", "name": "Daisy Days", "group": "video", "mode": "light", "primary": "#7ecdc0", "style": "Children's picture book: charcoal outlines, sunny pastels, rounded lettering, hand-drawn ornaments", "path": "daisy-days/FRAME.md"},
+    {"id": "frame-editorial-forest", "name": "Editorial Forest", "group": "video", "mode": "mixed", "primary": "#2e4a2a", "style": "Literary magazine: forest green, dusty pink and cream, serif display type, flat paper", "path": "editorial-forest/FRAME.md"}
+  ]
+}

@@ -2,11 +2,12 @@
 """Build the resource index.
 
 Reads resources/*.md (YAML-style frontmatter + optional markdown notes) and
-prompts/*.md (frontmatter + the text of a ready-to-use prompt) and styles/*.json
-(described links to design style guides in other repositories), and writes into
+prompts/*.md (frontmatter + the text of a ready-to-use prompt), styles/*.json
+(described links to design style guides in other repositories) and blocks/*.json
+(described links to ready-made animated video blocks), and writes into
 the output directory (default: _site/):
 
-  index.json     machine-readable list of every resource, prompt and style guide
+  index.json     machine-readable list of every resource, prompt, style guide and video block
   llms.txt       short map for LLM agents
   llms-full.txt  every resource including its notes
   resources/     each source .md copied as-is
@@ -37,6 +38,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RES_DIR = ROOT / "resources"
 PROMPT_DIR = ROOT / "prompts"
 STYLE_DIR = ROOT / "styles"
+BLOCK_DIR = ROOT / "blocks"
 SITE_SRC = ROOT / "site"
 REPO_URL = "https://github.com/DreamC0der-AI/useful-resources"
 RAW_URL = "https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main"
@@ -52,7 +54,7 @@ TOPICS = {
     "cad-3d-modeling": ("CAD, 3D modeling and 3D printing", "designing a part or 3D model, writing CAD as code, driving Blender, preparing a 3D print"),
     "game-3d-assets": ("Games, 3D assets and 3D capture", "making a game, making its characters, trees, materials or textures, or turning photos into 3D"),
     "simulation-robotics": ("Physics simulation and robotics", "simulating physics or training and testing robots"),
-    "video-animation": ("Video, animation and motion graphics", "making or editing a video, animation, motion graphics or visual effects"),
+    "video-animation": ("Video, animation and motion graphics", "making or editing a video, animation, motion graphics, captions or visual effects, or turning HTML into MP4"),
     "voice-audio": ("Voice and audio", "generating speech, narration or a voiceover in many languages, or cloning a voice"),
     "writing-news": ("Writing and news", "making Chinese text sound natural, or collecting and summarizing news"),
 }
@@ -96,8 +98,26 @@ STYLE_GROUPS = {
     "enterprise": "Consulting and enterprise",
     "auto": "Cars",
     "retro": "Retro web",
+    "video": "Video frames and slides",
 }
+VIDEO_STYLES = "video"
 STYLE_MODES = ("light", "dark", "mixed")
+# block group slug -> heading. Order = order in the index.
+BLOCK_GROUPS = {
+    "titles": "Titles and text effects",
+    "captions-social": "Captions, lower thirds and social cards",
+    "transitions": "Scene transitions",
+    "charts-code": "Charts, maps, diagrams and code",
+    "product-demo": "Product demos, app screens and cursors",
+    "chat-logos": "Chats, notifications, logos and end cards",
+    "scenes": "Other ready-made scenes",
+    "motion-camera": "Small motions and camera moves",
+    "hand-drawn": "Hand-drawn marks and highlights",
+    "effects": "Effects and reveals",
+    "backgrounds": "Backgrounds and textures",
+    "3d": "3D scenes and image carousels",
+}
+BLOCK_REQUIRED = ["id", "name", "group", "text", "path"]
 STYLE_REQUIRED = ["id", "name", "group", "mode", "primary", "style", "path"]
 REQUIRED = ["title", "url", "topic", "tags", "summary", "date_added"]
 OPTIONAL = ["type", "author"]
@@ -252,6 +272,38 @@ def load_styles(resource_ids):
     return styles, errors
 
 
+def load_blocks(resource_ids):
+    blocks, errors, seen = [], [], set()
+    for path in sorted(BLOCK_DIR.glob("*.json")):
+        rel = path.relative_to(ROOT).as_posix()
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            source, base, items = data["source"], data["base"], data["blocks"]
+        except (ValueError, KeyError) as e:
+            errors.append(f"{rel}: invalid file ({e!r}); it needs source, base and blocks")
+            continue
+        if source not in resource_ids:
+            errors.append(f"{rel}: source '{source}' is not an entry in resources/")
+        for b in items:
+            where = f"{rel}: {b.get('id', '?')}"
+            missing = [k for k in BLOCK_REQUIRED if not b.get(k)]
+            if missing:
+                errors.append(f"{where}: missing {missing}")
+                continue
+            if not SLUG_RE.match(b["id"]) or b["id"] in seen:
+                errors.append(f"{where}: id must be unique and lowercase-kebab-case")
+            seen.add(b["id"])
+            if b["group"] not in BLOCK_GROUPS:
+                errors.append(f"{where}: unknown group '{b['group']}' (use one of: {', '.join(BLOCK_GROUPS)})")
+            blocks.append({**{k: v for k, v in b.items() if k != "path"}, "url": base + b["path"], "source": source})
+    return blocks, errors
+
+
+def group_blocks(blocks):
+    groups = [(slug, name, [b for b in blocks if b["group"] == slug]) for slug, name in BLOCK_GROUPS.items()]
+    return [g for g in groups if g[2]]
+
+
 def group_styles(styles):
     groups = [(slug, name, [s for s in styles if s["group"] == slug]) for slug, name in STYLE_GROUPS.items()]
     return [g for g in groups if g[2]]
@@ -308,6 +360,29 @@ STYLES_HELP = [
     "header lines when you copy them.",
 ]
 
+VIDEO_STYLES_HELP = [
+    "Each link is a FRAME.md file: a complete look for 1920x1080 video frames or presentation slides, with "
+    "colors, type, components, layouts and do's and don'ts.",
+    "",
+    "1. Pick one that suits the subject, or offer the user two or three. If the user has a brand, its own colors and fonts win.",
+    "2. Open the link, save the file as `frame.md` in the project root and follow it.",
+    "3. Sizes in `cqw` are a percentage of the frame width: 1cqw is 19.2px on a 1920px wide frame.",
+    "",
+    "`light`, `dark` or `mixed` is the background, and the color code is the main color.",
+]
+BLOCKS_HELP = [
+    "Each link is the HTML source of one ready-made animation (HTML, CSS and JavaScript, mostly GSAP) for "
+    f"[HyperFrames]({RAW_URL}/resources/hyperframes.md), a free tool that turns HTML into MP4. "
+    "Use one instead of building the effect from zero.",
+    "",
+    "1. In a HyperFrames project, install it by the name in code style: `npx hyperframes add <name>`. That also brings its images and other files.",
+    "2. Then change its text, colors and timing in the installed file.",
+    "3. Outside HyperFrames, read the source to learn how the effect is built. Its timeline is paused, so play it "
+    "yourself. Check the license of any image, font or library it loads.",
+    "",
+    "`(WebGPU)` means the block needs a browser and a GPU that support WebGPU.",
+]
+
 
 def list_path(kind, slug):
     return f"{LIST_DIR}/{kind}-{slug}.md"
@@ -337,6 +412,10 @@ def style_line(s):
     return f"- [{s['name']}]({s['url']}){star} ({s['mode']}, {s['primary']}): {s['style']}."
 
 
+def block_line(b):
+    return f"- [{b['name']}]({b['url']}) `{b['id']}`: {b['text']}."
+
+
 def list_page(heading, intro, lines):
     return "\n".join([f"# {heading}", "", *intro, "", BACK, "", *lines]) + "\n"
 
@@ -361,12 +440,18 @@ def styles_map(styles):
             for slug, name, items in group_styles(styles)]
 
 
-def render_map(entries, prompts, styles):
+def blocks_map(blocks, preview=4):
+    return [f"- **{name}** ({len(items)}), {list_link('blocks', slug)}: such as "
+            + ", ".join(b["name"] for b in items[::max(1, len(items) // preview)][:preview])
+            for slug, name, items in group_blocks(blocks)]
+
+
+def render_map(entries, prompts, styles, blocks):
     lines = [
         "# Useful Resources: index for LLMs",
         "",
         f"A map of {len(entries)} free tools and guides, {len(prompts)} ready-to-use prompts and coding rules, "
-        f"and {len(styles)} design styles. This page only names them. The links are one step further, in the lists.",
+        f"{len(styles)} design styles and {len(blocks)} animated video blocks. This page only names them. The links are one step further, in the lists.",
         "",
         "How to use it for a task:",
         "",
@@ -392,13 +477,17 @@ def render_map(entries, prompts, styles):
         lines += ["", "## Design styles", "",
                   "Style guides that make a UI look like a well-known site. For building or restyling a UI.", "",
                   *styles_map(styles)]
+    if blocks:
+        lines += ["", "## Animated video blocks", "",
+                  "Ready-made animations in HTML for videos and motion graphics. For making a video with code.", "",
+                  *blocks_map(blocks)]
     return "\n".join(lines) + "\n"
 
 
-def render_indexes(entries, prompts, styles):
+def render_indexes(entries, prompts, styles, blocks):
     """Every generated Markdown index: path -> text."""
     pages = {
-        "INDEX.md": render_map(entries, prompts, styles),
+        "INDEX.md": render_map(entries, prompts, styles, blocks),
         "PROMPTS.md": list_page("Ready-to-use prompts and coding rules", [OPEN_LISTS], prompts_map(prompts)),
         "STYLES.md": list_page("Design styles", [OPEN_LISTS], styles_map(styles)),
     }
@@ -413,14 +502,17 @@ def render_indexes(entries, prompts, styles):
     for slug, name, items in group_rules(prompts):
         pages[list_path("rules", slug)] = list_page(f"Coding rules: {name}", RULES_HELP, [prompt_line(p) for p in items])
     for slug, name, items in group_styles(styles):
-        pages[list_path("styles", slug)] = list_page(f"Design styles: {name}", STYLES_HELP, [style_line(s) for s in items])
+        pages[list_path("styles", slug)] = list_page(
+            f"Design styles: {name}", VIDEO_STYLES_HELP if slug == VIDEO_STYLES else STYLES_HELP, [style_line(s) for s in items])
+    for slug, name, items in group_blocks(blocks):
+        pages[list_path("blocks", slug)] = list_page(f"Video blocks: {name}", BLOCKS_HELP, [block_line(b) for b in items])
     return pages
 
 
-def render_full(entries, prompts, styles):
+def render_full(entries, prompts, styles, blocks):
     """Everything in one file, with the notes, for agents that can take a long page."""
     lines = ["# Useful Resources: full text", "",
-             f"Every resource with its notes, then links to every prompt and design style. The short map is {RAW_URL}/INDEX.md."]
+             f"Every resource with its notes, then links to every prompt, design style and video block. The short map is {RAW_URL}/INDEX.md."]
     for _, name, _, items in group_entries(entries):
         lines += ["", f"## {name}", ""]
         for e in items:
@@ -431,6 +523,8 @@ def render_full(entries, prompts, styles):
         lines += ["", f"## Prompts: {name}", "", *(prompt_line(p) for p in items)]
     for _, name, items in group_styles(styles):
         lines += ["", f"## Design styles: {name}", "", *(style_line(s) for s in items)]
+    for _, name, items in group_blocks(blocks):
+        lines += ["", f"## Video blocks: {name}", "", *(block_line(b) for b in items)]
     return "\n".join(lines) + "\n"
 
 
@@ -444,14 +538,15 @@ def main():
     entries, errors = load_entries()
     prompts, prompt_errors = load_prompts({e["id"] for e in entries})
     styles, style_errors = load_styles({e["id"] for e in entries})
-    errors += prompt_errors + style_errors
-    pages = {} if errors else render_indexes(entries, prompts, styles)
+    blocks, block_errors = load_blocks({e["id"] for e in entries})
+    errors += prompt_errors + style_errors + block_errors
+    pages = {} if errors else render_indexes(entries, prompts, styles, blocks)
     errors += [f"{name}: {len(text.encode())} bytes, over the limit of {MAX_INDEX_BYTES}; split this topic or "
                "group in scripts/build.py" for name, text in pages.items() if len(text.encode()) > MAX_INDEX_BYTES]
     if errors:
         print("Validation failed:", *errors, sep="\n  ", file=sys.stderr)
         sys.exit(1)
-    print(f"{len(entries)} resource(s), {len(prompts)} prompt(s) and {len(styles)} style guide(s) valid")
+    print(f"{len(entries)} resource(s), {len(prompts)} prompt(s), {len(styles)} style guide(s) and {len(blocks)} video block(s) valid")
     if args.check:
         return
     if args.indexes:
@@ -481,10 +576,12 @@ def main():
         "prompts": prompts,
         "style_groups": {slug: name for slug, name, _ in group_styles(styles)},
         "styles": styles,
+        "block_groups": {slug: name for slug, name, _ in group_blocks(blocks)},
+        "blocks": blocks,
     }
     (out / "index.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (out / "llms.txt").write_text(pages["INDEX.md"], encoding="utf-8")
-    (out / "llms-full.txt").write_text(render_full(entries, prompts, styles), encoding="utf-8")
+    (out / "llms-full.txt").write_text(render_full(entries, prompts, styles, blocks), encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
     print(f"Wrote site to {out}")
 

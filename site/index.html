@@ -96,7 +96,7 @@
       find: "Search title, summary, tags, notes", label: "Search resources", filter: "Filter by tag", items, keys: data.tags.map(t => [t, t]), has: (r, t) => r.tags.includes(t), card: resourceCard},
     prompts: {heading: "Prompts ready to use", intro: "The best ones picked out of big collections. Copy one, fill in the blanks, paste it into any AI.", noun: ["prompt", "prompts"],
       find: "Search prompts by task or technology", label: "Search prompts", filter: "Filter by group", items: prompts, keys: groupIds.map(g => [g, groups[g]]), has: (p, g) => p.group === g, card: promptCard},
-    styles: {heading: "Design styles to borrow", intro: "The look of well-known sites, written down for your AI. Copy one and ask for a page in that style.", noun: ["style", "styles"],
+    styles: {heading: "Design styles to borrow", intro: "The look of well-known sites, and of video frames and slides, written down for your AI. Copy one and ask for a page or video in that style.", noun: ["style", "styles"],
       find: "Search by site, mood or color, like dark or serif", label: "Search design styles", filter: "Filter by kind of site", items: styles, keys: styleGroupIds.map(g => [g, styleGroups[g]]), has: (s, g) => s.group === g, card: styleCard},
   };
   $("n-resources").textContent = items.length; $("n-prompts").textContent = prompts.length; $("n-styles").textContent = styles.length;
