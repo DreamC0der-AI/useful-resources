@@ -9,7 +9,7 @@ type: repo
 author: A2UI project
 ---
 
-**When to use it:** an agent should show forms, cards or dashboards that it composes at runtime, especially on several platforms or when the agent is remote or not trusted to send code. For a React-only chat that shows tool results in your own components, the project itself says a toolkit such as the Vercel AI SDK is enough. If you need arbitrary HTML, use MCP Apps instead. Comparison: https://a2ui.org/when-to-use-a2ui/
+**When to use it:** an agent should show forms, cards or dashboards that it composes at runtime, especially on several platforms or when the agent is remote or not trusted to send code. For a React-only chat that shows tool results in your own components, the project itself says a toolkit such as the Vercel AI SDK (free, Apache 2.0) is enough: [how to show your own components for tool calls](https://raw.githubusercontent.com/vercel/ai/main/content/docs/04-ai-sdk-ui/03-chatbot-tool-usage.mdx). If you need arbitrary HTML, use MCP Apps instead. Comparison: https://a2ui.org/when-to-use-a2ui/
 
 **How it works:** you define a catalog (the components and functions the agent may use). The agent sends messages: `createSurface`, `updateComponents` (a flat list of components, starting from the one with id `root`) and `updateDataModel`. A renderer draws them, and user actions go back to the agent as events. The basic catalog has 18 components, such as Text, Image, Card, Tabs, Modal, TextField, ChoicePicker and DateTimeInput.
 
