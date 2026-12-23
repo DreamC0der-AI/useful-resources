@@ -6,7 +6,8 @@ How to use this index for a task:
 
 1. Check the topics below for anything that would help with the task. A task can match several topics.
 2. For each good match, open its `notes` link before using it: setup, usage tips and caveats are there.
-3. Tell the user which resources you picked and why. If nothing fits, say so and carry on without them.
+3. Check the ready-to-use prompts and coding rules too: they are short methods you can follow directly.
+4. Tell the user which resources you picked and why. If nothing fits, say so and carry on without them.
 
 ## Topics
 
@@ -20,6 +21,21 @@ How to use this index for a task:
 - **Video, animation and motion graphics** (3): making or editing a video, animation, motion graphics or visual effects
 - **Voice and audio** (3): generating speech, narration or a cloned voice
 - **Writing and news** (2): polishing text or collecting and summarizing news
+
+## Ready-to-use prompts
+
+57 task prompts and 135 sets of coding rules, stored here in full. If one fits the task, open [PROMPTS.md](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/PROMPTS.md) for its link and when to use it.
+
+- **Coding and code review** (13): Audit a finished change (read-only); Build or optimize a SQL query; Clean up monorepo dependency violations; Code review with severity ranking; Explain a codebase in plain language; Find dead code and tech debt; Onboarding guide to an unfamiliar codebase; Pair programming, one step at a time; Security and architecture audit of a repository; Translate code to another language; Unit tests for Python code; Write a CLAUDE.md for coding agents; Write README, architecture, product and contributing docs
+- **Releases and operations** (5): API deprecation and sunset plan; Load test plan; On-call runbook; SLOs, error budgets and alerts; Staged feature rollout plan
+- **Web design and quality checks** (10): Accessibility audit checklist for one screen; Clean, restrained UI system from an idea; Design handoff spec for developers or agents; Extract the design system from a codebase; Plan a page redesign before editing; UI consistency audit; Visual QA across browsers and screen sizes; Web typography rules; Website launch checklist; Website speed audit
+- **Product and ideas** (5): Critique a product requirements document; Insights from a customer interview; Reality check for an idea; Technical co-founder for a non-technical founder; Write a product requirements document
+- **Research, reasoning and data** (6): Examine a claim and its evidence; Find claims in a draft that need a source; Find research gaps in the literature; Full exploratory data analysis; Root cause questions (5 Whys); Strong counter-argument to a text
+- **Writing and meetings** (3): Copy a writing style; Make the AI talk plainly; Meeting notes to action items
+- **Working with AI** (3): Audit and improve a prompt; Clarify a goal in five questions; Export what an AI remembers about you
+- **Learning, jobs and everyday life** (6): 30-lesson personal tutor; Compare job offers; Decode a job post; Get a refund for a faulty purchase; Prepare a salary negotiation; Review a rental lease
+- **Video and images** (6): 10-second app ad (9:16, HTML); 12-second product video (16:9, HTML); App screenshot gallery page; Landmark poster built from a giant letter (image); Manga page template (image); Turn an image into iridescent glass (image)
+- **Coding rules by technology** (135): .NET Web API; Angular App; Ansible Playbook; API Client SDK; API Design; API Rate Limiting; Astro Content Site; Authentication; AWS CDK Infrastructure; Background Jobs; Browser Extension; Cloud Cost Optimization; Cloudflare Worker; CMake C++ Project; Code Review; CSS; Data Pipeline; Data Visualization; Database Backup and Restore; Database Indexing; Database Migrations; Database Schema Design; Date and Time Handling; dbt Analytics Project; Deno Project; Dependency Management; Design System; Django Web App; Docker Compose; Dockerfile and CI; Dockerfile; Electron App; Embedded Firmware; Error Handling; Event-Driven Architecture; FastAPI Service; Feature Flag Rollout; Flutter App; Full-Text Search; Git Workflow; GitHub Actions; Go CLI; Go Concurrency; Go Service; Gradle Build; GraphQL API; gRPC Service; Helm Chart; HTTP Caching; Incident Response; Internationalization; Java Library; Jetpack Compose Android App; Jupyter Notebook; Kafka Streaming; Kotlin Coroutines; Kubernetes; Laravel App; Linting and Formatting; Linux Server Hardening; LLM Application; Load Testing; Machine Learning Experiment; Makefile; Mobile App Release; MongoDB; Monorepo; Multi-Tenant SaaS; Naming and Code Comments; Neovim Config; Next.js App Router; Next.js App; Nginx Config; Nix Dev Environment; Node.js Backend Service; Observability; OpenAPI Spec; Pandas Data Analysis; Performance Profiling; Phoenix App; Playwright E2E; PostgreSQL; Prisma ORM; Progressive Web App; Pytest; Python Asyncio; Python CLI; Python Packaging; Python Type Hints; RabbitMQ Messaging; RAG Pipeline; Rails App; React Native App; React State Management; Realtime WebSocket; Redis Caching; Refactoring; Regular Expressions; Release Management; Ruby Gem; Rust CLI; Rust Library Crate; Secrets Management; Serverless Functions; Shell Scripting; Solidity Smart Contract; Spring Boot Service; SQLite; Storybook; Structured Logging; SvelteKit App; Swift Package; SwiftUI iOS App; Tailwind CSS; Tauri Desktop App; Technical Documentation; Terminal UI App; Terraform; Testing; Tokio Async Rust; Transactional Email; TypeScript Library Publishing; TypeScript Library; Unity Game Project; Vite Frontend Tooling; Vue App; Web Accessibility; Web Components; Web Forms; Web Performance; Web Security; WebAssembly Module; Webhook Integration; Zig Project; Zod Schema Validation
 
 ## Web and UI design
 
