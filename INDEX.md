@@ -6,7 +6,7 @@ How to use this index for a task:
 
 1. Check the topics below for anything that would help with the task. A task can match several topics.
 2. For each good match, open its `notes` link before using it: setup, usage tips and caveats are there.
-3. Check the ready-to-use prompts and coding rules too: they are short methods you can follow directly.
+3. Check the ready-to-use prompts, coding rules and design styles too: you can follow them directly.
 4. Tell the user which resources you picked and why. If nothing fits, say so and carry on without them.
 
 ## Topics
@@ -36,6 +36,22 @@ How to use this index for a task:
 - **Learning, jobs and everyday life** (6): 30-lesson personal tutor; Compare job offers; Decode a job post; Get a refund for a faulty purchase; Prepare a salary negotiation; Review a rental lease
 - **Video and images** (6): 10-second app ad (9:16, HTML); 12-second product video (16:9, HTML); App screenshot gallery page; Landmark poster built from a giant letter (image); Manga page template (image); Turn an image into iridescent glass (image)
 - **Coding rules by technology** (135): .NET Web API; Angular App; Ansible Playbook; API Client SDK; API Design; API Rate Limiting; Astro Content Site; Authentication; AWS CDK Infrastructure; Background Jobs; Browser Extension; Cloud Cost Optimization; Cloudflare Worker; CMake C++ Project; Code Review; CSS; Data Pipeline; Data Visualization; Database Backup and Restore; Database Indexing; Database Migrations; Database Schema Design; Date and Time Handling; dbt Analytics Project; Deno Project; Dependency Management; Design System; Django Web App; Docker Compose; Dockerfile and CI; Dockerfile; Electron App; Embedded Firmware; Error Handling; Event-Driven Architecture; FastAPI Service; Feature Flag Rollout; Flutter App; Full-Text Search; Git Workflow; GitHub Actions; Go CLI; Go Concurrency; Go Service; Gradle Build; GraphQL API; gRPC Service; Helm Chart; HTTP Caching; Incident Response; Internationalization; Java Library; Jetpack Compose Android App; Jupyter Notebook; Kafka Streaming; Kotlin Coroutines; Kubernetes; Laravel App; Linting and Formatting; Linux Server Hardening; LLM Application; Load Testing; Machine Learning Experiment; Makefile; Mobile App Release; MongoDB; Monorepo; Multi-Tenant SaaS; Naming and Code Comments; Neovim Config; Next.js App Router; Next.js App; Nginx Config; Nix Dev Environment; Node.js Backend Service; Observability; OpenAPI Spec; Pandas Data Analysis; Performance Profiling; Phoenix App; Playwright E2E; PostgreSQL; Prisma ORM; Progressive Web App; Pytest; Python Asyncio; Python CLI; Python Packaging; Python Type Hints; RabbitMQ Messaging; RAG Pipeline; Rails App; React Native App; React State Management; Realtime WebSocket; Redis Caching; Refactoring; Regular Expressions; Release Management; Ruby Gem; Rust CLI; Rust Library Crate; Secrets Management; Serverless Functions; Shell Scripting; Solidity Smart Contract; Spring Boot Service; SQLite; Storybook; Structured Logging; SvelteKit App; Swift Package; SwiftUI iOS App; Tailwind CSS; Tauri Desktop App; Technical Documentation; Terminal UI App; Terraform; Testing; Tokio Async Rust; Transactional Email; TypeScript Library Publishing; TypeScript Library; Unity Game Project; Vite Frontend Tooling; Vue App; Web Accessibility; Web Components; Web Forms; Web Performance; Web Security; WebAssembly Module; Webhook Integration; Zig Project; Zod Schema Validation
+
+## Design styles
+
+134 style guides that make a UI look like a well-known site. When building or restyling a UI, open [STYLES.md](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/STYLES.md) for a description and link for each.
+
+- **AI products** (23): Anthropic, Character.AI, Claude, Cohere, DeepSeek, ElevenLabs, Gemini, Hugging Face, Jobright, LangChain, Midjourney, MiniMax, Mistral AI, Ollama, OpenAI, OpenCode, Perplexity, Replicate, Runway, Together AI, v0, VoltAgent, xAI
+- **Developer tools** (18): Bitbucket, Cursor, Expo, GitHub, GitLab, Jenkins, Lovable, Nuxt, Raycast, Replit, Retool, Storybook, Superhuman, Svelte, Tailwind CSS, Vercel, Vite, Warp
+- **Data, backend and infrastructure** (18): Algolia, CircleCI, ClickHouse, Composio, Databricks, Docker, HashiCorp, Mixpanel, MongoDB, Netlify, Oracle, PlanetScale, PostHog, Prisma, Sanity, Sentry, Snowflake, Supabase
+- **Productivity and business apps** (16): Arc, Basecamp, Cal.com, Gamma, GitBook, Intercom, Linear, Loom, Mintlify, monday.com, Notion, Resend, SAP, Slack, Todoist, Zapier
+- **Design and creative tools** (8): Airtable, Clay, Dribbble, Figma, Framer, Miro, Sketch, Webflow
+- **Finance and crypto** (13): Binance, Chase, Coinbase, Kraken, Mastercard, Mercury, NerdWallet, PayPal, Ramp, Revolut, Square, Stripe, Wise
+- **Shops and marketplaces** (7): Airbnb, Meta Store, mydealz, Nike, Saint Laurent, Shopify, Starbucks
+- **Media, entertainment and consumer tech** (19): 1win, Al Jazeera, Apple, DJI, Ghost, HP, IBM, NVIDIA, Oura, Pinterest, PlayStation, SpaceX, Spotify, Suno, The Verge, Threads, Uber, Vodafone, WIRED
+- **Consulting and enterprise** (3): Deloitte, McKinsey, Palantir
+- **Cars** (7): BMW M, BMW, Bugatti, Ferrari, Lamborghini, Renault, Tesla
+- **Retro web** (2): Dell (1996), Nintendo.com (2001)
 
 ## Web and UI design
 
