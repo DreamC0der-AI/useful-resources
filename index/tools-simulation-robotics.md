@@ -1,10 +1,12 @@
 # Physics simulation and robotics
 
-For simulating physics or training and testing robots.
+For simulating physics, building a robot arm, or training and testing robots.
 
 This page only describes the tools. Open the `notes` link of each good match before you recommend or use it: setup, usage tips and caveats are there.
 
 Part of the [Useful Resources index](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/INDEX.md).
 
+- [SO-101 — a low-cost robot arm you can 3D print](https://github.com/TheRobotStudio/SO-ARM100): Apache-2.0 design for a small robot arm: printable parts, a parts list with prices, and assembly instructions. One arm costs about 122 USD in parts, or about 230 USD for a pair where one arm steers the other. Tags: 3d-printing, hardware, open-hardware, open-source, robot-arm, robot-learning, robotics. [notes](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/resources/so-101-robot-arm.md)
+- [LeRobot — train real robots with free models and datasets](https://github.com/huggingface/lerobot): Apache-2.0 library from Hugging Face for controlling robots, recording demonstrations and training AI policies on them. Works with low-cost arms such as the SO-101 and up to humanoids, with thousands of shared datasets. Tags: dataset, hugging-face, imitation-learning, open-source, python, pytorch, reinforcement-learning, robot-learning, robotics. [notes](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/resources/lerobot.md)
 - [MuJoCo — Google DeepMind's physics engine for joints and contact](https://github.com/google-deepmind/mujoco): Free Apache-2.0 physics engine for fast, accurate simulation of jointed structures touching their environment, widely used in robotics, biomechanics and reinforcement learning. It has C, Python and JavaScript/WebAssembly interfaces and runs in the browser to try. Tags: 3d, machine-learning, open-source, physics-simulation, python, robotics, webassembly. [notes](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/resources/mujoco.md)
 - [Genesis World — multi-physics simulation platform for robotics and physical AI](https://github.com/Genesis-Embodied-AI/genesis-world): Apache-2.0 Python simulator (formerly named Genesis) that puts rigid bodies, soft bodies, cloth, liquids and granular materials in one scene, with sensors and photo-realistic rendering. It runs on anything from a laptop to datacenter GPUs and is aimed at robot learning. Tags: 3d, machine-learning, open-source, physics-simulation, python, pytorch, robotics. [notes](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/resources/genesis-world.md)

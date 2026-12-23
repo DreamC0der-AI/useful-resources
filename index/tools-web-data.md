@@ -1,0 +1,12 @@
+# Web data, scraping and free APIs
+
+For collecting data from websites, finding a free API or test data, or downloading video, audio or subtitles.
+
+This page only describes the tools. Open the `notes` link of each good match before you recommend or use it: setup, usage tips and caveats are there.
+
+Part of the [Useful Resources index](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/INDEX.md).
+
+- [yt-dlp — download video, audio and subtitles from the command line](https://github.com/yt-dlp/yt-dlp): Free command-line downloader (Unlicense) for video, audio, subtitles and metadata from YouTube and well over a thousand other sites. Useful for transcripts, or for working offline with material you are allowed to use. Tags: audio, cli, downloader, open-source, python, subtitles, video. [notes](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/resources/yt-dlp.md)
+- [Scrapy — the standard Python framework for crawling websites](https://github.com/scrapy/scrapy): BSD-licensed Python framework for crawling many pages and saving the data as JSON, CSV or into a database. Mature since 2010, with request limits, retries, robots.txt support and export built in. Tags: automation, crawler, open-source, python, structured-data, web-scraping. [notes](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/resources/scrapy.md)
+- [Public APIs — 81 free APIs that need no key, from the big community list](https://github.com/public-apis/public-apis): Community list of free public APIs in about 50 categories. This entry picks out 81 that are listed as needing no key: weather, maps, exchange rates, company filings, science papers, books, art, icons, games, holidays, security data and test data. Tags: api, awesome-list, dataset, finance, maps, mock-data, open-data, open-source, weather. [notes](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/resources/public-apis.md)
+- [Crawl4AI — turn websites into clean Markdown or JSON](https://github.com/unclecode/crawl4ai): Apache-2.0 Python crawler that opens pages in a real browser and returns clean Markdown for an LLM, or structured JSON picked out with CSS rules. The library is free with no account or key. Tags: crawler, docker, llm, markdown, open-source, python, rag, structured-data, web-scraping. [notes](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/resources/crawl4ai.md)
