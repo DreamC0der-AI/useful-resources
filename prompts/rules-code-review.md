@@ -1,6 +1,7 @@
 ---
 title: Code Review rules
 group: coding-rules
+area: practices
 use_when: writing, setting up or reviewing: Code Review
 source: prompts-chat
 original_title: Code Review taste

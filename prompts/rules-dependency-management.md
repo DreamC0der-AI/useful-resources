@@ -1,6 +1,7 @@
 ---
 title: Dependency Management rules
 group: coding-rules
+area: practices
 use_when: writing, setting up or reviewing: Dependency Management
 source: prompts-chat
 original_title: Dependency Management taste

@@ -1,6 +1,7 @@
 ---
 title: Angular App rules
 group: coding-rules
+area: frontend
 use_when: writing, setting up or reviewing: Angular App
 source: prompts-chat
 original_title: Angular App taste

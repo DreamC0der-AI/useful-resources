@@ -1,6 +1,7 @@
 ---
 title: Laravel App rules
 group: coding-rules
+area: backend
 use_when: writing, setting up or reviewing: Laravel App
 source: prompts-chat
 original_title: Laravel App taste

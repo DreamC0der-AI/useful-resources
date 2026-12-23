@@ -1,6 +1,7 @@
 ---
 title: Python Asyncio rules
 group: coding-rules
+area: languages
 use_when: writing, setting up or reviewing: Python Asyncio
 source: prompts-chat
 original_title: Python Asyncio taste

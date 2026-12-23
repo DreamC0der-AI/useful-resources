@@ -1,6 +1,7 @@
 ---
 title: Serverless Functions rules
 group: coding-rules
+area: backend
 use_when: writing, setting up or reviewing: Serverless Functions
 source: prompts-chat
 original_title: Serverless Functions taste

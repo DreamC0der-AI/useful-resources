@@ -1,6 +1,7 @@
 ---
 title: Background Jobs rules
 group: coding-rules
+area: backend
 use_when: writing, setting up or reviewing: Background Jobs
 source: prompts-chat
 original_title: Background Jobs taste

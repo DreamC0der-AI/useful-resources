@@ -1,6 +1,7 @@
 ---
 title: Zod Schema Validation rules
 group: coding-rules
+area: languages
 use_when: writing, setting up or reviewing: Zod Schema Validation
 source: prompts-chat
 original_title: Zod Schema Validation taste

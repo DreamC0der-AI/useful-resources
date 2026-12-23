@@ -1,6 +1,7 @@
 ---
 title: Redis Caching rules
 group: coding-rules
+area: databases
 use_when: writing, setting up or reviewing: Redis Caching
 source: prompts-chat
 original_title: Redis Caching taste

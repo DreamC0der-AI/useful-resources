@@ -1,6 +1,7 @@
 ---
 title: Go CLI rules
 group: coding-rules
+area: languages
 use_when: writing, setting up or reviewing: Go CLI
 source: prompts-chat
 original_title: Go CLI taste

@@ -1,6 +1,7 @@
 ---
 title: Browser Extension rules
 group: coding-rules
+area: frontend
 use_when: writing, setting up or reviewing: Browser Extension
 source: prompts-chat
 original_title: Browser Extension taste

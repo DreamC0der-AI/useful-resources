@@ -1,6 +1,7 @@
 ---
 title: Python Packaging rules
 group: coding-rules
+area: languages
 use_when: writing, setting up or reviewing: Python Packaging
 source: prompts-chat
 original_title: Python Packaging taste

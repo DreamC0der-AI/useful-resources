@@ -1,6 +1,7 @@
 ---
 title: CMake C++ Project rules
 group: coding-rules
+area: languages
 use_when: writing, setting up or reviewing: CMake C++ Project
 source: prompts-chat
 original_title: CMake C++ Project taste

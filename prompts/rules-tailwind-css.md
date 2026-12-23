@@ -1,6 +1,7 @@
 ---
 title: Tailwind CSS rules
 group: coding-rules
+area: frontend
 use_when: writing, setting up or reviewing: Tailwind CSS
 source: prompts-chat
 original_title: Tailwind CSS taste

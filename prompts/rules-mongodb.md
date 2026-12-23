@@ -1,6 +1,7 @@
 ---
 title: MongoDB rules
 group: coding-rules
+area: databases
 use_when: writing, setting up or reviewing: MongoDB
 source: prompts-chat
 original_title: MongoDB taste

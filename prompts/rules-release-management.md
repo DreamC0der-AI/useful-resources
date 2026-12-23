@@ -1,6 +1,7 @@
 ---
 title: Release Management rules
 group: coding-rules
+area: practices
 use_when: writing, setting up or reviewing: Release Management
 source: prompts-chat
 original_title: Release Management taste

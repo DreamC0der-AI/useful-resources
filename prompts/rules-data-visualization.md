@@ -1,6 +1,7 @@
 ---
 title: Data Visualization rules
 group: coding-rules
+area: frontend
 use_when: writing, setting up or reviewing: Data Visualization
 source: prompts-chat
 original_title: Data Visualization taste

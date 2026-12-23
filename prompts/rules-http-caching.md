@@ -1,6 +1,7 @@
 ---
 title: HTTP Caching rules
 group: coding-rules
+area: backend
 use_when: writing, setting up or reviewing: HTTP Caching
 source: prompts-chat
 original_title: HTTP Caching taste

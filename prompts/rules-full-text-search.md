@@ -1,6 +1,7 @@
 ---
 title: Full-Text Search rules
 group: coding-rules
+area: databases
 use_when: writing, setting up or reviewing: Full-Text Search
 source: prompts-chat
 original_title: Full-Text Search taste

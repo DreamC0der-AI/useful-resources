@@ -14,15 +14,16 @@ has the details.
 | Path | What it is |
 | --- | --- |
 | `resources/<id>.md` | One resource per file: YAML-style frontmatter + Markdown notes. This is the data. |
-| `INDEX.md` | Compact index of every resource, grouped by topic. Generated on `main` by GitHub Actions: never edit it or add it to a PR. |
+| `INDEX.md` | The map an LLM reads first: names everything and links to one list per topic. Generated on `main` by GitHub Actions: never edit it or add it to a PR. |
+| `index/` | The lists: `tools-<topic>.md`, `prompts-<group>.md`, `rules-<area>.md`, `styles-<group>.md`, with a direct link for each item. Generated like `INDEX.md`. |
 | `prompts/<id>.md` | One ready-to-use prompt per file, taken from a collection in `resources/`: frontmatter + the prompt text. Files named `rules-*` are coding rules for one technology. |
-| `PROMPTS.md` | List of every prompt with when to use it. Generated on `main` like `INDEX.md`: never edit it or add it to a PR. |
+| `PROMPTS.md` | The prompts and coding rules part of the map. Generated on `main` like `INDEX.md`: never edit it or add it to a PR. |
 | `styles/<source>.json` | Design style guides in one other repository: a description of each and a link to a fixed version. |
-| `STYLES.md` | List of every style guide. Generated on `main` like `INDEX.md`: never edit it or add it to a PR. |
+| `STYLES.md` | The design styles part of the map. Generated on `main` like `INDEX.md`: never edit it or add it to a PR. |
 | `resources/_template.md` | Template for new entries (not a resource). |
 | `scripts/build.py` | Validates entries and builds the site (Python standard library only). |
 | `site/` | Search page source (HTML/CSS). |
-| `.github/workflows/pages.yml` | Validates PRs, deploys the site and updates `INDEX.md`, `PROMPTS.md` and `STYLES.md` on push to `main`. |
+| `.github/workflows/pages.yml` | Validates PRs, deploys the site and updates `INDEX.md`, `PROMPTS.md`, `STYLES.md` and `index/` on push to `main`. |
 
 Each entry looks like this:
 
@@ -49,7 +50,7 @@ the resource, not just the link.
 Pick whichever fits your tools:
 
 1. **`INDEX.md` (preferred).** Read https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/INDEX.md,
-   pick the entries that fit the task, then open their `notes` links.
+   open the lists that fit the task, then the `notes`, prompt or rules files they link to.
 2. **Full-text search with a clone.** `grep -ril "<term>" resources/ prompts/` (skip
    `_template.md`), then read the matches.
 3. **Generated exports on the site**, built from the same files on every merge:
@@ -58,11 +59,6 @@ Pick whichever fits your tools:
 
 Match the query against title, summary, tags and notes. Answer with title + url +
 a one-line reason, and use the notes for detail.
-
-For a prompt to follow, or coding rules for a technology, open
-https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/PROMPTS.md.
-For the look of a UI, open
-https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/STYLES.md.
 
 ## Adding a resource someone shared
 
@@ -78,10 +74,20 @@ https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/STYLES.md.
 3. Write `resources/<kebab-id>.md` following `resources/_template.md` and the
    README field rules. Pick the `topic` by the task someone would be doing when
    they need it; add a new one to `TOPICS` in `scripts/build.py` only if none fits. Reuse existing tags (`grep -h '^tags:' resources/*.md`).
-   Summary: factual, 1–2 sentences. Notes: key takeaways.
+   Summary: factual, 1–2 sentences. Name what people will search for, such as the
+   languages a voice tool speaks: an LLM may decide from the summary alone. If the entry
+   covers a task the topic's description in `TOPICS` does not mention, add it there.
+   Notes: key takeaways.
 4. Unwrap it: see below. This applies to every resource, not only prompt libraries.
 5. Run `python3 scripts/build.py --check`.
 6. Commit on a branch, open a PR, merge once CI is green. Pages redeploys on merge.
+
+## Keeping the index short
+
+Tools that LLMs read pages with often cut off or summarize a long page, so an item in a
+long list gets missed. Every generated index file must stay under `MAX_INDEX_BYTES`;
+`--check` fails otherwise. When a list gets there, split its topic, group or area in
+`scripts/build.py`. When `INDEX.md` gets there, shorten the previews of names in it.
 
 ## Unwrapping a resource
 
@@ -124,6 +130,7 @@ fixed commit if it is on GitHub, so that it cannot change after you checked it.
    ---
    title: What it does, in a few words
    group: one-slug-from-PROMPT_GROUPS-in-scripts/build.py
+   area: one-slug-from-RULE_AREAS   # only for group coding-rules, where it is required
    use_when: completes "Use when: ..."
    source: id of the collection's entry in resources/
    original_title: Title in the collection

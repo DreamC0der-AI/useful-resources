@@ -1,6 +1,7 @@
 ---
 title: Tauri Desktop App rules
 group: coding-rules
+area: apps-games
 use_when: writing, setting up or reviewing: Tauri Desktop App
 source: prompts-chat
 original_title: Tauri Desktop App taste

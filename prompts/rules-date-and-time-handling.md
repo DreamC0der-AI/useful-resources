@@ -1,6 +1,7 @@
 ---
 title: Date and Time Handling rules
 group: coding-rules
+area: practices
 use_when: writing, setting up or reviewing: Date and Time Handling
 source: prompts-chat
 original_title: Date and Time Handling taste

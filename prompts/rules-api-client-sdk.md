@@ -1,6 +1,7 @@
 ---
 title: API Client SDK rules
 group: coding-rules
+area: backend
 use_when: writing, setting up or reviewing: API Client SDK
 source: prompts-chat
 original_title: API Client SDK taste

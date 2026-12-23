@@ -1,6 +1,7 @@
 ---
 title: Rust Library Crate rules
 group: coding-rules
+area: languages
 use_when: writing, setting up or reviewing: Rust Library Crate
 source: prompts-chat
 original_title: Rust Library Crate taste

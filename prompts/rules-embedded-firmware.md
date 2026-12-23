@@ -1,6 +1,7 @@
 ---
 title: Embedded Firmware rules
 group: coding-rules
+area: apps-games
 use_when: writing, setting up or reviewing: Embedded Firmware
 source: prompts-chat
 original_title: Embedded Firmware taste

@@ -1,6 +1,7 @@
 ---
 title: Python Type Hints rules
 group: coding-rules
+area: languages
 use_when: writing, setting up or reviewing: Python Type Hints
 source: prompts-chat
 original_title: Python Type Hints taste

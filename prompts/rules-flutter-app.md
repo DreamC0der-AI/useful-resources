@@ -1,6 +1,7 @@
 ---
 title: Flutter App rules
 group: coding-rules
+area: apps-games
 use_when: writing, setting up or reviewing: Flutter App
 source: prompts-chat
 original_title: Flutter App taste

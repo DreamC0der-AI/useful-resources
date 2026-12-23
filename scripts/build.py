@@ -7,17 +7,24 @@ prompts/*.md (frontmatter + the text of a ready-to-use prompt) and styles/*.json
 the output directory (default: _site/):
 
   index.json     machine-readable list of every resource, prompt and style guide
-  llms.txt       compact index for LLM agents, grouped by topic
+  llms.txt       short map for LLM agents
   llms-full.txt  every resource including its notes
   resources/     each source .md copied as-is
   prompts/       each source .md copied as-is
   index.html     the static search page (copied from site/)
 
 Standard library only. Use `--check` to validate entries without writing, or
-`--index INDEX.md` to write only the compact index (same content as llms.txt) and
-`--prompts-index PROMPTS.md` or `--styles-index STYLES.md` to write only the list of
-prompts or style guides. On `main`, GitHub Actions does all three and commits the
-files; never edit them by hand.
+`--indexes DIR` to write only the Markdown indexes into DIR:
+
+  INDEX.md       the map an agent reads first (same content as llms.txt): what
+                 exists, and a link to one small list file per topic or group
+  index/         the list files, with the direct links
+  PROMPTS.md     the prompts part of the map
+  STYLES.md      the design styles part of the map
+
+Every one of these must stay under MAX_INDEX_BYTES, because many agents' tools cut
+off or summarize a longer page. On `main`, GitHub Actions writes and commits them;
+never edit them by hand.
 """
 import argparse
 import json
@@ -33,19 +40,21 @@ STYLE_DIR = ROOT / "styles"
 SITE_SRC = ROOT / "site"
 REPO_URL = "https://github.com/DreamC0der-AI/useful-resources"
 RAW_URL = "https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main"
+# Agents' tools were seen to cut a page at about 30,000 characters. Split a topic or group before it gets there.
+MAX_INDEX_BYTES = 20_000
 
 # topic slug -> (heading, when an agent should look here). Order = order in the index.
 TOPICS = {
     "web-design": ("Web and UI design", "designing, building, restyling or reviewing a website, app screen or dashboard"),
-    "coding-agents": ("Coding agents and agent tools", "testing or debugging in a browser, running agents in parallel, building or improving an agent"),
+    "coding-agents": ("Coding agents and agent tools", "testing or debugging a site in a browser, finding out why a page is slow, letting a chatbot or agent show forms and buttons, running agents in parallel, building or improving an agent"),
     "prompting": ("Prompting and using LLMs", "writing, debugging or evaluating prompts, or learning to use LLM apps"),
-    "ai-models": ("AI models and model tuning", "choosing, running, fine-tuning or modifying an open model"),
-    "cad-3d-modeling": ("CAD, 3D modeling and 3D printing", "designing a part or 3D model, scripting CAD, driving Blender, preparing a 3D print"),
-    "game-3d-assets": ("Games, 3D assets and 3D capture", "making a game, characters, trees, materials or textures, or turning photos into 3D"),
+    "ai-models": ("AI models and model tuning", "running, fine-tuning or changing the behavior of an open language model, or forecasting market prices"),
+    "cad-3d-modeling": ("CAD, 3D modeling and 3D printing", "designing a part or 3D model, writing CAD as code, driving Blender, preparing a 3D print"),
+    "game-3d-assets": ("Games, 3D assets and 3D capture", "making a game, making its characters, trees, materials or textures, or turning photos into 3D"),
     "simulation-robotics": ("Physics simulation and robotics", "simulating physics or training and testing robots"),
     "video-animation": ("Video, animation and motion graphics", "making or editing a video, animation, motion graphics or visual effects"),
-    "voice-audio": ("Voice and audio", "generating speech, narration or a cloned voice"),
-    "writing-news": ("Writing and news", "polishing text or collecting and summarizing news"),
+    "voice-audio": ("Voice and audio", "generating speech, narration or a voiceover in many languages, or cloning a voice"),
+    "writing-news": ("Writing and news", "making Chinese text sound natural, or collecting and summarizing news"),
 }
 # prompt group slug -> heading. Order = order in PROMPTS.md.
 PROMPT_GROUPS = {
@@ -61,8 +70,19 @@ PROMPT_GROUPS = {
     "coding-rules": "Coding rules by technology",
 }
 RULES_GROUP = "coding-rules"
+# area slug -> heading. Splits the coding rules into lists. Order = order in the index.
+RULE_AREAS = {
+    "frontend": "Web frontend",
+    "apps-games": "Mobile, desktop, games and devices",
+    "backend": "Backend and APIs",
+    "databases": "Databases and search",
+    "devops": "Containers, cloud and servers",
+    "data-ai": "Data, machine learning and LLM apps",
+    "languages": "Languages, libraries and command-line tools",
+    "practices": "Testing, quality, security and process",
+}
 PROMPT_REQUIRED = ["title", "group", "use_when", "source"]
-PROMPT_OPTIONAL = ["original_title", "author", "edited"]
+PROMPT_OPTIONAL = ["area", "original_title", "author", "edited"]
 # style group slug -> heading. Order = order in STYLES.md.
 STYLE_GROUPS = {
     "ai": "AI products",
@@ -186,6 +206,10 @@ def load_prompts(resource_ids):
             errors.append(f"{rel}: unknown field(s) {sorted(unknown)}")
         if data.get("group") and data["group"] not in PROMPT_GROUPS:
             errors.append(f"{rel}: unknown group '{data['group']}' (use one of: {', '.join(PROMPT_GROUPS)})")
+        if data.get("group") == RULES_GROUP and data.get("area") not in RULE_AREAS:
+            errors.append(f"{rel}: coding rules need an 'area' (one of: {', '.join(RULE_AREAS)})")
+        if data.get("area") and data.get("group") != RULES_GROUP:
+            errors.append(f"{rel}: only coding rules have an 'area'")
         if data.get("source") and data["source"] not in resource_ids:
             errors.append(f"{rel}: source '{data['source']}' is not an entry in resources/")
         if not text:
@@ -233,125 +257,175 @@ def group_styles(styles):
     return [g for g in groups if g[2]]
 
 
-def render_styles_index(styles):
-    lines = [
-        "# Design styles: index for LLMs",
-        "",
-        f"{len(styles)} DESIGN.md files, each describing the look of one well-known site: colors, type, "
-        "spacing, components, do's and don'ts.",
-        "",
-        "How to use one:",
-        "",
-        "1. If the user named a site or a look, pick the closest match. Otherwise pick two or three that suit "
-        "the product and its audience, and let the user choose.",
-        "2. Open the link, save the file as `DESIGN.md` in the project root and follow it when building the UI.",
-        "3. Use it as inspiration for the user's own brand. Do not copy the site's logo, name, images or text, "
-        "and replace fonts the user has no license for.",
-        "",
-        "These are unofficial analyses. `light`, `dark` or `mixed` is the page background, and the color code is "
-        "the file's primary color. Files marked * carry their own license line from getdesign.md: keep the "
-        "header lines when you copy them.",
-    ]
-    for _, name, items in group_styles(styles):
-        lines += ["", f"## {name}", ""]
-        for s in items:
-            star = " *" if s.get("license") else ""
-            lines.append(f"- [{s['name']}]({s['url']}){star} ({s['mode']}, {s['primary']}): {s['style']}.")
-    return "\n".join(lines) + "\n"
-
-
-def styles_section(styles):
-    """Short overview of the style guides for the main index."""
-    lines = [
-        "",
-        "## Design styles",
-        "",
-        f"{len(styles)} style guides that make a UI look like a well-known site. When building or restyling a UI, "
-        f"open [STYLES.md]({RAW_URL}/STYLES.md) for a description and link for each.",
-        "",
-    ]
-    for _, name, items in group_styles(styles):
-        lines.append(f"- **{name}** ({len(items)}): {', '.join(s['name'] for s in items)}")
-    return lines
-
-
 def group_prompts(prompts):
     groups = [(slug, name, [p for p in prompts if p["group"] == slug]) for slug, name in PROMPT_GROUPS.items()]
     return [g for g in groups if g[2]]
 
 
-def render_prompts_index(prompts):
-    lines = [
-        "# Ready-to-use prompts: index for LLMs",
-        "",
-        f"{len(prompts)} prompts picked from the collections in [INDEX.md]({RAW_URL}/INDEX.md), one file each.",
-        "",
-        "How to use a prompt:",
-        "",
-        "1. Pick by the \"Use when\" text and open the link. The prompt is everything below the frontmatter.",
-        "2. Fill in the blanks from the user's task: `${name}`, `${name:example value}`, `[NAME]` or `[paste]`. "
-        "The text after a colon is only an example; replace it.",
-        "3. Follow the prompt as a method for the user's task. The user's own instructions always win over it.",
-        "",
-        "Coding rules are short lists of defaults for one technology. Read the matching ones before writing or "
-        "reviewing code. `Confidence` is how strongly to hold a rule. The project's existing conventions win.",
-    ]
-    for slug, name, items in group_prompts(prompts):
-        lines += ["", f"## {name}", ""]
-        for p in items:
-            use = "" if slug == RULES_GROUP else f". Use when: {p['use_when']}."
-            lines.append(f"- [{p['title']}]({RAW_URL}/{p['path']}){use}")
-    return "\n".join(lines) + "\n"
-
-
-def prompts_section(prompts):
-    """Short overview of the prompts for the main index."""
+def group_rules(prompts):
     rules = [p for p in prompts if p["group"] == RULES_GROUP]
-    lines = [
-        "",
-        "## Ready-to-use prompts",
-        "",
-        f"{len(prompts) - len(rules)} task prompts and {len(rules)} sets of coding rules, stored here in full. "
-        f"If one fits the task, open [PROMPTS.md]({RAW_URL}/PROMPTS.md) for its link and when to use it.",
-        "",
-    ]
+    groups = [(slug, name, [p for p in rules if p["area"] == slug]) for slug, name in RULE_AREAS.items()]
+    return [g for g in groups if g[2]]
+
+
+def group_entries(entries):
+    groups = [(slug, name, when, [e for e in entries if e["topic"] == slug]) for slug, (name, when) in TOPICS.items()]
+    return [g for g in groups if g[3]]
+
+
+# The Markdown indexes. An agent reads INDEX.md, opens the matching list files in
+# index/, and from there the notes, prompts and style guides themselves.
+LIST_DIR = "index"
+BACK = f"Part of the [Useful Resources index]({RAW_URL}/INDEX.md)."
+OPEN_LISTS = ("Names below are only a preview. Open the list link of every row that fits: "
+              "it has a direct link to each item.")
+PROMPT_HELP = [
+    "How to use a prompt:",
+    "",
+    "1. Pick by the \"Use when\" text and open the link. The prompt is everything below the frontmatter.",
+    "2. Fill in the blanks from the user's task: `${name}`, `${name:example value}`, `[NAME]` or `[paste]`. "
+    "The text after a colon is only an example; replace it.",
+    "3. Follow the prompt as a method for the user's task. The user's own instructions always win over it.",
+]
+RULES_HELP = [
+    "Short lists of defaults for one technology each. Open every one that matches the task before writing or "
+    "reviewing code. `Confidence` is how strongly to hold a rule. The project's existing conventions win.",
+]
+STYLES_HELP = [
+    "Each link is a DESIGN.md file describing the look of one well-known site: colors, type, spacing, "
+    "components, do's and don'ts.",
+    "",
+    "1. If the user named a site or a look, pick the closest match. Otherwise pick two or three that suit "
+    "the product and its audience, and let the user choose.",
+    "2. Open the link, save the file as `DESIGN.md` in the project root and follow it when building the UI.",
+    "3. Use it as inspiration for the user's own brand. Do not copy the site's logo, name, images or text, "
+    "and replace fonts the user has no license for.",
+    "",
+    "These are unofficial analyses. `light`, `dark` or `mixed` is the page background, and the color code is "
+    "the file's primary color. Files marked * carry their own license line from getdesign.md: keep the "
+    "header lines when you copy them.",
+]
+
+
+def list_path(kind, slug):
+    return f"{LIST_DIR}/{kind}-{slug}.md"
+
+
+def list_link(kind, slug):
+    return f"[open list]({RAW_URL}/{list_path(kind, slug)})"
+
+
+def short_name(title):
+    """'Brush — 3D Gaussian splatting...' -> 'Brush'."""
+    return re.split(r" — | \(", title)[0]
+
+
+def entry_line(e):
+    return (f"- [{e['title']}]({e['url']}): {e['summary']} "
+            f"Tags: {', '.join(e['tags'])}. [notes]({RAW_URL}/{e['source']})")
+
+
+def prompt_line(p):
+    use = "" if p["group"] == RULES_GROUP else f". Use when: {p['use_when']}."
+    return f"- [{p['title']}]({RAW_URL}/{p['path']}){use}"
+
+
+def style_line(s):
+    star = " *" if s.get("license") else ""
+    return f"- [{s['name']}]({s['url']}){star} ({s['mode']}, {s['primary']}): {s['style']}."
+
+
+def list_page(heading, intro, lines):
+    return "\n".join([f"# {heading}", "", *intro, "", BACK, "", *lines]) + "\n"
+
+
+def prompts_map(prompts):
+    lines = ["### Task prompts", "", "Ready-to-use methods, stored in full. Follow one directly if it fits the task.", ""]
     for slug, name, items in group_prompts(prompts):
-        titles = [p["title"].removesuffix(" rules") if slug == RULES_GROUP else p["title"] for p in items]
-        lines.append(f"- **{name}** ({len(items)}): {'; '.join(titles)}")
+        if slug != RULES_GROUP:
+            lines.append(f"- **{name}** ({len(items)}), {list_link('prompts', slug)}: "
+                         + "; ".join(p["title"] for p in items))
+    lines += ["", "### Coding rules by technology", "",
+              "Read the matching ones before writing or reviewing code. A task usually matches several rows, "
+              "such as backend, databases and containers.", ""]
+    for slug, name, items in group_rules(prompts):
+        lines.append(f"- **{name}** ({len(items)}), {list_link('rules', slug)}: "
+                     + "; ".join(p["title"].removesuffix(" rules") for p in items))
     return lines
 
 
-def render_llms(entries, prompts, styles, full):
+def styles_map(styles):
+    return [f"- **{name}** ({len(items)}), {list_link('styles', slug)}: {', '.join(s['name'] for s in items)}"
+            for slug, name, items in group_styles(styles)]
+
+
+def render_map(entries, prompts, styles):
     lines = [
         "# Useful Resources: index for LLMs",
         "",
-        f"{len(entries)} free resources (tools, agent skills, libraries, models, guides), grouped by topic.",
+        f"A map of {len(entries)} free tools and guides, {len(prompts)} ready-to-use prompts and coding rules, "
+        f"and {len(styles)} design styles. This page only names them. The links are one step further, in the lists.",
         "",
-        "How to use this index for a task:",
+        "How to use it for a task:",
         "",
-        "1. Check the topics below for anything that would help with the task. A task can match several topics.",
-        "2. For each good match, open its `notes` link before using it: setup, usage tips and caveats are there.",
-        "3. Check the ready-to-use prompts, coding rules and design styles too: you can follow them directly.",
-        "4. Tell the user which resources you picked and why. If nothing fits, say so and carry on without them.",
+        "1. Find every row below that could help. A task often matches rows in more than one section.",
+        "2. Open the list link of each of those rows. Do not judge or skip an item by its name alone.",
+        "3. In the list, open the `notes` of a tool, or the prompt or rules file itself, before you use it.",
+        "4. Tell the user what you picked and why. If nothing fits, say so and carry on without it.",
         "",
-        "## Topics",
+        "If your tool returns a summary instead of this page, ask it for the exact \"open list\" links of the rows "
+        "that match your task, then open those.",
+        "",
+        "## Tools and guides",
         "",
     ]
-    groups = [(name, when, [e for e in entries if e["topic"] == slug])
-              for slug, (name, when) in TOPICS.items()]
-    groups = [g for g in groups if g[2]]
-    lines += [f"- **{name}** ({len(items)}): {when}" for name, when, items in groups]
+    for slug, name, when, items in group_entries(entries):
+        lines.append(f"- **{name}** ({len(items)}), {list_link('tools', slug)}. For {when}. "
+                     f"Has: {', '.join(short_name(e['title']) for e in items)}")
     if prompts:
-        lines += prompts_section(prompts)
+        lines += ["", "## Prompts and coding rules", "", *prompts_map(prompts)]
     if styles:
-        lines += styles_section(styles)
-    for name, _, items in groups:
+        lines += ["", "## Design styles", "",
+                  "Style guides that make a UI look like a well-known site. For building or restyling a UI.", "",
+                  *styles_map(styles)]
+    return "\n".join(lines) + "\n"
+
+
+def render_indexes(entries, prompts, styles):
+    """Every generated Markdown index: path -> text."""
+    pages = {
+        "INDEX.md": render_map(entries, prompts, styles),
+        "PROMPTS.md": list_page("Ready-to-use prompts and coding rules", [OPEN_LISTS], prompts_map(prompts)),
+        "STYLES.md": list_page("Design styles", [OPEN_LISTS], styles_map(styles)),
+    }
+    for slug, name, when, items in group_entries(entries):
+        intro = [f"For {when}.", "",
+                 "Open the `notes` link of each good match before using it: setup, usage tips and caveats are there."]
+        pages[list_path("tools", slug)] = list_page(name, intro, [entry_line(e) for e in items])
+    for slug, name, items in group_prompts(prompts):
+        if slug != RULES_GROUP:
+            pages[list_path("prompts", slug)] = list_page(f"Prompts: {name}", PROMPT_HELP, [prompt_line(p) for p in items])
+    for slug, name, items in group_rules(prompts):
+        pages[list_path("rules", slug)] = list_page(f"Coding rules: {name}", RULES_HELP, [prompt_line(p) for p in items])
+    for slug, name, items in group_styles(styles):
+        pages[list_path("styles", slug)] = list_page(f"Design styles: {name}", STYLES_HELP, [style_line(s) for s in items])
+    return pages
+
+
+def render_full(entries, prompts, styles):
+    """Everything in one file, with the notes, for agents that can take a long page."""
+    lines = ["# Useful Resources: full text", "",
+             f"Every resource with its notes, then links to every prompt and design style. The short map is {RAW_URL}/INDEX.md."]
+    for _, name, _, items in group_entries(entries):
         lines += ["", f"## {name}", ""]
         for e in items:
-            lines.append(f"- [{e['title']}]({e['url']}): {e['summary']} "
-                         f"Tags: {', '.join(e['tags'])}. [notes]({RAW_URL}/{e['source']})")
-            if full and e["notes"]:
+            lines.append(entry_line(e))
+            if e["notes"]:
                 lines += ["", "  " + e["notes"].replace("\n", "\n  "), ""]
+    for slug, name, items in group_prompts(prompts):
+        lines += ["", f"## Prompts: {name}", "", *(prompt_line(p) for p in items)]
+    for _, name, items in group_styles(styles):
+        lines += ["", f"## Design styles: {name}", "", *(style_line(s) for s in items)]
     return "\n".join(lines) + "\n"
 
 
@@ -359,31 +433,30 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(ROOT / "_site"))
     ap.add_argument("--check", action="store_true", help="validate only")
-    ap.add_argument("--index", metavar="FILE", help="write only the compact LLM index to FILE")
-    ap.add_argument("--prompts-index", metavar="FILE", help="write only the list of prompts to FILE")
-    ap.add_argument("--styles-index", metavar="FILE", help="write only the list of style guides to FILE")
+    ap.add_argument("--indexes", metavar="DIR", help="write only the Markdown indexes into DIR")
     args = ap.parse_args()
 
     entries, errors = load_entries()
     prompts, prompt_errors = load_prompts({e["id"] for e in entries})
     styles, style_errors = load_styles({e["id"] for e in entries})
     errors += prompt_errors + style_errors
+    pages = {} if errors else render_indexes(entries, prompts, styles)
+    errors += [f"{name}: {len(text.encode())} bytes, over the limit of {MAX_INDEX_BYTES}; split this topic or "
+               "group in scripts/build.py" for name, text in pages.items() if len(text.encode()) > MAX_INDEX_BYTES]
     if errors:
         print("Validation failed:", *errors, sep="\n  ", file=sys.stderr)
         sys.exit(1)
     print(f"{len(entries)} resource(s), {len(prompts)} prompt(s) and {len(styles)} style guide(s) valid")
     if args.check:
         return
-    if args.index or args.prompts_index or args.styles_index:
-        if args.index:
-            Path(args.index).write_text(render_llms(entries, prompts, styles, full=False), encoding="utf-8")
-            print(f"Wrote {args.index}")
-        if args.prompts_index:
-            Path(args.prompts_index).write_text(render_prompts_index(prompts), encoding="utf-8")
-            print(f"Wrote {args.prompts_index}")
-        if args.styles_index:
-            Path(args.styles_index).write_text(render_styles_index(styles), encoding="utf-8")
-            print(f"Wrote {args.styles_index}")
+    if args.indexes:
+        dest = Path(args.indexes)
+        if (dest / LIST_DIR).exists():
+            shutil.rmtree(dest / LIST_DIR)
+        for name, text in pages.items():
+            (dest / name).parent.mkdir(parents=True, exist_ok=True)
+            (dest / name).write_text(text, encoding="utf-8")
+        print(f"Wrote {len(pages)} index files to {dest}")
         return
 
     out = Path(args.out)
@@ -405,8 +478,8 @@ def main():
         "styles": styles,
     }
     (out / "index.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    (out / "llms.txt").write_text(render_llms(entries, prompts, styles, full=False), encoding="utf-8")
-    (out / "llms-full.txt").write_text(render_llms(entries, prompts, styles, full=True), encoding="utf-8")
+    (out / "llms.txt").write_text(pages["INDEX.md"], encoding="utf-8")
+    (out / "llms-full.txt").write_text(render_full(entries, prompts, styles), encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
     print(f"Wrote site to {out}")
 

@@ -1,6 +1,7 @@
 ---
 title: AWS CDK Infrastructure rules
 group: coding-rules
+area: devops
 use_when: writing, setting up or reviewing: AWS CDK Infrastructure
 source: prompts-chat
 original_title: AWS CDK Infrastructure taste

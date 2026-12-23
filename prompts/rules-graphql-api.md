@@ -1,6 +1,7 @@
 ---
 title: GraphQL API rules
 group: coding-rules
+area: backend
 use_when: writing, setting up or reviewing: GraphQL API
 source: prompts-chat
 original_title: GraphQL API taste

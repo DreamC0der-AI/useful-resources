@@ -1,6 +1,7 @@
 ---
 title: Machine Learning Experiment rules
 group: coding-rules
+area: data-ai
 use_when: writing, setting up or reviewing: Machine Learning Experiment
 source: prompts-chat
 original_title: Machine Learning Experiment taste

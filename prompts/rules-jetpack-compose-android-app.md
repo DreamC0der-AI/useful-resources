@@ -1,6 +1,7 @@
 ---
 title: Jetpack Compose Android App rules
 group: coding-rules
+area: apps-games
 use_when: writing, setting up or reviewing: Jetpack Compose Android App
 source: prompts-chat
 original_title: Jetpack Compose Android App taste

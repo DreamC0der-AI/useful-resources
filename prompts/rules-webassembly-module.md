@@ -1,6 +1,7 @@
 ---
 title: WebAssembly Module rules
 group: coding-rules
+area: languages
 use_when: writing, setting up or reviewing: WebAssembly Module
 source: prompts-chat
 original_title: WebAssembly Module taste

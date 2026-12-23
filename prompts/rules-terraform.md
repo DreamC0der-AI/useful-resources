@@ -1,6 +1,7 @@
 ---
 title: Terraform rules
 group: coding-rules
+area: devops
 use_when: writing, setting up or reviewing: Terraform
 source: prompts-chat
 original_title: Terraform taste

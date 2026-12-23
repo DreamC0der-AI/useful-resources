@@ -1,6 +1,7 @@
 ---
 title: Spring Boot Service rules
 group: coding-rules
+area: backend
 use_when: writing, setting up or reviewing: Spring Boot Service
 source: prompts-chat
 original_title: Spring Boot Service taste

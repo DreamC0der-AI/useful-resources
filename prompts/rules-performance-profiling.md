@@ -1,6 +1,7 @@
 ---
 title: Performance Profiling rules
 group: coding-rules
+area: practices
 use_when: writing, setting up or reviewing: Performance Profiling
 source: prompts-chat
 original_title: Performance Profiling taste

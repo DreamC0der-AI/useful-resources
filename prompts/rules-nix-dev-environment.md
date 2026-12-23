@@ -1,6 +1,7 @@
 ---
 title: Nix Dev Environment rules
 group: coding-rules
+area: devops
 use_when: writing, setting up or reviewing: Nix Dev Environment
 source: prompts-chat
 original_title: Nix Dev Environment taste

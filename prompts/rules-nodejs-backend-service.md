@@ -1,6 +1,7 @@
 ---
 title: Node.js Backend Service rules
 group: coding-rules
+area: backend
 use_when: writing, setting up or reviewing: Node.js Backend Service
 source: prompts-chat
 original_title: Node.js Backend Service taste

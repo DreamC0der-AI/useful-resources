@@ -1,6 +1,7 @@
 ---
 title: Makefile rules
 group: coding-rules
+area: languages
 use_when: writing, setting up or reviewing: Makefile
 source: prompts-chat
 original_title: Makefile taste

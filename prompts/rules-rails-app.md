@@ -1,6 +1,7 @@
 ---
 title: Rails App rules
 group: coding-rules
+area: backend
 use_when: writing, setting up or reviewing: Rails App
 source: prompts-chat
 original_title: Rails App taste

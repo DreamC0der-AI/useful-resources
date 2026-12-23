@@ -1,6 +1,7 @@
 ---
 title: TypeScript Library rules
 group: coding-rules
+area: languages
 use_when: writing, setting up or reviewing: TypeScript Library
 source: prompts-chat
 original_title: TypeScript Library taste

@@ -1,6 +1,7 @@
 ---
 title: Data Pipeline rules
 group: coding-rules
+area: data-ai
 use_when: writing, setting up or reviewing: Data Pipeline
 source: prompts-chat
 original_title: Data Pipeline taste

@@ -3,7 +3,7 @@ title: VoxCPM — OpenBMB's tokenizer-free text-to-speech with voice design and 
 url: https://github.com/OpenBMB/VoxCPM
 topic: voice-audio
 tags: [tts, text-to-speech, voice-cloning, speech, audio, multilingual, pytorch, python, hugging-face, open-source]
-summary: Apache-2.0 tokenizer-free text-to-speech system from OpenBMB that generates continuous speech representations end to end with a diffusion-autoregressive architecture, skipping discrete audio tokens. The current release, VoxCPM2, speaks 30 languages, designs a new voice from a text description, clones a voice from a short clip, and runs locally.
+summary: Apache-2.0 tokenizer-free text-to-speech system from OpenBMB that generates continuous speech representations end to end with a diffusion-autoregressive architecture, skipping discrete audio tokens. The current release, VoxCPM2, speaks 30 languages plus Chinese dialects such as Cantonese (粤语) and Sichuanese, designs a new voice from a text description, clones a voice from a short clip, and runs locally.
 date_added: 2026-12-21
 type: repo
 author: OpenBMB
@@ -19,7 +19,7 @@ Links:
 - Tech report: https://arxiv.org/abs/2606.06928
 
 What VoxCPM2 does:
-- **30 languages**, plus several Chinese dialects. No language tag is needed.
+- **30 languages**, plus nine Chinese dialects, including Cantonese (粤语), Sichuanese, Wu and Minnan. No language tag is needed.
 - **Voice Design**: creates a new voice from a text description, with no reference audio.
 - **Controllable voice cloning**: clones a voice from a short clip, with style control over emotion and pace.
 - **"Ultimate cloning"**: continues from a reference clip plus its transcript.

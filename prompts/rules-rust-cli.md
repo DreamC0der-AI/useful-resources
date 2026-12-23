@@ -1,6 +1,7 @@
 ---
 title: Rust CLI rules
 group: coding-rules
+area: languages
 use_when: writing, setting up or reviewing: Rust CLI
 source: prompts-chat
 original_title: Rust CLI taste

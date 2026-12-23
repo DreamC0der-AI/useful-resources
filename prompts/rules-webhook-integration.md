@@ -1,6 +1,7 @@
 ---
 title: Webhook Integration rules
 group: coding-rules
+area: backend
 use_when: writing, setting up or reviewing: Webhook Integration
 source: prompts-chat
 original_title: Webhook Integration taste

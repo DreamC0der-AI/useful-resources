@@ -1,6 +1,7 @@
 ---
 title: Kubernetes rules
 group: coding-rules
+area: devops
 use_when: writing, setting up or reviewing: Kubernetes
 source: prompts-chat
 original_title: Kubernetes taste

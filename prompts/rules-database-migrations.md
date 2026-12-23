@@ -1,6 +1,7 @@
 ---
 title: Database Migrations rules
 group: coding-rules
+area: databases
 use_when: writing, setting up or reviewing: Database Migrations
 source: prompts-chat
 original_title: Database Migrations taste

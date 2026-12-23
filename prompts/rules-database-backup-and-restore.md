@@ -1,6 +1,7 @@
 ---
 title: Database Backup and Restore rules
 group: coding-rules
+area: databases
 use_when: writing, setting up or reviewing: Database Backup and Restore
 source: prompts-chat
 original_title: Database Backup and Restore taste

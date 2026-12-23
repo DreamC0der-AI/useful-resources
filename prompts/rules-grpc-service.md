@@ -1,6 +1,7 @@
 ---
 title: gRPC Service rules
 group: coding-rules
+area: backend
 use_when: writing, setting up or reviewing: gRPC Service
 source: prompts-chat
 original_title: gRPC Service taste

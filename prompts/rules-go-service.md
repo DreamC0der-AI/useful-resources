@@ -1,6 +1,7 @@
 ---
 title: Go Service rules
 group: coding-rules
+area: backend
 use_when: writing, setting up or reviewing: Go Service
 source: prompts-chat
 original_title: Go Service taste

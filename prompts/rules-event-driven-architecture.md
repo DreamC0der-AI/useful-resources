@@ -1,6 +1,7 @@
 ---
 title: Event-Driven Architecture rules
 group: coding-rules
+area: backend
 use_when: writing, setting up or reviewing: Event-Driven Architecture
 source: prompts-chat
 original_title: Event-Driven Architecture taste

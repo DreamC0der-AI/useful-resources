@@ -38,15 +38,15 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: main
-      - name: Update INDEX.md, PROMPTS.md and STYLES.md
+      - name: Update INDEX.md, PROMPTS.md, STYLES.md and index/
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3; do
             git fetch origin main
             git reset --hard origin/main
-            python3 scripts/build.py --index INDEX.md --prompts-index PROMPTS.md --styles-index STYLES.md
-            git add INDEX.md PROMPTS.md STYLES.md
+            python3 scripts/build.py --indexes .
+            git add -A INDEX.md PROMPTS.md STYLES.md index
             if git diff --cached --quiet; then echo "Indexes are up to date"; exit 0; fi
             git commit -m "Update generated indexes"
             if git push origin HEAD:main; then exit 0; fi

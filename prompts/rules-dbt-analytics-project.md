@@ -1,6 +1,7 @@
 ---
 title: dbt Analytics Project rules
 group: coding-rules
+area: data-ai
 use_when: writing, setting up or reviewing: dbt Analytics Project
 source: prompts-chat
 original_title: dbt Analytics Project taste

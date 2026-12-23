@@ -1,6 +1,7 @@
 ---
 title: Git Workflow rules
 group: coding-rules
+area: practices
 use_when: writing, setting up or reviewing: Git Workflow
 source: prompts-chat
 original_title: Git Workflow taste

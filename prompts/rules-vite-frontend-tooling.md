@@ -1,6 +1,7 @@
 ---
 title: Vite Frontend Tooling rules
 group: coding-rules
+area: frontend
 use_when: writing, setting up or reviewing: Vite Frontend Tooling
 source: prompts-chat
 original_title: Vite Frontend Tooling taste

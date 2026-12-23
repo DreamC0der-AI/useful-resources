@@ -1,6 +1,7 @@
 ---
 title: Vue App rules
 group: coding-rules
+area: frontend
 use_when: writing, setting up or reviewing: Vue App
 source: prompts-chat
 original_title: Vue App taste

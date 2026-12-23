@@ -1,6 +1,7 @@
 ---
 title: Astro Content Site rules
 group: coding-rules
+area: frontend
 use_when: writing, setting up or reviewing: Astro Content Site
 source: prompts-chat
 original_title: Astro Content Site taste

@@ -1,6 +1,7 @@
 ---
 title: Electron App rules
 group: coding-rules
+area: apps-games
 use_when: writing, setting up or reviewing: Electron App
 source: prompts-chat
 original_title: Electron App taste
