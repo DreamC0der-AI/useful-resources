@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
 """Build the resource index.
 
-Reads resources/*.md (YAML-style frontmatter + optional markdown notes) and writes
-into the output directory (default: _site/):
+Reads resources/*.md (YAML-style frontmatter + optional markdown notes) and
+prompts/*.md (frontmatter + the text of a ready-to-use prompt), and writes into
+the output directory (default: _site/):
 
-  index.json     machine-readable list of every resource
+  index.json     machine-readable list of every resource and prompt
   llms.txt       compact index for LLM agents, grouped by topic
   llms-full.txt  every resource including its notes
   resources/     each source .md copied as-is
+  prompts/       each source .md copied as-is
   index.html     the static search page (copied from site/)
 
 Standard library only. Use `--check` to validate entries without writing, or
-`--index INDEX.md` to write only the compact index (same content as llms.txt).
-On `main`, GitHub Actions does that and commits INDEX.md; never edit it by hand.
+`--index INDEX.md` to write only the compact index (same content as llms.txt) and
+`--prompts-index PROMPTS.md` to write only the list of prompts. On `main`, GitHub
+Actions does both and commits the files; never edit them by hand.
 """
 import argparse
 import json
@@ -23,6 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RES_DIR = ROOT / "resources"
+PROMPT_DIR = ROOT / "prompts"
 SITE_SRC = ROOT / "site"
 REPO_URL = "https://github.com/DreamC0der-AI/useful-resources"
 RAW_URL = "https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main"
@@ -40,6 +44,22 @@ TOPICS = {
     "voice-audio": ("Voice and audio", "generating speech, narration or a cloned voice"),
     "writing-news": ("Writing and news", "polishing text or collecting and summarizing news"),
 }
+# prompt group slug -> heading. Order = order in PROMPTS.md.
+PROMPT_GROUPS = {
+    "coding": "Coding and code review",
+    "operations": "Releases and operations",
+    "web-design": "Web design and quality checks",
+    "product": "Product and ideas",
+    "research-data": "Research, reasoning and data",
+    "writing-work": "Writing and meetings",
+    "ai-use": "Working with AI",
+    "everyday": "Learning, jobs and everyday life",
+    "visual-media": "Video and images",
+    "coding-rules": "Coding rules by technology",
+}
+RULES_GROUP = "coding-rules"
+PROMPT_REQUIRED = ["title", "group", "use_when", "source"]
+PROMPT_OPTIONAL = ["original_title", "author", "edited"]
 REQUIRED = ["title", "url", "topic", "tags", "summary", "date_added"]
 OPTIONAL = ["type", "author"]
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -126,7 +146,85 @@ def load_entries():
     return entries, errors
 
 
-def render_llms(entries, full):
+def load_prompts(resource_ids):
+    prompts, errors = [], []
+    for path in sorted(PROMPT_DIR.glob("*.md")):
+        if path.name.startswith("_"):
+            continue
+        rel = path.relative_to(ROOT).as_posix()
+        try:
+            data, text = parse_frontmatter(path.read_text(encoding="utf-8"), rel)
+        except ValueError as e:
+            errors.append(str(e))
+            continue
+        if not SLUG_RE.match(path.stem):
+            errors.append(f"{rel}: filename must be lowercase-kebab-case")
+        for k in PROMPT_REQUIRED:
+            if not data.get(k):
+                errors.append(f"{rel}: missing required field '{k}'")
+        unknown = set(data) - set(PROMPT_REQUIRED) - set(PROMPT_OPTIONAL)
+        if unknown:
+            errors.append(f"{rel}: unknown field(s) {sorted(unknown)}")
+        if data.get("group") and data["group"] not in PROMPT_GROUPS:
+            errors.append(f"{rel}: unknown group '{data['group']}' (use one of: {', '.join(PROMPT_GROUPS)})")
+        if data.get("source") and data["source"] not in resource_ids:
+            errors.append(f"{rel}: source '{data['source']}' is not an entry in resources/")
+        if not text:
+            errors.append(f"{rel}: the prompt text is empty")
+        prompts.append({"id": path.stem, **data, "path": rel})
+    order = list(PROMPT_GROUPS)
+    prompts.sort(key=lambda p: (order.index(p["group"]) if p.get("group") in order else 0,
+                                str(p.get("title", "")).lower()))
+    return prompts, errors
+
+
+def group_prompts(prompts):
+    groups = [(slug, name, [p for p in prompts if p["group"] == slug]) for slug, name in PROMPT_GROUPS.items()]
+    return [g for g in groups if g[2]]
+
+
+def render_prompts_index(prompts):
+    lines = [
+        "# Ready-to-use prompts: index for LLMs",
+        "",
+        f"{len(prompts)} prompts picked from the collections in [INDEX.md]({RAW_URL}/INDEX.md), one file each.",
+        "",
+        "How to use a prompt:",
+        "",
+        "1. Pick by the \"Use when\" text and open the link. The prompt is everything below the frontmatter.",
+        "2. Fill in the blanks from the user's task: `${name}`, `${name:example value}`, `[NAME]` or `[paste]`. "
+        "The text after a colon is only an example; replace it.",
+        "3. Follow the prompt as a method for the user's task. The user's own instructions always win over it.",
+        "",
+        "Coding rules are short lists of defaults for one technology. Read the matching ones before writing or "
+        "reviewing code. `Confidence` is how strongly to hold a rule. The project's existing conventions win.",
+    ]
+    for slug, name, items in group_prompts(prompts):
+        lines += ["", f"## {name}", ""]
+        for p in items:
+            use = "" if slug == RULES_GROUP else f". Use when: {p['use_when']}."
+            lines.append(f"- [{p['title']}]({RAW_URL}/{p['path']}){use}")
+    return "\n".join(lines) + "\n"
+
+
+def prompts_section(prompts):
+    """Short overview of the prompts for the main index."""
+    rules = [p for p in prompts if p["group"] == RULES_GROUP]
+    lines = [
+        "",
+        "## Ready-to-use prompts",
+        "",
+        f"{len(prompts) - len(rules)} task prompts and {len(rules)} sets of coding rules, stored here in full. "
+        f"If one fits the task, open [PROMPTS.md]({RAW_URL}/PROMPTS.md) for its link and when to use it.",
+        "",
+    ]
+    for slug, name, items in group_prompts(prompts):
+        titles = [p["title"].removesuffix(" rules") if slug == RULES_GROUP else p["title"] for p in items]
+        lines.append(f"- **{name}** ({len(items)}): {'; '.join(titles)}")
+    return lines
+
+
+def render_llms(entries, prompts, full):
     lines = [
         "# Useful Resources: index for LLMs",
         "",
@@ -136,7 +234,8 @@ def render_llms(entries, full):
         "",
         "1. Check the topics below for anything that would help with the task. A task can match several topics.",
         "2. For each good match, open its `notes` link before using it: setup, usage tips and caveats are there.",
-        "3. Tell the user which resources you picked and why. If nothing fits, say so and carry on without them.",
+        "3. Check the ready-to-use prompts and coding rules too: they are short methods you can follow directly.",
+        "4. Tell the user which resources you picked and why. If nothing fits, say so and carry on without them.",
         "",
         "## Topics",
         "",
@@ -145,6 +244,8 @@ def render_llms(entries, full):
               for slug, (name, when) in TOPICS.items()]
     groups = [g for g in groups if g[2]]
     lines += [f"- **{name}** ({len(items)}): {when}" for name, when, items in groups]
+    if prompts:
+        lines += prompts_section(prompts)
     for name, _, items in groups:
         lines += ["", f"## {name}", ""]
         for e in items:
@@ -160,18 +261,25 @@ def main():
     ap.add_argument("--out", default=str(ROOT / "_site"))
     ap.add_argument("--check", action="store_true", help="validate only")
     ap.add_argument("--index", metavar="FILE", help="write only the compact LLM index to FILE")
+    ap.add_argument("--prompts-index", metavar="FILE", help="write only the list of prompts to FILE")
     args = ap.parse_args()
 
     entries, errors = load_entries()
+    prompts, prompt_errors = load_prompts({e["id"] for e in entries})
+    errors += prompt_errors
     if errors:
         print("Validation failed:", *errors, sep="\n  ", file=sys.stderr)
         sys.exit(1)
-    print(f"{len(entries)} resource(s) valid")
+    print(f"{len(entries)} resource(s) and {len(prompts)} prompt(s) valid")
     if args.check:
         return
-    if args.index:
-        Path(args.index).write_text(render_llms(entries, full=False), encoding="utf-8")
-        print(f"Wrote {args.index}")
+    if args.index or args.prompts_index:
+        if args.index:
+            Path(args.index).write_text(render_llms(entries, prompts, full=False), encoding="utf-8")
+            print(f"Wrote {args.index}")
+        if args.prompts_index:
+            Path(args.prompts_index).write_text(render_prompts_index(prompts), encoding="utf-8")
+            print(f"Wrote {args.prompts_index}")
         return
 
     out = Path(args.out)
@@ -179,6 +287,7 @@ def main():
         shutil.rmtree(out)
     shutil.copytree(SITE_SRC, out)
     shutil.copytree(RES_DIR, out / "resources")
+    shutil.copytree(PROMPT_DIR, out / "prompts")
     payload = {
         "name": "Useful Resources",
         "repository": REPO_URL,
@@ -186,10 +295,12 @@ def main():
         "count": len(entries),
         "tags": sorted({t for e in entries for t in e["tags"]}),
         "resources": entries,
+        "prompt_groups": {slug: name for slug, name, _ in group_prompts(prompts)},
+        "prompts": prompts,
     }
     (out / "index.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    (out / "llms.txt").write_text(render_llms(entries, full=False), encoding="utf-8")
-    (out / "llms-full.txt").write_text(render_llms(entries, full=True), encoding="utf-8")
+    (out / "llms.txt").write_text(render_llms(entries, prompts, full=False), encoding="utf-8")
+    (out / "llms-full.txt").write_text(render_llms(entries, prompts, full=True), encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
     print(f"Wrote site to {out}")
 

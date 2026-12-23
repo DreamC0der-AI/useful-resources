@@ -27,7 +27,7 @@ jobs:
         with:
           path: _site
 
-  # Keeps INDEX.md on main in step with resources/, so pull requests never touch it.
+  # Keeps INDEX.md and PROMPTS.md on main in step with resources/ and prompts/, so pull requests never touch them.
   index:
     if: github.ref == 'refs/heads/main'
     needs: build
@@ -38,17 +38,17 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: main
-      - name: Update INDEX.md
+      - name: Update INDEX.md and PROMPTS.md
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3; do
             git fetch origin main
             git reset --hard origin/main
-            python3 scripts/build.py --index INDEX.md
-            git add INDEX.md
-            if git diff --cached --quiet; then echo "INDEX.md is up to date"; exit 0; fi
-            git commit -m "Update INDEX.md"
+            python3 scripts/build.py --index INDEX.md --prompts-index PROMPTS.md
+            git add INDEX.md PROMPTS.md
+            if git diff --cached --quiet; then echo "Indexes are up to date"; exit 0; fi
+            git commit -m "Update INDEX.md and PROMPTS.md"
             if git push origin HEAD:main; then exit 0; fi
             sleep 5
           done
