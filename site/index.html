@@ -47,6 +47,7 @@
   <div class="search">
     <input id="q" type="search" name="q" autocomplete="off" placeholder="Search title, summary, tags, notes" autofocus aria-label="Search resources">
   </div>
+  <p id="tag-hint" hidden></p>
   <div id="tags" role="group" aria-label="Filter by tag"></div>
   <p id="count" class="visually-hidden" role="status" aria-live="polite"></p>
   <div id="list" aria-busy="true">
@@ -169,9 +170,35 @@
     $("copy-status").textContent = label === "Copied" ? "Copied." : "Could not copy. The text is open below the button.";
     setTimeout(() => { button.textContent = button.dataset.label || "Copy prompt"; button.classList.remove("done"); $("copy-status").textContent = ""; }, 2500);
   }
+  // There are far too many tags to list, so show the most used ones and suggest others while typing.
+  const TAG_LIMIT = 8;
+  const tagUses = new Map(data.tags.map(t => [t, items.filter(r => r.tags.includes(t)).length]));
+  const tagsByUse = [...data.tags].sort((a, b) => tagUses.get(b) - tagUses.get(a) || a.localeCompare(b));
+  // A tag on more than half of the entries hardly narrows anything, so it is only suggested, not listed.
+  const popularTags = tagsByUse.filter(t => tagUses.get(t) <= items.length / 2).slice(0, TAG_LIMIT);
+  // Match everything typed first ("game dev" finds game-dev), then only the last word.
+  function suggestTags(query) {
+    const words = query.toLowerCase().split(/[\s-]+/).filter(Boolean);
+    for (const text of new Set([words.join("-"), words.at(-1)])) {
+      const rank = (t) => t === text ? 0 : t.startsWith(text) ? 1 : t.includes("-" + text) ? 2 : 3;
+      const found = tagsByUse.filter(t => t.includes(text)).sort((a, b) => rank(a) - rank(b));
+      if (found.length) return {text, found: found.slice(0, TAG_LIMIT)};
+    }
+    return {text: "", found: []};
+  }
+  function visibleKeys() {
+    $("tag-hint").hidden = view !== "resources";
+    if (view !== "resources") return VIEWS[view].keys;
+    const query = $("q").value.trim();
+    const {found} = query ? suggestTags(query) : {found: popularTags};
+    $("tag-hint").textContent = !query ? `Popular tags. Type above to find more of the ${data.tags.length}.`
+      : found.length ? "Matching tags" : "No matching tags";
+    // Picked tags always stay visible so they can be switched off.
+    return [...[...active].filter(t => !found.includes(t)), ...found].map(t => [t, t]);
+  }
   function renderTags() {
     $("tags").setAttribute("aria-label", VIEWS[view].filter);
-    $("tags").innerHTML = VIEWS[view].keys.map(([id, name]) =>
+    $("tags").innerHTML = visibleKeys().map(([id, name]) =>
       `<button type="button" class="tag${active.has(id) ? " on" : ""}" aria-pressed="${active.has(id)}" data-t="${esc(id)}">${esc(name)}</button>`).join("");
   }
   function renderView() {
@@ -204,10 +231,20 @@
   }
   $("tags").addEventListener("click", e => {
     const t = e.target.dataset?.t; if (!t) return;
-    active.has(t) ? active.delete(t) : active.add(t);
+    if (active.has(t)) active.delete(t);
+    else {
+      active.add(t);
+      // A picked suggestion replaces the text that led to it.
+      if (view === "resources" && $("q").value.trim()) {
+        const {text} = suggestTags($("q").value);
+        const words = $("q").value.trim().split(/\s+/);
+        $("q").value = words.join("-").toLowerCase() === text ? "" : words.slice(0, -1).join(" ");
+      }
+    }
     renderTags(); render();
+    $("tags").querySelector(`[data-t="${CSS.escape(t)}"]`)?.focus();
   });
-  $("q").addEventListener("input", render);
+  $("q").addEventListener("input", () => { renderTags(); render(); });
   document.querySelector(".views").addEventListener("click", e => {
     const next = e.target.closest(".view")?.dataset.view; if (!next || next === view) return;
     view = next; active.clear(); renderView(); renderTags(); render();

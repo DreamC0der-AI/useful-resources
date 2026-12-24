@@ -81,6 +81,8 @@ body { position: relative; isolation: isolate; color: var(--color-ink-2); backgr
 
 /* tags: plastic keys, each its own tint; checked keys turn mint with a green rim */
 #tags { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-xs); margin: var(--space-lg) 0 var(--space-2xl); }
+#tag-hint { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-ink-2); }
+#tag-hint:not([hidden]) + #tags { margin-top: var(--space-sm); }
 .tag { --t: var(--p-mon); position: relative; min-height: 36px; padding: 0 var(--space-md); font-size: var(--text-sm); font-weight: 500; color: var(--color-ink); border: 0; border-radius: var(--radius-pill); cursor: pointer;
   --rim: oklch(from var(--t) calc(l - 0.12) calc(c + 0.02) h);
   background: linear-gradient(180deg, oklch(from var(--glint) l c h / 0.45), transparent 55%), oklch(from var(--t) l c h / 0.7);
