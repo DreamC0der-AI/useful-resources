@@ -53,7 +53,7 @@ TOPICS = {
     "ai-models": ("AI models and model tuning", "running a language model on your own computer, fine-tuning or changing the behavior of an open model, or forecasting market prices"),
     "cad-3d-modeling": ("CAD, 3D modeling and 3D printing", "designing a part or 3D model, writing CAD as code, driving Blender, preparing a 3D print"),
     "game-dev": ("Making and publishing games", "making a 2D or 3D game, 3D on a web page, game physics, explosions, enemy AI, maps, online multiplayer, or turning a web app into a desktop or phone app"),
-    "game-3d-assets": ("Game art, 3D assets and 3D capture", "finding free ready-made 3D models, making or animating characters, pixel art, trees, materials or textures, or turning photos into 3D"),
+    "game-3d-assets": ("Game art, 3D assets and 3D capture", "finding free ready-made 3D models, making or animating characters, anime or toon looks, pixel art, trees, materials or textures, or turning photos into 3D"),
     "simulation-robotics": ("Physics simulation and robotics", "simulating physics, building a robot arm, or training and testing robots"),
     "video-animation": ("Video, animation and motion graphics", "making or editing a video, animation, motion graphics, captions or visual effects, or turning HTML into MP4"),
     "voice-audio": ("Voice and audio", "generating speech, narration or a voiceover in many languages, cloning a voice, making music or sound effects, or turning speech into text or subtitles"),
@@ -74,6 +74,7 @@ PROMPT_GROUPS = {
     "ai-use": "Working with AI",
     "everyday": "Learning, jobs and everyday life",
     "visual-media": "Video and images",
+    "game-art": "3D characters and toon shading",
     "coding-rules": "Coding rules by technology",
 }
 RULES_GROUP = "coding-rules"
@@ -445,10 +446,9 @@ def styles_map(styles):
             for slug, name, items in group_styles(styles)]
 
 
-def blocks_map(blocks, preview=3):
-    return [f"- **{name}** ({len(items)}), {list_link('blocks', slug)}: such as "
-            + ", ".join(b["name"] for b in items[::max(1, len(items) // preview)][:preview])
-            for slug, name, items in group_blocks(blocks)]
+def blocks_map(blocks):
+    # No names here: the headings say enough, and INDEX.md has little room left.
+    return [f"- **{name}** ({len(items)}), {list_link('blocks', slug)}" for slug, name, items in group_blocks(blocks)]
 
 
 def render_map(entries, prompts, styles, blocks):
