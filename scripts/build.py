@@ -61,7 +61,7 @@ TOPICS = {
     "documents-data": ("Documents, PDFs and OCR", "reading a PDF, scan or photo of text (OCR), converting office files to Markdown, or asking questions about a pile of documents"),
     "web-data": ("Web data, scraping and free APIs", "collecting data from websites, finding a free API or test data, or downloading video, audio or subtitles"),
     "learning": ("Learning to build and finding more", "learning programming or how a technology works by building it, or looking for a list of resources on a topic not covered here"),
-    "writing-news": ("Writing and news", "making Chinese text sound natural, or collecting and summarizing news"),
+    "writing-news": ("Writing and news", "plotting a novel, web novel or script, fixing pacing or flat characters, making Chinese text sound natural, or collecting and summarizing news"),
 }
 # prompt group slug -> heading. Order = order in PROMPTS.md.
 PROMPT_GROUPS = {
