@@ -47,7 +47,7 @@ MAX_INDEX_BYTES = 20_000
 
 # topic slug -> (heading, when an agent should look here). Order = order in the index.
 TOPICS = {
-    "web-design": ("Web and UI design", "designing, building, restyling or reviewing a website, app screen or dashboard, or making a logo and brand"),
+    "web-design": ("Web and UI design", "designing, building, restyling or reviewing a website, app screen or dashboard, following official design guidelines, or making a logo and brand"),
     "coding-agents": ("Coding agents and agent tools", "testing or debugging a site in a browser, finding out why a page is slow, letting a chatbot or agent show forms and buttons, running agents in parallel, building or improving an agent, or finding example agent and document-chat apps"),
     "prompting": ("Prompting and using LLMs", "writing, debugging or evaluating prompts, or learning to use LLM apps"),
     "ai-models": ("AI models and model tuning", "running a language model on your own computer, fine-tuning or changing the behavior of an open model, or forecasting market prices"),
@@ -445,7 +445,7 @@ def styles_map(styles):
             for slug, name, items in group_styles(styles)]
 
 
-def blocks_map(blocks, preview=4):
+def blocks_map(blocks, preview=3):
     return [f"- **{name}** ({len(items)}), {list_link('blocks', slug)}: such as "
             + ", ".join(b["name"] for b in items[::max(1, len(items) // preview)][:preview])
             for slug, name, items in group_blocks(blocks)]
