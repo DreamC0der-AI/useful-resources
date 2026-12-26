@@ -9,6 +9,7 @@ How to use a prompt:
 Part of the [Useful Resources index](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/INDEX.md).
 
 - [Accessibility audit checklist for one screen](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/accessibility-audit-checklist.md). Use when: testing a page, flow or component for accessibility, with steps and fixes for that screen.
+- [Apply an official design system](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/apply-official-design-system.md). Use when: building or fixing a UI that looks cramped, misaligned or inconsistent, by following Apple, Google, Microsoft or IBM design rules and checking real screenshots.
 - [Clean, restrained UI system from an idea](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/restrained-ui-system.md). Use when: turning a product idea into a minimal layout, type, color and component system.
 - [Design handoff spec for developers or agents](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/design-handoff-spec.md). Use when: turning a design into a build-ready spec: component tree, tokens, states and accessibility.
 - [Extract the design system from a codebase](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/design-system-extraction.md). Use when: documenting the colors, type, spacing and components an existing codebase really uses.
