@@ -1,11 +1,12 @@
 # Game art, 3D assets and 3D capture
 
-For finding free ready-made 3D models, making or animating characters, pixel art, trees, materials or textures, or turning photos into 3D.
+For finding free ready-made 3D models, making or animating characters, anime or toon looks, pixel art, trees, materials or textures, or turning photos into 3D.
 
 This page only describes the tools. Open the `notes` link of each good match before you recommend or use it: setup, usage tips and caveats are there.
 
 Part of the [Useful Resources index](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/INDEX.md).
 
+- [Anime Pilot — anime 3D character built entirely from code](https://github.com/andrewtdiz/anime-pilot): MIT-licensed anime girl made only from TypeScript, with no Blender and no downloaded model, including toon shading, shader-drawn eyes, swinging hair and coat, and six walking and running paces. Comes with a Claude Code skill that explains the method for any engine (three.js, Unity, Godot, Unreal, Blender scripts). Tags: 3d, 3d-modeling, agent-skills, animation, anime, characters, claude-code, open-source, procedural-generation, rigging, shaders, toon-shading, typescript. [notes](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/resources/anime-pilot.md)
 - [three-vrm — anime-style VRM characters in Three.js](https://github.com/pixiv/three-vrm): Free, MIT-licensed library from pixiv that loads VRM avatars, the common format for 3D anime characters, into a Three.js page or game. Tags: 3d, animation, anime, avatars, characters, open-source, threejs, typescript, vrm. [notes](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/resources/three-vrm.md)
 - [Pixelorama — pixel art and sprite animation editor](https://github.com/Orama-Interactive/Pixelorama): Free, MIT-licensed editor for drawing pixel art, animating sprites and making tiles for 2D games, in the browser or on Windows, macOS and Linux. Tags: 2d-games, animation, desktop-app, game-assets, game-dev, godot, open-source, pixel-art, sprites, tilemap. [notes](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/resources/pixelorama.md)
 - [Mesh2Motion — add a skeleton and animations to a 3D character](https://github.com/Mesh2Motion/mesh2motion-app): Free, open-source web app, similar to Mixamo, that puts a skeleton into your 3D model and gives it ready-made animations such as walking. Its models, skeletons and animations are CC0, free for any use. Tags: 3d, animation, cc0, characters, game-assets, game-dev, gltf, open-source, rigging. [notes](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/resources/mesh2motion.md)

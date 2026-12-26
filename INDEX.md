@@ -1,6 +1,6 @@
 # Useful Resources: index for LLMs
 
-A map of 94 free tools and guides, 204 ready-to-use prompts and coding rules, 147 design styles and 432 animated video blocks. This page only names them. The links are one step further, in the lists.
+A map of 95 free tools and guides, 209 ready-to-use prompts and coding rules, 147 design styles and 432 animated video blocks. This page only names them. The links are one step further, in the lists.
 
 How to use it for a task:
 
@@ -19,7 +19,7 @@ If your tool returns a summary instead of this page, ask it again for the exact 
 - **AI models and model tuning** (5), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/tools-ai-models.md). For running a language model on your own computer, fine-tuning or changing the behavior of an open model, or forecasting market prices. Has: Unsloth, Ollama, llama.cpp, Heretic, Kronos
 - **CAD, 3D modeling and 3D printing** (8), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/tools-cad-3d-modeling.md). For designing a part or 3D model, writing CAD as code, driving Blender, preparing a 3D print. Has: SolidCraft, Sculta, sand3d, OrcaSlicer, MCP for Blender, FreeCAD, CadQuery, build123d
 - **Making and publishing games** (14), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/tools-game-dev.md). For making a 2D or 3D game, 3D on a web page, game physics, explosions, enemy AI, maps, online multiplayer, or turning a web app into a desktop or phone app. Has: Yuka, Tiled, Three.js Game Skills, three.quarks, Three.js, Tauri, Rapier, Phaser, Jolt Physics, Godogen, Colyseus, Capacitor, butler, Claude Code Game Studios
-- **Game art, 3D assets and 3D capture** (12), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/tools-game-3d-assets.md). For finding free ready-made 3D models, making or animating characters, pixel art, trees, materials or textures, or turning photos into 3D. Has: three-vrm, Pixelorama, Mesh2Motion, EZ-Tree, Poly Haven, KayKit, Material Maker, Brush, AssetFurnace, GNM, Humanoit, TreeGen Studio
+- **Game art, 3D assets and 3D capture** (13), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/tools-game-3d-assets.md). For finding free ready-made 3D models, making or animating characters, anime or toon looks, pixel art, trees, materials or textures, or turning photos into 3D. Has: Anime Pilot, three-vrm, Pixelorama, Mesh2Motion, EZ-Tree, Poly Haven, KayKit, Material Maker, Brush, AssetFurnace, GNM, Humanoit, TreeGen Studio
 - **Physics simulation and robotics** (4), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/tools-simulation-robotics.md). For simulating physics, building a robot arm, or training and testing robots. Has: SO-101, LeRobot, MuJoCo, Genesis World
 - **Video, animation and motion graphics** (4), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/tools-video-animation.md). For making or editing a video, animation, motion graphics, captions or visual effects, or turning HTML into MP4. Has: HyperFrames, vork, OpenMontage, GPT-code-video-skills
 - **Voice and audio** (7), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/tools-voice-audio.md). For generating speech, narration or a voiceover in many languages, cloning a voice, making music or sound effects, or turning speech into text or subtitles. Has: Tone.js, ACE-Step 1.5, Whisper, faster-whisper, Qwen3-TTS, VoxCPM, GPT-SoVITS
@@ -44,6 +44,7 @@ Ready-to-use methods, stored in full. Follow one directly if it fits the task.
 - **Working with AI** (4), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/prompts-ai-use.md): Audit and improve a prompt; Clarify a goal in five questions; Export what an AI remembers about you; Turn a long ramble into a brief before acting
 - **Learning, jobs and everyday life** (6), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/prompts-everyday.md): 30-lesson personal tutor; Compare job offers; Decode a job post; Get a refund for a faulty purchase; Prepare a salary negotiation; Review a rental lease
 - **Video and images** (13), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/prompts-visual-media.md): 10-second app ad (9:16, HTML); 12-second product video (16:9, HTML); App screenshot gallery page; Direct a product launch film with real UI; Direct an explainer video; Find the story for a video; Landmark poster built from a giant letter (image); Lay out a vertical video for TikTok, Reels and Shorts; Manga page template (image); Motion design rules for video; Plan music and sound effects for a video; Turn an image into iridescent glass (image); Write a director's spec for a video
+- **3D characters and toon shading** (5), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/prompts-game-art.md): Anime face and eyes in a shader; Build an anime 3D character in code; Character body, hair, clothes, rig and walk; Match a 3D model to its reference drawings; Toon shading and outlines (GLSL)
 
 ### Coding rules by technology
 
@@ -79,15 +80,15 @@ Style guides that make a UI look like a well-known site. For building or restyli
 
 Ready-made animations in HTML for videos and motion graphics. For making a video with code.
 
-- **Titles and text effects** (37), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/blocks-titles.md): such as Background Emphasis Type, Kinetic Type Swap, Shared Axis Y
-- **Captions, lower thirds and social cards** (41), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/blocks-captions-social.md): such as Camera Follow Captions, Lower Third — BILD Style, Neon Glow
-- **Scene transitions** (48), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/blocks-transitions.md): such as 3D Transitions, Glitch, Radial Transitions
-- **Charts, maps, diagrams and code** (36), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/blocks-charts-code.md): such as Animated Bar Chart, Code Snippet - Dark 2026, Minimal Line Graph
-- **Product demos, app screens and cursors** (59), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/blocks-product-demo.md): such as 3D UI Reveal, Liquid Glass, Screen Flow Carousel
-- **Chats, notifications, logos and end cards** (30), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/blocks-chat-logos.md): such as AI Answer Rank, HeyGen Avatar Promo Card, Notification Cascade
-- **Other ready-made scenes** (31), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/blocks-scenes.md): such as Anamorphic Streak Flare, Grid Card Assemble, Rack Focus
-- **Small motions and camera moves** (39), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/blocks-motion-camera.md): such as Arc Motion Path, Icon Swap, Skeleton Reveal
-- **Hand-drawn marks and highlights** (23), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/blocks-hand-drawn.md): such as Annotate Cursor, Handwritten Write-On Title, Sketched Frame
-- **Effects and reveals** (24), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/blocks-effects.md): such as ASCII Render Pass, Curtain Reveal, Rounded Media Grid
-- **Backgrounds and textures** (48), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/blocks-backgrounds.md): such as Aurora, Hologram, Scanline Board Background
-- **3D scenes and image carousels** (16), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/blocks-3d.md): such as Canopy Part Title, Extruded Logo, Orbit Carousel
+- **Titles and text effects** (37), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/blocks-titles.md)
+- **Captions, lower thirds and social cards** (41), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/blocks-captions-social.md)
+- **Scene transitions** (48), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/blocks-transitions.md)
+- **Charts, maps, diagrams and code** (36), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/blocks-charts-code.md)
+- **Product demos, app screens and cursors** (59), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/blocks-product-demo.md)
+- **Chats, notifications, logos and end cards** (30), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/blocks-chat-logos.md)
+- **Other ready-made scenes** (31), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/blocks-scenes.md)
+- **Small motions and camera moves** (39), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/blocks-motion-camera.md)
+- **Hand-drawn marks and highlights** (23), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/blocks-hand-drawn.md)
+- **Effects and reveals** (24), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/blocks-effects.md)
+- **Backgrounds and textures** (48), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/blocks-backgrounds.md)
+- **3D scenes and image carousels** (16), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/blocks-3d.md)
