@@ -20,7 +20,7 @@ has the details.
 | `PROMPTS.md` | The prompts and coding rules part of the map. Generated on `main` like `INDEX.md`: never edit it or add it to a PR. |
 | `styles/<source>.json` | Design style guides in one other repository: a description of each and a link to a fixed version. |
 | `STYLES.md` | The design styles part of the map. Generated on `main` like `INDEX.md`: never edit it or add it to a PR. |
-| `blocks/<source>.json` | Ready-made animated video blocks in one other repository: a description of each and a link to a fixed version. |
+| `blocks/<source>.json` | Ready-made animated video blocks, or 3D looks with code, in one other repository: a description of each and a link to a fixed version. |
 | `resources/_template.md` | Template for new entries (not a resource). |
 | `scripts/build.py` | Validates entries and builds the site (Python standard library only). |
 | `site/` | Search page source (HTML/CSS). |
@@ -109,6 +109,7 @@ For the items of a collection:
   out of date. Looks for whole films use a `film-*` group and need no `mode` or `primary`.
 - **Animated video blocks** go into `blocks/<source>.json`, with a `group` from
   `BLOCK_GROUPS` in `scripts/build.py`. They are listed for LLMs only, not on the website.
+  `INDEX.md` has one link for all video looks and blocks, to the map in `index/video.md`.
 - **Links to other tools or articles:** add the good ones as entries of their own,
   under the same free-only and privacy rules.
 - **Anything else:** add a folder and a generated list in the same way if there are
