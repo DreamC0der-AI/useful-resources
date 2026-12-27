@@ -4,7 +4,7 @@
 Reads resources/*.md (YAML-style frontmatter + optional markdown notes) and
 prompts/*.md (frontmatter + the text of a ready-to-use prompt), styles/*.json
 (described links to design style guides in other repositories) and blocks/*.json
-(described links to ready-made animated video blocks), and writes into
+(described links to ready-made animated video blocks and 3D looks), and writes into
 the output directory (default: _site/):
 
   index.json     machine-readable list of every resource, prompt, style guide and video block
@@ -22,6 +22,7 @@ Standard library only. Use `--check` to validate entries without writing, or
   index/         the list files, with the direct links
   PROMPTS.md     the prompts part of the map
   STYLES.md      the design styles part of the map
+  index/video.md the map of everything for video: film looks, 3D looks, blocks
 
 Every one of these must stay under MAX_INDEX_BYTES, because many agents' tools cut
 off or summarize a longer page. On `main`, GitHub Actions writes and commits them;
@@ -55,8 +56,8 @@ TOPICS = {
     "game-dev": ("Making and publishing games", "making a 2D or 3D game, 3D on a web page, game physics, realistic light and reflections, explosions, enemy AI, maps, online multiplayer, or turning a web app into a desktop or phone app"),
     "game-3d-assets": ("Game art, 3D assets and 3D capture", "finding free ready-made 3D models, making or animating characters, anime or toon looks, pixel art, trees, materials or textures, or turning photos into 3D"),
     "simulation-robotics": ("Physics simulation and robotics", "simulating physics, building a robot arm, or training and testing robots"),
-    "video-animation": ("Video, animation and motion graphics", "making or editing a video, animation, motion graphics, captions or visual effects, or turning HTML into MP4"),
-    "voice-audio": ("Voice and audio", "generating speech, narration or a voiceover in many languages, cloning a voice, making music, songs or game sound effects, or turning speech into text or subtitles"),
+    "video-animation": ("Video, animation and motion graphics", "making or editing a video, short film, explainer or animation, cutting long videos into Shorts, removing pauses and retakes, captions, studying how a video was made, or turning HTML into MP4"),
+    "voice-audio": ("Voice and audio", "generating speech, narration or a voiceover in many languages, cloning a voice, making music, songs or game sound effects, dictation, or turning speech into text or subtitles"),
     "images-diagrams": ("Images and diagrams", "generating or editing images with open models, finding pose, outfit or face references for AI characters, or drawing a diagram, flowchart or wireframe"),
     "documents-data": ("Documents, PDFs and OCR", "reading a PDF, scan or photo of text (OCR), converting office files to Markdown, or asking questions about a pile of documents"),
     "web-data": ("Web data, scraping and free APIs", "collecting data from websites, finding a free API or test data, or downloading video, audio or subtitles"),
@@ -108,12 +109,20 @@ STYLE_GROUPS = {
     "film-drawn": "Film looks: painted, hand-drawn, printed, cartoon",
     "film-graphic": "Film looks: graphic, diagram, game, retro film, screen",
     "film-real": "Film looks: documentary, 3D miniature, instruments, data",
+    "film-product": "Explainer templates: product launches and viral shorts",
+    "film-tech": "Explainer templates: AI, code and tech reviews",
+    "film-documentary": "Explainer templates: true crime, essays, books and lessons",
+    "film-maps": "Explainer templates: maps, history, war, money",
+    "film-science": "Explainer templates: science, machines and 3D cutaways",
 }
 VIDEO_STYLES = "video"
 # Looks for whole films. Their palette changes with the film, so they have no mode or primary color.
 FILM_STYLES = ("film-drawn", "film-graphic", "film-real")
+# Templates with code from Explainer Video, many modeled on a YouTube channel. No mode or primary color either.
+EXPLAINER_STYLES = ("film-product", "film-tech", "film-documentary", "film-maps", "film-science")
 # INDEX.md has little room left, so it names only this many styles per group; STYLES.md names all.
-STYLE_PREVIEW = 2
+# Everything for video (looks and blocks) is one link in INDEX.md, to the map in index/video.md.
+STYLE_PREVIEW = 3
 STYLE_MODES = ("light", "dark", "mixed")
 # block group slug -> heading. Order = order in the index.
 BLOCK_GROUPS = {
@@ -129,7 +138,20 @@ BLOCK_GROUPS = {
     "effects": "Effects and reveals",
     "backgrounds": "Backgrounds and textures",
     "3d": "3D scenes and image carousels",
+    "cpp-camera": "Camera, film and light",
+    "cpp-graphics": "Graphics, screens and patterns",
+    "cpp-painting": "Painting and drawing",
+    "cpp-print": "Print, paper and textile",
+    "cpp-sculpture": "Sculpture, clay and puppets",
+    "cpp-materials": "Materials and surfaces",
+    "cpp-nature": "Nature, water and weather",
+    "cpp-science": "Science and microscopy",
+    "cpp-places": "Architecture and surreal scenes",
+    "cpp-optics-small": "Glass, lenses and reflections: small scenes",
+    "cpp-optics-large": "Glass, lenses and reflections: rooms and landscapes",
 }
+# Groups of recipes for 3D films in C++, from C++ 3D Styles. The others are HTML blocks from HyperFrames.
+CPP_PREFIX = "cpp-"
 BLOCK_REQUIRED = ["id", "name", "group", "text", "path"]
 STYLE_REQUIRED = ["id", "name", "group", "mode", "primary", "style", "path"]
 REQUIRED = ["title", "url", "topic", "tags", "summary", "date_added"]
@@ -268,7 +290,7 @@ def load_styles(resource_ids):
             errors.append(f"{rel}: source '{source}' is not an entry in resources/")
         for s in items:
             where = f"{rel}: {s.get('id', '?')}"
-            film = s.get("group") in FILM_STYLES
+            film = s.get("group") in FILM_STYLES + EXPLAINER_STYLES
             missing = [k for k in STYLE_REQUIRED if not s.get(k) and not (film and k in ("mode", "primary"))]
             if missing:
                 errors.append(f"{where}: missing {missing}")
@@ -395,6 +417,24 @@ FILM_STYLES_HELP = [
     "",
     "Free for making films, commercial ones too. Do not republish or sell the STYLE.md files (CC BY-NC 4.0).",
 ]
+EXPLAINER_STYLES_HELP = [
+    "Each link is a STYLE.md file: colors, light, shot plan and checks for one video template made in code (three.js, "
+    f"WebGL, canvas), from [Explainer Video]({RAW_URL}/resources/explainer-video.md). Free, also for commercial films (MIT).",
+    "",
+    "1. Pick one by its subject or by the YouTube channel it takes after, or offer the user two or three. "
+    "Previews: https://doorlessai.github.io/explainer-video/",
+    "2. To render with it, install the Explainer Video skill and name the style: its id is the folder name in the link. "
+    "The working code is in the `demo` folder beside STYLE.md.",
+    "3. Without the skill, follow STYLE.md for the look. Tell the user's own story, and do not use the channel's name, logo or characters.",
+]
+CPP_HELP = [
+    "Each link is a JSON recipe for one 3D look rendered with C++: how to build the shapes, surface, light and timing, "
+    f"what can go wrong, and where its code is. From [C++ 3D Styles]({RAW_URL}/resources/cpp-3d-styles.md), free (MIT).",
+    "",
+    "1. Pick by name and tags, or offer the user two or three. Films of all of them: https://cpp-3d-styles.petergostev.chatgpt.site/",
+    "2. Open the link and read `recipe` and `entry`. The recipe also works as art direction in three.js or Blender.",
+    "3. For the working C++, clone the repository and run `python3 styles.py extract 503 ./study`, with the number after `cpp-`.",
+]
 BLOCKS_HELP = [
     "Each link is the HTML source of one ready-made animation (HTML, CSS and JavaScript, mostly GSAP) for "
     f"[HyperFrames]({RAW_URL}/resources/hyperframes.md), a free tool that turns HTML into MP4. "
@@ -467,15 +507,38 @@ def styles_map(styles, preview=None):
             for slug, name, items in group_styles(styles)]
 
 
+def is_video_style(slug):
+    return slug == VIDEO_STYLES or slug in FILM_STYLES + EXPLAINER_STYLES
+
+
 def styles_help(slug):
+    if slug in EXPLAINER_STYLES:
+        return EXPLAINER_STYLES_HELP
     if slug in FILM_STYLES:
         return FILM_STYLES_HELP
     return VIDEO_STYLES_HELP if slug == VIDEO_STYLES else STYLES_HELP
 
 
-def blocks_map(blocks):
-    # No names here: the headings say enough, and INDEX.md has little room left.
-    return [f"- **{name}** ({len(items)}), {list_link('blocks', slug)}" for slug, name, items in group_blocks(blocks)]
+def blocks_map(blocks, cpp):
+    return [f"- **{name}** ({len(items)}), {list_link('blocks', slug)}: "
+            + ", ".join(b["name"] for b in items[:6]) + (", ..." if len(items) > 6 else "")
+            for slug, name, items in group_blocks(blocks) if slug.startswith(CPP_PREFIX) == cpp]
+
+
+def video_map(styles, blocks):
+    """index/video.md: every look, template and block for making a video, one level below INDEX.md."""
+    looks = [s for s in styles if is_video_style(s["group"])]
+    return [
+        "## Looks and templates", "",
+        "A complete style for a whole film: colors, motion, camera, often sound. Pick one first.", "",
+        *styles_map(looks, 8), "",
+        "## 3D looks in C++", "",
+        "Recipes for one 3D look each, with code: materials, light, camera and movement.", "",
+        *blocks_map(blocks, True), "",
+        "## Animated blocks in HTML", "",
+        "Ready-made pieces to put in a video: titles, captions, transitions, charts.", "",
+        *blocks_map(blocks, False),
+    ]
 
 
 def render_map(entries, prompts, styles, blocks):
@@ -483,7 +546,7 @@ def render_map(entries, prompts, styles, blocks):
         "# Useful Resources: index for LLMs",
         "",
         f"A map of {len(entries)} free tools and guides, {len(prompts)} ready-to-use prompts and coding rules, "
-        f"{len(styles)} design styles and {len(blocks)} animated video blocks. This page only names them. The links are one step further, in the lists.",
+        f"{len(styles)} design styles and {len(blocks)} video blocks and 3D looks. This page only names them. The links are one step further, in the lists.",
         "",
         "How to use it for a task:",
         "",
@@ -505,14 +568,20 @@ def render_map(entries, prompts, styles, blocks):
                      f"Has: {', '.join(short_name(e['title']) for e in items)}")
     if prompts:
         lines += ["", "## Prompts and coding rules", "", *prompts_map(prompts)]
-    if styles:
+    sites = [s for s in styles if not is_video_style(s["group"])]
+    looks = len(styles) - len(sites)
+    if looks or blocks:
+        cpp = sum(b["group"].startswith(CPP_PREFIX) for b in blocks)
+        lines += ["", "## Video looks, templates and animated blocks", "",
+                  f"- **For any video or animation made with code**, [open list]({RAW_URL}/{LIST_DIR}/video.md): "
+                  f"{looks} film looks and explainer templates (watercolor, anime, newsreel, blueprint, paper collage, maps, "
+                  f"true crime, 3D cutaway, in the manner of Kurzgesagt, Vox or 3Blue1Brown), {cpp} 3D looks with C++ code "
+                  f"(materials, light, water, clay, paint) and {len(blocks) - cpp} HTML blocks (titles, captions, transitions, "
+                  "charts, maps, product demos, cursors, backgrounds). That page leads to a list for each kind."]
+    if sites:
         lines += ["", "## Design styles", "",
-                  "Style guides that give a UI the look of a well-known site, or a video its look. Names are examples.", "",
-                  *styles_map(styles, STYLE_PREVIEW)]
-    if blocks:
-        lines += ["", "## Animated video blocks", "",
-                  "Ready-made animations in HTML for videos and motion graphics. For making a video with code.", "",
-                  *blocks_map(blocks)]
+                  "Style guides that give a UI the look of a well-known site. Names are examples.", "",
+                  *styles_map(sites, STYLE_PREVIEW)]
     return "\n".join(lines) + "\n"
 
 
@@ -523,6 +592,8 @@ def render_indexes(entries, prompts, styles, blocks):
         "PROMPTS.md": list_page("Ready-to-use prompts and coding rules", [OPEN_LISTS], prompts_map(prompts)),
         "STYLES.md": list_page("Design styles", [OPEN_LISTS], styles_map(styles)),
     }
+    if blocks or any(is_video_style(s["group"]) for s in styles):
+        pages[f"{LIST_DIR}/video.md"] = list_page("Video looks, templates and animated blocks", [OPEN_LISTS], video_map(styles, blocks))
     for slug, name, when, items in group_entries(entries):
         intro = [f"For {when}.", "",
                  "This page only describes the tools. Open the `notes` link of each good match before you recommend or use it: "
@@ -537,7 +608,9 @@ def render_indexes(entries, prompts, styles, blocks):
         pages[list_path("styles", slug)] = list_page(
             f"Design styles: {name}", styles_help(slug), [style_line(s) for s in items])
     for slug, name, items in group_blocks(blocks):
-        pages[list_path("blocks", slug)] = list_page(f"Video blocks: {name}", BLOCKS_HELP, [block_line(b) for b in items])
+        pages[list_path("blocks", slug)] = list_page(
+            f"{'3D looks in C++' if slug.startswith(CPP_PREFIX) else 'Video blocks'}: {name}",
+            CPP_HELP if slug.startswith(CPP_PREFIX) else BLOCKS_HELP, [block_line(b) for b in items])
     return pages
 
 
@@ -556,7 +629,7 @@ def render_full(entries, prompts, styles, blocks):
     for _, name, items in group_styles(styles):
         lines += ["", f"## Design styles: {name}", "", *(style_line(s) for s in items)]
     for _, name, items in group_blocks(blocks):
-        lines += ["", f"## Video blocks: {name}", "", *(block_line(b) for b in items)]
+        lines += ["", f"## Video blocks and 3D looks: {name}", "", *(block_line(b) for b in items)]
     return "\n".join(lines) + "\n"
 
 

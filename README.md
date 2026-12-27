@@ -31,7 +31,7 @@ one small list per topic in `index/`.
 
 - `styles/*.json` describes design style guides kept in other repositories, with a
   link to each. [`STYLES.md`](STYLES.md) maps them.
-- `blocks/*.json` does the same for ready-made animated video blocks. `INDEX.md` maps them.
+- `blocks/*.json` does the same for ready-made animated video blocks and 3D looks. `index/video.md` maps them, with the film looks.
 
 ## Adding an entry
 
@@ -86,7 +86,7 @@ repository is the source of truth, so learn from the files here.
   direct link for each item: `tools-*` (tools and guides, with a link to their notes),
   `prompts-*` (task prompts), `rules-*` (coding rules by technology), `styles-*`
   (DESIGN.md files that give a UI the look of a well-known site, and looks for films and video frames)
-  and `blocks-*` (animated video blocks in HTML).
+  and `blocks-*` (animated video blocks in HTML, and 3D looks in C++). `video.md` maps everything for video.
 - **Then open the item itself** (notes, prompt, rules or style guide) before using it.
 - **Give it to an LLM with a task:** paste this after the task:
 
