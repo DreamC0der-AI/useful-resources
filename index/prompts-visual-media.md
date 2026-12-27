@@ -1,4 +1,4 @@
-# Prompts: Video and images
+# Prompts: Video, images and sound
 
 How to use a prompt:
 
@@ -10,6 +10,7 @@ Part of the [Useful Resources index](https://raw.githubusercontent.com/DreamC0de
 
 - [10-second app ad (9:16, HTML)](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/app-ad-video-vertical.md). Use when: making a short vertical app ad for Reels or TikTok from one HTML page.
 - [12-second product video (16:9, HTML)](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/product-video-landscape.md). Use when: making a short landscape motion-graphics video for a software product from one HTML page.
+- [Add sound effects to a whole game or app](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/project-sound-pass.md). Use when: a game, app or prototype is silent and needs a full, consistent set of sound effects generated and wired into the code.
 - [App screenshot gallery page](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/app-store-screenshot-gallery.md). Use when: presenting app screenshots on a polished single-file web page.
 - [Character sheet with front, side and back views (image)](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/character-turnaround-sheet.md). Use when: generating a character reference sheet (turnaround) with an image model, to keep one character's face and outfit the same across later images.
 - [Combine face, outfit and pose references into one image](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/combine-character-references.md). Use when: giving an image model several reference pictures (a character sheet or face, an outfit, a pose) and wanting one image that takes the right thing from each.
@@ -23,3 +24,4 @@ Part of the [Useful Resources index](https://raw.githubusercontent.com/DreamC0de
 - [Plan music and sound effects for a video](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/video-sound-plan.md). Use when: adding music, sound effects or a voiceover to a video and setting their timing and levels.
 - [Turn an image into iridescent glass (image)](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/iridescent-glass-retexture.md). Use when: restyling a logo or picture as a glossy glass 3D render with an image model.
 - [Write a director's spec for a video](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/video-director-spec.md). Use when: turning a vague brief such as "premium, modern, clean" into exact numbers for look, motion and shots, so that a coded or generated video does not look generic.
+- [Write prompts for sound effects, music and speech](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/audio-generation-prompts.md). Use when: writing a prompt for an AI sound effect, music, song or text-to-speech model, or fixing a take that came out wrong.
