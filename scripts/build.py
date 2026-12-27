@@ -52,7 +52,7 @@ TOPICS = {
     "prompting": ("Prompting and using LLMs", "writing, debugging or evaluating prompts, or learning to use LLM apps"),
     "ai-models": ("AI models and model tuning", "running a language model on your own computer, fine-tuning or changing the behavior of an open model, or forecasting market prices"),
     "cad-3d-modeling": ("CAD, 3D modeling and 3D printing", "designing a part or 3D model, writing CAD as code, driving Blender, preparing a 3D print"),
-    "game-dev": ("Making and publishing games", "making a 2D or 3D game, 3D on a web page, game physics, explosions, enemy AI, maps, online multiplayer, or turning a web app into a desktop or phone app"),
+    "game-dev": ("Making and publishing games", "making a 2D or 3D game, 3D on a web page, game physics, realistic light and reflections, explosions, enemy AI, maps, online multiplayer, or turning a web app into a desktop or phone app"),
     "game-3d-assets": ("Game art, 3D assets and 3D capture", "finding free ready-made 3D models, making or animating characters, anime or toon looks, pixel art, trees, materials or textures, or turning photos into 3D"),
     "simulation-robotics": ("Physics simulation and robotics", "simulating physics, building a robot arm, or training and testing robots"),
     "video-animation": ("Video, animation and motion graphics", "making or editing a video, animation, motion graphics, captions or visual effects, or turning HTML into MP4"),
@@ -113,7 +113,7 @@ VIDEO_STYLES = "video"
 # Looks for whole films. Their palette changes with the film, so they have no mode or primary color.
 FILM_STYLES = ("film-drawn", "film-graphic", "film-real")
 # INDEX.md has little room left, so it names only this many styles per group; STYLES.md names all.
-STYLE_PREVIEW = 6
+STYLE_PREVIEW = 4
 STYLE_MODES = ("light", "dark", "mixed")
 # block group slug -> heading. Order = order in the index.
 BLOCK_GROUPS = {

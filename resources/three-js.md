@@ -18,6 +18,7 @@ Links: [examples](https://threejs.org/examples/) (the fastest way to find how to
 It only draws. For a game, add:
 - physics: [Rapier](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/resources/rapier.md)
 - particles and explosions: [three.quarks](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/resources/three-quarks.md)
+- realistic light, glass and reflections: [THREE.js PathTracing Renderer](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/resources/threejs-pathtracing-renderer.md)
 - enemy behavior: [Yuka](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/resources/yuka.md)
 - trees: [EZ-Tree](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/resources/ez-tree.md); anime characters: [three-vrm](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/resources/three-vrm.md)
 - instructions for a coding agent: [Three.js Game Skills](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/resources/threejs-game-skills.md)
