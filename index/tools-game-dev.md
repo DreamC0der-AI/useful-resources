@@ -1,11 +1,12 @@
 # Making and publishing games
 
-For making a 2D or 3D game, 3D on a web page, game physics, explosions, enemy AI, maps, online multiplayer, or turning a web app into a desktop or phone app.
+For making a 2D or 3D game, 3D on a web page, game physics, realistic light and reflections, explosions, enemy AI, maps, online multiplayer, or turning a web app into a desktop or phone app.
 
 This page only describes the tools. Open the `notes` link of each good match before you recommend or use it: setup, usage tips and caveats are there.
 
 Part of the [Useful Resources index](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/INDEX.md).
 
+- [THREE.js PathTracing Renderer — realistic real-time light in the browser](https://github.com/erichlof/THREE.js-PathTracing-Renderer): Real-time path tracing (ray tracing with bounced light) on Three.js and WebGL 2, with realistic reflections, glass, soft shadows and global illumination, also on phones. Free under CC0, with about 50 live demos to copy from; scenes are written in GLSL shader code. Tags: 3d, game-dev, glsl, open-source, path-tracing, ray-tracing, rendering, shaders, threejs, webgl. [notes](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/resources/threejs-pathtracing-renderer.md)
 - [Yuka — enemy and character AI for JavaScript games](https://github.com/Mugen87/yuka): Free, MIT-licensed JavaScript library for game characters that chase, flee, follow paths, find their way around walls, see and remember the player, and decide what to do. Works with any 3D engine. Tags: game-ai, game-dev, javascript, npc, open-source, pathfinding, steering, threejs. [notes](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/resources/yuka.md)
 - [Tiled — map editor for 2D games](https://github.com/mapeditor/tiled): Free, open-source desktop editor for drawing the maps and levels of tile-based 2D games such as RPGs and platformers, for Windows, macOS and Linux. Tags: 2d-games, desktop-app, game-dev, level-design, open-source, pixel-art, tilemap. [notes](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/resources/tiled.md)
 - [Three.js Game Skills — ten agent skills for 3D browser games](https://github.com/majidmanzarpour/threejs-game-skills): Ten free, MIT-licensed skills for Claude Code, Codex and Antigravity that build and polish 3D browser games in Three.js: gameplay, graphics, explosions and spell effects, HUD and menus, debugging and release checks. Tags: 3d, agent-skills, claude-code, codex, game-dev, game-ui, open-source, threejs, vfx, webgl. [notes](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/resources/threejs-game-skills.md)
