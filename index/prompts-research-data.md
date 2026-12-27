@@ -8,6 +8,8 @@ How to use a prompt:
 
 Part of the [Useful Resources index](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/INDEX.md).
 
+- [Charts and diagrams for a research report](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/research-report-visuals.md). Use when: adding charts, diagrams, cutaways or maps to a report whose facts are already checked.
+- [Deep research report with parallel agents](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/deep-research-report.md). Use when: answering a broad question that needs many web sources, a survey or a thorough comparison, with citations.
 - [Examine a claim and its evidence](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/claim-autopsy.md). Use when: working out whether a claim is true, misleading or unproven, piece by piece.
 - [Find claims in a draft that need a source](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/find-claims-needing-sources.md). Use when: checking a draft before publishing for statements that need evidence or softer wording.
 - [Find research gaps in the literature](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/prompts/research-gap-finder.md). Use when: choosing a research question from a set of papers without inventing evidence.
