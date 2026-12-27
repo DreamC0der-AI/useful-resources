@@ -56,7 +56,7 @@ TOPICS = {
     "game-3d-assets": ("Game art, 3D assets and 3D capture", "finding free ready-made 3D models, making or animating characters, anime or toon looks, pixel art, trees, materials or textures, or turning photos into 3D"),
     "simulation-robotics": ("Physics simulation and robotics", "simulating physics, building a robot arm, or training and testing robots"),
     "video-animation": ("Video, animation and motion graphics", "making or editing a video, animation, motion graphics, captions or visual effects, or turning HTML into MP4"),
-    "voice-audio": ("Voice and audio", "generating speech, narration or a voiceover in many languages, cloning a voice, making music or sound effects, or turning speech into text or subtitles"),
+    "voice-audio": ("Voice and audio", "generating speech, narration or a voiceover in many languages, cloning a voice, making music, songs or game sound effects, or turning speech into text or subtitles"),
     "images-diagrams": ("Images and diagrams", "generating or editing images with open models, finding pose, outfit or face references for AI characters, or drawing a diagram, flowchart or wireframe"),
     "documents-data": ("Documents, PDFs and OCR", "reading a PDF, scan or photo of text (OCR), converting office files to Markdown, or asking questions about a pile of documents"),
     "web-data": ("Web data, scraping and free APIs", "collecting data from websites, finding a free API or test data, or downloading video, audio or subtitles"),
@@ -73,7 +73,7 @@ PROMPT_GROUPS = {
     "writing-work": "Writing and meetings",
     "ai-use": "Working with AI",
     "everyday": "Learning, jobs and everyday life",
-    "visual-media": "Video and images",
+    "visual-media": "Video, images and sound",
     "game-art": "3D characters and toon shading",
     "coding-rules": "Coding rules by technology",
 }
