@@ -37,4 +37,5 @@ Caveats:
 - Speed and quality claims in the README are the authors' own.
 - The README asks users to check that results are original and to say that AI was used. Do not copy a living artist's style or a protected song.
 - The README warns about fake "ACE-Step" websites. Start from the GitHub repo.
+- Newer model from the same makers, with a desktop app and command line but a stricter license: [ACE Music V1 Flash](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/resources/ace-music-v1-flash.md).
 - For music written in code, use [Tone.js](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/resources/tone-js.md).
