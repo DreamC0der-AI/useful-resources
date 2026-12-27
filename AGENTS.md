@@ -106,7 +106,7 @@ For the items of a collection:
 - **Prompts and rules** go into `prompts/`: see the next section.
 - **Design style guides** go into `styles/<source>.json`: write your own one-line
   description from the file itself, not from the collection's README, which can be
-  out of date.
+  out of date. Looks for whole films use a `film-*` group and need no `mode` or `primary`.
 - **Animated video blocks** go into `blocks/<source>.json`, with a `group` from
   `BLOCK_GROUPS` in `scripts/build.py`. They are listed for LLMs only, not on the website.
 - **Links to other tools or articles:** add the good ones as entries of their own,
