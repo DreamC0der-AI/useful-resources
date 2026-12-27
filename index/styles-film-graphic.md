@@ -1,0 +1,48 @@
+# Design styles: Film looks: graphic, diagram, game, retro film, screen
+
+Each link is a STYLE.md file: the complete look, motion, camera and sound of one kind of film made in code (HTML canvas, WebGL, three.js), from [Lemo-Opuscar](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/resources/lemo-opuscar.md).
+
+1. Pick one that suits the subject, or offer the user two or three. Demo films: https://lemomo-ai.github.io/lemo-opuscar/
+2. Open the link and follow it for the look. The story, characters and shots should be the user's own.
+3. To make a whole film with sound, use the Lemo-Opuscar skill: its notes have the setup. The other files a STYLE.md mentions, such as DEMO.md, are in that repository.
+
+Free for making films, commercial ones too. Do not republish or sell the STYLE.md files (CC BY-NC 4.0).
+
+Part of the [Useful Resources index](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/INDEX.md).
+
+- [Swiss Motion Graphics](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/swiss-motion/STYLE.md): Swiss typography in motion: strict grid, one typeface, one signal color, every move on the beat.
+- [60s Spy Title Sequence](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/spy-titles/STYLE.md): 1960s spy-film titles: cut-paper silhouettes in four inks, credits as scenery, cuts on brass hits.
+- [Art Deco](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/art-deco/STYLE.md): 1930s luxury poster: gold lines on black lacquer, sunbursts, strict symmetry, bulbs lighting up.
+- [Pictogram Motion](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/pictogram-motion/STYLE.md): Bold sign-like pictograms and sliding pattern grids in five hues, locked to the beat.
+- [Bauhaus Shapes](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/bauhaus-shapes/STYLE.md): Circles, squares and triangles on light paper, each drawn to scale as a quantity.
+- [Scale Zoom Explainer](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/flat-space-explainer/STYLE.md): Flat shapes on night blue: one continuous zoom through scales, from huge to tiny.
+- [Text Flash Cuts](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/text-flash-cuts/STYLE.md): 2000s avant-garde anime: full-screen serif text flashes, red, black and white; needs an image generator.
+- [Silhouette Rhythm](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/silhouette-rhythm/STYLE.md): Black figures against a saturated sunset, changing pose on each beat, mirrored in water.
+- [Blueprint](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/blueprint/STYLE.md): Engineering drawing on Prussian-blue paper: white lines, dimensions and notes that draw themselves.
+- [Isometric Infographic](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/iso-infographic/STYLE.md): Isometric diorama of flat three-tone blocks that open up to show insides, labels and numbers.
+- [Exploded Teardown](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/teardown/STYLE.md): Product taken apart in a dark studio: layers lift on one axis, parts named; needs the product's CAD files.
+- [Line-Art Cutaway](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/hardcore-info/STYLE.md): 3D object as a black-line technical drawing: rotates, opens and is cut, with one accent path.
+- [Color-Coded Mechanism](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/precise-mechanism/STYLE.md): Working machine on a pale ground, one flat color per subsystem, cut open and exploded.
+- [Instruction Manual Art](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/instruction-manual/STYLE.md): Printed assembly manual: isometric line art, faceless people, step numbers, arrows, do and don't.
+- [Pen Plotter](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/pen-plotter/STYLE.md): A desk plotter draws maps, charts and lettering in real pen strokes, seen up close.
+- [Assembly-Line Diagram](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/assembly-line-diagram/STYLE.md): A process as a cutaway factory: rooms as work stations, tiny workers, color-coded pipes.
+- [16-bit Pixel RPG](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/pixel-rpg/STYLE.md): 1990s console role-playing game: 320x180 pixels, typed text boxes, menus, chip music.
+- [2.5D Pixel Art](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/hd-2d/STYLE.md): Flat pixel sprites in a lit, foggy 3D miniature set, with real shadows and tilt-shift blur.
+- [Microgame Frenzy](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/microgame/STYLE.md): Party-game rush: one command word, a few seconds, one action, a new art style each time.
+- [Rhythm Game Show](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/game-show/STYLE.md): Rhythm-game variety show: thick-outlined mascots, candy stripes, every hit on the beat.
+- [CRT ASCII Terminal](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/ascii-crt/STYLE.md): Old computer terminal: every image built from glowing amber or green characters.
+- [1920s Silent Film](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/silent-film/STYLE.md): 1920s silent movie drawn in ink: flickering 4:3 picture, title cards, cinema piano.
+- [Liminal Found Footage](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/backrooms/STYLE.md): Found VHS tape walking through empty, endless fluorescent rooms; quiet horror.
+- [Scratch Film](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/scratch-film/STYLE.md): Images scratched into black film and tinted with dye: boiling lines, glowing light.
+- [Double Exposure](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/double-exposure/STYLE.md): An animal's silhouette filled with a second landscape photo, black and white with warm lamps.
+- [Dark Tech Keynote](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/dark-keynote/STYLE.md): Software launch film: near-black stage, soft light, one brand accent, precise interface motion.
+- [Mascot Screencast](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/living-screencast/STYLE.md): Redrawn screen recording of a product, with a small pixel mascot acting out what it does.
+- [Sci-fi Hologram HUD](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/hologram-hud/STYLE.md): Object scanned into a glowing wireframe; parts lock, open up and show their numbers.
+- [Tabletop App Flythrough](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/desktop-flythrough/STYLE.md): App screens as paper cards on a sunny desk, linked by small voxel characters and one flying camera.
+- [Spreadsheet Film](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/spreadsheet/STYLE.md): Whole film inside a spreadsheet: cells as pixels, conditional formatting paints the pictures.
+- [1-bit Dither](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/one-bit-dither/STYLE.md): 3D world in exactly two colors, with every grey made of dots.
+- [Circuit Board](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/circuit-board/STYLE.md): Any network as a green circuit board from above, with light running along copper traces.
+- [Firefly Pointillism](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/firefly-pointillism/STYLE.md): Thousands of soft glowing dots on black that scatter and regroup into people, animals and words.
+- [Flow-field Wind Lines](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/flow-field/STYLE.md): Wind, currents or traffic as thousands of fine ink streamlines on warm paper, computed from data.
+- [Oscilloscope Math](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/oscilloscope-math/STYLE.md): Math drawn by a green beam on a dark scope screen, with live readouts and formulas.
+- [Neon Tubes](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/neon-tubes/STYLE.md): Neon signs on a rainy night street: flickering glass tubes, wet reflections, a mascot jumping between signs.

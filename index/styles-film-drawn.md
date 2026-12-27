@@ -1,0 +1,45 @@
+# Design styles: Film looks: painted, hand-drawn, printed, cartoon
+
+Each link is a STYLE.md file: the complete look, motion, camera and sound of one kind of film made in code (HTML canvas, WebGL, three.js), from [Lemo-Opuscar](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/resources/lemo-opuscar.md).
+
+1. Pick one that suits the subject, or offer the user two or three. Demo films: https://lemomo-ai.github.io/lemo-opuscar/
+2. Open the link and follow it for the look. The story, characters and shots should be the user's own.
+3. To make a whole film with sound, use the Lemo-Opuscar skill: its notes have the setup. The other files a STYLE.md mentions, such as DEMO.md, are in that repository.
+
+Free for making films, commercial ones too. Do not republish or sell the STYLE.md files (CC BY-NC 4.0).
+
+Part of the [Useful Resources index](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/INDEX.md).
+
+- [Crayon Picture Book](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/crayon-book/STYLE.md): Children's picture book drawn live in wax crayon on rough paper, with a watercolor wash.
+- [Watercolor Brush](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/watercolor/STYLE.md): Travel-journal page that paints itself: translucent dry-brush strokes and handwritten notes on cotton paper.
+- [Impasto Oil Painting](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/impasto/STYLE.md): Thick oil paint laid with a palette knife: bold flat planes with ridges caught by side light.
+- [Urban Sketch · Pen & Wash](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/urban-sketch/STYLE.md): On-location sketchbook: wobbly sepia pen lines with loose watercolor spilling past them.
+- [Colored-Pencil Science Illustration](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/colored-pencil/STYLE.md): Science plate in colored pencil: a 3D cutaway of ground and living things, with pencilled labels.
+- [One-line Drawing](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/one-line/STYLE.md): One unbroken ink line on white paper that morphs from scene to scene.
+- [Whiteboard Explainer](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/whiteboard/STYLE.md): Lesson drawn on one glossy whiteboard: real handwriting, three marker colors, magnets, a traveling camera.
+- [Chalkboard](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/chalkboard/STYLE.md): Green classroom blackboard where chalk writes itself; a wrong idea is wiped and replaced by the right one.
+- [Sketchnote](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/sketchnote/STYLE.md): One page of visual notes on dot-grid paper: black pen, grey marker, one yellow highlight.
+- [Stick-figure Explainer](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/stick-explainer/STYLE.md): Plain stick people on warm paper with one accent color; linked hands show how things connect.
+- [Tablet Sketch Explainer](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/ipad-sketch/STYLE.md): Tablet drawing canvas: grainy pencil lines first, then loose flat color, pinched and panned.
+- [Marker on Paper](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/marker-paper/STYLE.md): Problem solved in black marker on white paper: blue for what is given, red for what is wanted.
+- [Chinese Ink Wash](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/ink-wash/STYLE.md): Chinese brush painting on rice paper: black ink, much empty space and a single red seal.
+- [Shadow Puppetry](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/shadow-puppet/STYLE.md): Chinese shadow theatre: carved, dyed-hide puppets glowing on a lamplit cloth screen.
+- [Ukiyo-e](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/ukiyoe/STYLE.md): Edo woodblock print: flat pigments, carved ink outlines, graded skies, a scroll-like camera.
+- [Red Paper-cut](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/papercut-red/STYLE.md): Chinese red window paper-cuts: jointed cut-outs whose holes form the drawing; festive.
+- [Paper-cut Lightbox](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/paper-lantern/STYLE.md): Layered paper-cut light box: stacked card scenery with warm light glowing through from behind.
+- [Stained Glass](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/stained-glass/STYLE.md): Medieval church window: lead lines and colored glass that light up only where the sun passes.
+- [Gilded Illumination](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/gilded-illumination/STYLE.md): Medieval miniature: flat mineral colors, firm ink outlines and gold leaf that catches moving light.
+- [Risograph Print](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/risograph/STYLE.md): Risograph print: two or three translucent inks, halftone dots and slightly misaligned layers.
+- [Halftone Dossier](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/halftone-dossier/STYLE.md): Retro case file: cream paper, halftone dots, huge headlines, slamming rubber stamps; humorous.
+- [Woodcut Print](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/woodcut/STYLE.md): Black woodblock where light is carved out by a knife, with one color at most.
+- [Copperplate Engraving](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/engraving/STYLE.md): Antique copperplate: tone built from fine hatching, engraved lettering, a light hand-colored wash.
+- [Silkscreen Travel Poster](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/silkscreen-poster/STYLE.md): Vintage travel poster: four to six flat opaque inks, stepped color bands, one bright accent.
+- [Scratchboard Long Take](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/printed-long-take/STYLE.md): Scratchboard world in ink, paper and one red, crossed by a single unbroken camera move.
+- [Pop Art](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/pop-art/STYLE.md): 1960s pop poster: Ben-Day dots, heavy black outlines, flat red, yellow and blue.
+- [Vintage Engraving Collage](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/vintage-collage/STYLE.md): Cut-out old engravings, stamps and photos on torn colored paper, moved like stop-motion.
+- [1930s Rubber Hose Cartoon](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/rubber-hose/STYLE.md): 1930s black-and-white cartoon: bendy limbs, white gloves, pie eyes, everything dances to jazz.
+- [80s Cel Anime](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/cel-anime-80s/STYLE.md): 1980s Japanese anime: flat cels over airbrushed neon backgrounds, played as a worn VHS tape.
+- [Sci-Fi Sitcom Toon](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/scifi-toon/STYLE.md): Adult sci-fi sitcom cartoon: thick wobbling outlines, a mismatched duo, one palette per world.
+- [Mid-century Cartoon](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/midcentury-toon/STYLE.md): 1950s flat cartoon: color printed off its ink line, limited motion, calm narrator, cool jazz.
+- [Comic History Cartoon](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/comic-history/STYLE.md): Funny history: countries as jointed paper puppets slapping land onto a map; needs an image generator.
+- [Manga Panels](https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/manga-panels/STYLE.md): Moving black-and-white manga page: ink, screentone, panels opening on the beat; needs an image generator.

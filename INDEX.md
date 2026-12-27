@@ -1,6 +1,6 @@
 # Useful Resources: index for LLMs
 
-A map of 98 free tools and guides, 213 ready-to-use prompts and coding rules, 147 design styles and 432 animated video blocks. This page only names them. The links are one step further, in the lists.
+A map of 99 free tools and guides, 213 ready-to-use prompts and coding rules, 246 design styles and 432 animated video blocks. This page only names them. The links are one step further, in the lists.
 
 How to use it for a task:
 
@@ -21,7 +21,7 @@ If your tool returns a summary instead of this page, ask it again for the exact 
 - **Making and publishing games** (14), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/tools-game-dev.md). For making a 2D or 3D game, 3D on a web page, game physics, explosions, enemy AI, maps, online multiplayer, or turning a web app into a desktop or phone app. Has: Yuka, Tiled, Three.js Game Skills, three.quarks, Three.js, Tauri, Rapier, Phaser, Jolt Physics, Godogen, Colyseus, Capacitor, butler, Claude Code Game Studios
 - **Game art, 3D assets and 3D capture** (13), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/tools-game-3d-assets.md). For finding free ready-made 3D models, making or animating characters, anime or toon looks, pixel art, trees, materials or textures, or turning photos into 3D. Has: Anime Pilot, three-vrm, Pixelorama, Mesh2Motion, EZ-Tree, Poly Haven, KayKit, Material Maker, Brush, AssetFurnace, GNM, Humanoit, TreeGen Studio
 - **Physics simulation and robotics** (4), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/tools-simulation-robotics.md). For simulating physics, building a robot arm, or training and testing robots. Has: SO-101, LeRobot, MuJoCo, Genesis World
-- **Video, animation and motion graphics** (4), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/tools-video-animation.md). For making or editing a video, animation, motion graphics, captions or visual effects, or turning HTML into MP4. Has: HyperFrames, vork, OpenMontage, GPT-code-video-skills
+- **Video, animation and motion graphics** (5), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/tools-video-animation.md). For making or editing a video, animation, motion graphics, captions or visual effects, or turning HTML into MP4. Has: Lemo-Opuscar, HyperFrames, vork, OpenMontage, GPT-code-video-skills
 - **Voice and audio** (8), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/tools-voice-audio.md). For generating speech, narration or a voiceover in many languages, cloning a voice, making music, songs or game sound effects, or turning speech into text or subtitles. Has: Mirli, Tone.js, ACE-Step 1.5, Whisper, faster-whisper, Qwen3-TTS, VoxCPM, GPT-SoVITS
 - **Images and diagrams** (5), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/tools-images-diagrams.md). For generating or editing images with open models, finding pose, outfit or face references for AI characters, or drawing a diagram, flowchart or wireframe. Has: Shisei, AI Pose & Character Gallery, Mermaid, Excalidraw, ComfyUI
 - **Documents, PDFs and OCR** (6), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/tools-documents-data.md). For reading a PDF, scan or photo of text (OCR), converting office files to Markdown, or asking questions about a pile of documents. Has: Unlimited-OCR, PaddleOCR, Open Notebook, MinerU, MarkItDown, Docling
@@ -61,20 +61,23 @@ Read the matching ones before writing or reviewing code. A task usually matches 
 
 ## Design styles
 
-Style guides that make a UI look like a well-known site. For building or restyling a UI.
+Style guides that give a UI the look of a well-known site, or a video its look. Names are examples.
 
-- **AI products** (23), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/styles-ai.md): Anthropic, Character.AI, Claude, Cohere, DeepSeek, ElevenLabs, Gemini, Hugging Face, Jobright, LangChain, Midjourney, MiniMax, Mistral AI, Ollama, OpenAI, OpenCode, Perplexity, Replicate, Runway, Together AI, v0, VoltAgent, xAI
-- **Developer tools** (18), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/styles-devtools.md): Bitbucket, Cursor, Expo, GitHub, GitLab, Jenkins, Lovable, Nuxt, Raycast, Replit, Retool, Storybook, Superhuman, Svelte, Tailwind CSS, Vercel, Vite, Warp
-- **Data, backend and infrastructure** (18), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/styles-data-infra.md): Algolia, CircleCI, ClickHouse, Composio, Databricks, Docker, HashiCorp, Mixpanel, MongoDB, Netlify, Oracle, PlanetScale, PostHog, Prisma, Sanity, Sentry, Snowflake, Supabase
-- **Productivity and business apps** (16), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/styles-saas.md): Arc, Basecamp, Cal.com, Gamma, GitBook, Intercom, Linear, Loom, Mintlify, monday.com, Notion, Resend, SAP, Slack, Todoist, Zapier
-- **Design and creative tools** (8), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/styles-design.md): Airtable, Clay, Dribbble, Figma, Framer, Miro, Sketch, Webflow
-- **Finance and crypto** (13), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/styles-fintech.md): Binance, Chase, Coinbase, Kraken, Mastercard, Mercury, NerdWallet, PayPal, Ramp, Revolut, Square, Stripe, Wise
-- **Shops and marketplaces** (7), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/styles-retail.md): Airbnb, Meta Store, mydealz, Nike, Saint Laurent, Shopify, Starbucks
-- **Media, entertainment and consumer tech** (19), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/styles-media-tech.md): 1win, Al Jazeera, Apple, DJI, Ghost, HP, IBM, NVIDIA, Oura, Pinterest, PlayStation, SpaceX, Spotify, Suno, The Verge, Threads, Uber, Vodafone, WIRED
+- **AI products** (23), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/styles-ai.md): Anthropic, Character.AI, Claude, Cohere, DeepSeek, ElevenLabs, ...
+- **Developer tools** (18), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/styles-devtools.md): Bitbucket, Cursor, Expo, GitHub, GitLab, Jenkins, ...
+- **Data, backend and infrastructure** (18), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/styles-data-infra.md): Algolia, CircleCI, ClickHouse, Composio, Databricks, Docker, ...
+- **Productivity and business apps** (16), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/styles-saas.md): Arc, Basecamp, Cal.com, Gamma, GitBook, Intercom, ...
+- **Design and creative tools** (8), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/styles-design.md): Airtable, Clay, Dribbble, Figma, Framer, Miro, ...
+- **Finance and crypto** (13), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/styles-fintech.md): Binance, Chase, Coinbase, Kraken, Mastercard, Mercury, ...
+- **Shops and marketplaces** (7), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/styles-retail.md): Airbnb, Meta Store, mydealz, Nike, Saint Laurent, Shopify, ...
+- **Media, entertainment and consumer tech** (19), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/styles-media-tech.md): 1win, Al Jazeera, Apple, DJI, Ghost, HP, ...
 - **Consulting and enterprise** (3), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/styles-enterprise.md): Deloitte, McKinsey, Palantir
-- **Cars** (7), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/styles-auto.md): BMW M, BMW, Bugatti, Ferrari, Lamborghini, Renault, Tesla
+- **Cars** (7), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/styles-auto.md): BMW M, BMW, Bugatti, Ferrari, Lamborghini, Renault, ...
 - **Retro web** (2), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/styles-retro.md): Dell (1996), Nintendo.com (2001)
-- **Video frames and slides** (13), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/styles-video.md): Biennale Yellow, BlockFrame, Blue Professional, Bold Poster, Broadside, Capsule, Cartesian, Cobalt Grid, Code Editorial, Coral, Creative Mode, Daisy Days, Editorial Forest
+- **Video frames and slides** (13), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/styles-video.md): Biennale Yellow, BlockFrame, Blue Professional, Bold Poster, Broadside, Capsule, ...
+- **Film looks: painted, hand-drawn, printed, cartoon** (33), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/styles-film-drawn.md): Crayon Picture Book, Watercolor Brush, Impasto Oil Painting, Urban Sketch · Pen & Wash, Colored-Pencil Science Illustration, One-line Drawing, ...
+- **Film looks: graphic, diagram, game, retro film, screen** (36), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/styles-film-graphic.md): Swiss Motion Graphics, 60s Spy Title Sequence, Art Deco, Pictogram Motion, Bauhaus Shapes, Scale Zoom Explainer, ...
+- **Film looks: documentary, 3D miniature, instruments, data** (30), [open list](https://raw.githubusercontent.com/DreamC0der-AI/useful-resources/main/index/styles-film-real.md): Caption News, 1920s Newsreel, Live Countdown Split-screen, City Symphony, Visual Investigation, Constructivist Montage, ...
 
 ## Animated video blocks
 
