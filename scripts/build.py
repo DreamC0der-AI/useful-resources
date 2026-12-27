@@ -113,7 +113,7 @@ VIDEO_STYLES = "video"
 # Looks for whole films. Their palette changes with the film, so they have no mode or primary color.
 FILM_STYLES = ("film-drawn", "film-graphic", "film-real")
 # INDEX.md has little room left, so it names only this many styles per group; STYLES.md names all.
-STYLE_PREVIEW = 4
+STYLE_PREVIEW = 3
 STYLE_MODES = ("light", "dark", "mixed")
 # block group slug -> heading. Order = order in the index.
 BLOCK_GROUPS = {
