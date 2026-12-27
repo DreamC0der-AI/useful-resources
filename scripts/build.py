@@ -105,8 +105,15 @@ STYLE_GROUPS = {
     "auto": "Cars",
     "retro": "Retro web",
     "video": "Video frames and slides",
+    "film-drawn": "Film looks: painted, hand-drawn, printed, cartoon",
+    "film-graphic": "Film looks: graphic, diagram, game, retro film, screen",
+    "film-real": "Film looks: documentary, 3D miniature, instruments, data",
 }
 VIDEO_STYLES = "video"
+# Looks for whole films. Their palette changes with the film, so they have no mode or primary color.
+FILM_STYLES = ("film-drawn", "film-graphic", "film-real")
+# INDEX.md has little room left, so it names only this many styles per group; STYLES.md names all.
+STYLE_PREVIEW = 6
 STYLE_MODES = ("light", "dark", "mixed")
 # block group slug -> heading. Order = order in the index.
 BLOCK_GROUPS = {
@@ -261,7 +268,8 @@ def load_styles(resource_ids):
             errors.append(f"{rel}: source '{source}' is not an entry in resources/")
         for s in items:
             where = f"{rel}: {s.get('id', '?')}"
-            missing = [k for k in STYLE_REQUIRED if not s.get(k)]
+            film = s.get("group") in FILM_STYLES
+            missing = [k for k in STYLE_REQUIRED if not s.get(k) and not (film and k in ("mode", "primary"))]
             if missing:
                 errors.append(f"{where}: missing {missing}")
                 continue
@@ -270,9 +278,9 @@ def load_styles(resource_ids):
             seen.add(s["id"])
             if s["group"] not in STYLE_GROUPS:
                 errors.append(f"{where}: unknown group '{s['group']}' (use one of: {', '.join(STYLE_GROUPS)})")
-            if s["mode"] not in STYLE_MODES:
+            if not film and s["mode"] not in STYLE_MODES:
                 errors.append(f"{where}: mode must be one of: {', '.join(STYLE_MODES)}")
-            if not re.fullmatch(r"#[0-9a-f]{6}", s["primary"]):
+            if not film and not re.fullmatch(r"#[0-9a-f]{6}", s["primary"]):
                 errors.append(f"{where}: primary must be a color like #1a2b3c")
             styles.append({**{k: v for k, v in s.items() if k != "path"}, "url": base + s["path"], "source": source})
     return styles, errors
@@ -376,6 +384,17 @@ VIDEO_STYLES_HELP = [
     "",
     "`light`, `dark` or `mixed` is the background, and the color code is the main color.",
 ]
+FILM_STYLES_HELP = [
+    "Each link is a STYLE.md file: the complete look, motion, camera and sound of one kind of film made in code "
+    f"(HTML canvas, WebGL, three.js), from [Lemo-Opuscar]({RAW_URL}/resources/lemo-opuscar.md).",
+    "",
+    "1. Pick one that suits the subject, or offer the user two or three. Demo films: https://lemomo-ai.github.io/lemo-opuscar/",
+    "2. Open the link and follow it for the look. The story, characters and shots should be the user's own.",
+    "3. To make a whole film with sound, use the Lemo-Opuscar skill: its notes have the setup. The other files a "
+    "STYLE.md mentions, such as DEMO.md, are in that repository.",
+    "",
+    "Free for making films, commercial ones too. Do not republish or sell the STYLE.md files (CC BY-NC 4.0).",
+]
 BLOCKS_HELP = [
     "Each link is the HTML source of one ready-made animation (HTML, CSS and JavaScript, mostly GSAP) for "
     f"[HyperFrames]({RAW_URL}/resources/hyperframes.md), a free tool that turns HTML into MP4. "
@@ -415,7 +434,8 @@ def prompt_line(p):
 
 def style_line(s):
     star = " *" if s.get("license") else ""
-    return f"- [{s['name']}]({s['url']}){star} ({s['mode']}, {s['primary']}): {s['style']}."
+    look = f" ({s['mode']}, {s['primary']})" if s.get("primary") else ""
+    return f"- [{s['name']}]({s['url']}){star}{look}: {s['style']}."
 
 
 def block_line(b):
@@ -441,9 +461,16 @@ def prompts_map(prompts):
     return lines
 
 
-def styles_map(styles):
-    return [f"- **{name}** ({len(items)}), {list_link('styles', slug)}: {', '.join(s['name'] for s in items)}"
+def styles_map(styles, preview=None):
+    return [f"- **{name}** ({len(items)}), {list_link('styles', slug)}: {', '.join(s['name'] for s in items[:preview])}"
+            + (", ..." if preview and len(items) > preview else "")
             for slug, name, items in group_styles(styles)]
+
+
+def styles_help(slug):
+    if slug in FILM_STYLES:
+        return FILM_STYLES_HELP
+    return VIDEO_STYLES_HELP if slug == VIDEO_STYLES else STYLES_HELP
 
 
 def blocks_map(blocks):
@@ -480,8 +507,8 @@ def render_map(entries, prompts, styles, blocks):
         lines += ["", "## Prompts and coding rules", "", *prompts_map(prompts)]
     if styles:
         lines += ["", "## Design styles", "",
-                  "Style guides that make a UI look like a well-known site. For building or restyling a UI.", "",
-                  *styles_map(styles)]
+                  "Style guides that give a UI the look of a well-known site, or a video its look. Names are examples.", "",
+                  *styles_map(styles, STYLE_PREVIEW)]
     if blocks:
         lines += ["", "## Animated video blocks", "",
                   "Ready-made animations in HTML for videos and motion graphics. For making a video with code.", "",
@@ -508,7 +535,7 @@ def render_indexes(entries, prompts, styles, blocks):
         pages[list_path("rules", slug)] = list_page(f"Coding rules: {name}", RULES_HELP, [prompt_line(p) for p in items])
     for slug, name, items in group_styles(styles):
         pages[list_path("styles", slug)] = list_page(
-            f"Design styles: {name}", VIDEO_STYLES_HELP if slug == VIDEO_STYLES else STYLES_HELP, [style_line(s) for s in items])
+            f"Design styles: {name}", styles_help(slug), [style_line(s) for s in items])
     for slug, name, items in group_blocks(blocks):
         pages[list_path("blocks", slug)] = list_page(f"Video blocks: {name}", BLOCKS_HELP, [block_line(b) for b in items])
     return pages

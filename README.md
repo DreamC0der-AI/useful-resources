@@ -85,7 +85,7 @@ repository is the source of truth, so learn from the files here.
 - **Then open the lists that fit the task**, in `index/`. They have a description and a
   direct link for each item: `tools-*` (tools and guides, with a link to their notes),
   `prompts-*` (task prompts), `rules-*` (coding rules by technology), `styles-*`
-  (DESIGN.md files that give a UI the look of a well-known site, and looks for video frames)
+  (DESIGN.md files that give a UI the look of a well-known site, and looks for films and video frames)
   and `blocks-*` (animated video blocks in HTML).
 - **Then open the item itself** (notes, prompt, rules or style guide) before using it.
 - **Give it to an LLM with a task:** paste this after the task:
